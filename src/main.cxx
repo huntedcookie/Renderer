@@ -1,3 +1,3 @@
 #include <iostream>
 
-std::cout << "Hello World";
+int main() { std::cout << "Hello World"; }

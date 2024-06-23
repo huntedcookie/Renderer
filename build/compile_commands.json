@@ -1,8 +1,0 @@
-[
-{
-  "directory": "D:/cpp_modules/renderer/Renderer/build/src",
-  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/myexe.dir/includes_CXX.rsp -g -std=gnu++23 -o CMakeFiles\\myexe.dir\\main.cxx.obj -c D:\\cpp_modules\\renderer\\Renderer\\src\\main.cxx",
-  "file": "D:/cpp_modules/renderer/Renderer/src/main.cxx",
-  "output": "src/CMakeFiles/myexe.dir/main.cxx.obj"
-}
-]
