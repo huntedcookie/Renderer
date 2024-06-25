@@ -6,11 +6,12 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/cmake)
 
 project(letterpress VERSION 0.0.1 LANGUAGES CXX)
 
-message("Compiling my-project v0.0.1")
+message("COMPILING my-project v0.0.1")
 
 
 set(CMAKE_INSTALL_BINDIR "${CMAKE_CURRENT_LIST_DIR}/bin/")
 add_subdirectory(src)
+message("FINISHED COMPILING")
 
 ##########################################################################################
 # Testing
