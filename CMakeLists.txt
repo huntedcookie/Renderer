@@ -4,7 +4,7 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/cmake)
 
 # option(BUILD_TESTS "Build tests" ON)
 
-project(letterpress VERSION 0.0.1 LANGUAGES CXX)
+project(letterpress VERSION 0.0.1 LANGUAGES CXX C)
 
 message("COMPILING my-project v0.0.1")
 
