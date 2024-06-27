@@ -1,4 +1,6 @@
-#pragma once
+// #pragma once
+#ifndef input_management
+#define input_management
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
 
@@ -8,3 +10,4 @@ namespace input_management {
 			glfwSetWindowShouldClose(window, true);
 	}
 } // namespace input_management
+#endif

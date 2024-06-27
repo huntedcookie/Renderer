@@ -3,7 +3,7 @@ include(FetchContent)
 add_executable(myexe)
 target_sources(myexe PRIVATE
     main.cpp
-    window_management.cpp
+    render_subsystem.cpp
     glad.c
 )
 target_compile_features(myexe PUBLIC cxx_std_23)
