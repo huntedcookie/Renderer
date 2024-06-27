@@ -5,6 +5,32 @@
 #include <iostream>
 #include <render_subsystem.hpp>
 
+GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const char* WND_TITLE) {
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+	GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, WND_TITLE, NULL, NULL);
+	if (window == NULL) {
+		std::cout << "Failed to create GLFW window" << std::endl;
+		glfwTerminate();
+		std::exception();
+	}
+	// glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+	glfwMakeContextCurrent(window);
+
+	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+		std::cout << "Failed to initialize GLAD" << std::endl;
+		std::exception();
+	}
+	return window;
+}
+GLFWwindow* initialize() {
+	glfwInit();
+	GLFWwindow* window = createWindow(800, 600, "Hello World");
+	return window;
+}
+
 float generateVertecies() {
 	float vertices[] = {-0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f};
 	unsigned int VBO;
@@ -12,24 +38,6 @@ float generateVertecies() {
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 	return vertices[8];
-}
-
-void compileCheck(unsigned int compiled_shader, char info_log[512]) {
-	int compile_success;
-	glGetShaderiv(compiled_shader, GL_COMPILE_STATUS, &compile_success);
-	if (!compile_success) {
-		glGetShaderInfoLog(compiled_shader, 512, NULL, info_log);
-		std::cout << "ERROR::SHADER::COMPILATION_FAILED\n" << info_log << std::endl;
-	}
-}
-
-void programLinkingCheck(unsigned int linked_program, char info_log[512]) {
-	int linking_success;
-	glGetProgramiv(linked_program, GL_LINK_STATUS, &linking_success);
-	if (!linking_success) {
-		glGetShaderInfoLog(linked_program, 512, NULL, info_log);
-		std::cout << "ERROR::PROGRAMM::LINKING::FAILED\n" << info_log << std::endl;
-	}
 }
 
 const char* vertexShader() {
@@ -47,60 +55,44 @@ const char* fragmentShader() {
 		   "void main() { FragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f); }\n";
 }
 
-GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const char* WND_TITLE) {
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+unsigned int openGLCreateShader(const char* shader_source, int type, char infoLog[512]) {
+	unsigned int shader;
+	shader = glCreateShader(type);
+	glShaderSource(shader, 1, &shader_source, NULL);
+	glCompileShader(shader);
 
-	GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, WND_TITLE, NULL, NULL);
-	if (window == NULL) {
-		std::cout << "Failed to create GLFW window" << std::endl;
-		glfwTerminate();
-		std::exception();
+	int compile_success;
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &compile_success);
+	if (!compile_success) {
+		glGetShaderInfoLog(shader, 512, NULL, infoLog);
+		std::cout << "ERROR::SHADER::COMPILATION_FAILED\n" << infoLog << std::endl;
+		return 0;
 	}
-	glfwMakeContextCurrent(window);
-	// glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-
-	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-		std::cout << "Failed to initialize GLAD" << std::endl;
-		std::exception();
-	}
-	return window;
+	return shader;
 }
 
-GLFWwindow* initialize() {
-	glfwInit();
-	GLFWwindow* window = createWindow(800, 600, "Hello World");
-	return window;
+void openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader, char infoLog[512]) {
+	unsigned int programm;
+	programm = glCreateProgram();
+	glAttachShader(programm, vertex_shader);
+	glAttachShader(programm, fragment_shader);
+	glLinkProgram(programm);
+	glDeleteShader(vertex_shader);
+	glDeleteShader(fragment_shader);
+	int linking_success;
+	glGetProgramiv(programm, GL_LINK_STATUS, &linking_success);
+	if (!linking_success) {
+		glGetShaderInfoLog(programm, 512, NULL, infoLog);
+		std::cout << "ERROR::PROGRAMM::LINKING::FAILED" << infoLog << std::endl;
+	} else {
+		glUseProgram(programm);
+	}
 }
 
 void rendering(GLFWwindow* window, char infoLog[512]) {
-	const char* vertexShaderSource = vertexShader();
-	const char* fragmentShaderSource = fragmentShader();
-
-	unsigned int vertex_shader;
-	vertex_shader = glCreateShader(GL_VERTEX_SHADER);
-	glShaderSource(vertex_shader, 1, &vertexShaderSource, NULL);
-	glCompileShader(vertex_shader);
-
-	unsigned int fragment_shader;
-	fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
-	glShaderSource(fragment_shader, 1, &fragmentShaderSource, NULL);
-	glCompileShader(fragment_shader);
-
-	compileCheck(vertex_shader, infoLog);
-	compileCheck(fragment_shader, infoLog);
-
-	unsigned int shader_programm;
-	shader_programm = glCreateProgram();
-	glAttachShader(shader_programm, vertex_shader);
-	glAttachShader(shader_programm, fragment_shader);
-	glLinkProgram(shader_programm);
-	glDeleteShader(vertex_shader);
-	glDeleteShader(fragment_shader);
-
-	programLinkingCheck(shader_programm, infoLog);
-	glUseProgram(shader_programm);
+	unsigned int vertex_shader = openGLCreateShader(vertexShader(), GL_VERTEX_SHADER, infoLog);
+	unsigned int fragment_shader = openGLCreateShader(fragmentShader(), GL_FRAGMENT_SHADER, infoLog);
+	openGLCreateProgram(vertex_shader, fragment_shader, infoLog);
 
 	float vertices[] = {0.5f, 0.5f, 0.0f, 0.5f, -0.5f, 0.0f, -0.5f, -0.5f, 0.0f, -0.5f, 0.5f, 0.0f};
 	unsigned int indices[] = {0, 1, 3, 1, 2, 3};
