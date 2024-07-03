@@ -1,9 +1,12 @@
 #include <glad/glad.h>
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
+#include <fstream>
 #include <input_management.hpp>
 #include <iostream>
+#include <memory>
 #include <render_subsystem.hpp>
+#include <sstream>
 
 GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const char* WND_TITLE) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -31,6 +34,20 @@ GLFWwindow* initialize() {
 	return window;
 }
 
+std::string loadShaderFromFile(const char* path) {
+	std::string string;
+	std::ifstream file(path);
+	if (!file.is_open()) {
+		std::cout << "ERROR::COULD::NOT::OPEN::SHADER:AT:  " << path << std::endl;
+	} else {
+		std::stringstream sstr;
+		sstr << file.rdbuf();
+		string = sstr.str();
+		file.close();
+	}
+	return string;
+}
+
 float generateVertecies() {
 	float vertices[] = {-0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f};
 	unsigned int VBO;
@@ -40,25 +57,11 @@ float generateVertecies() {
 	return vertices[8];
 }
 
-const char* vertexShader() {
-	return "#version 330 core\n"
-		   "layout (location = 0) in vec3 aPos;\n"
-		   "void main()\n"
-		   "{\n"
-		   "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-		   "}\0";
-}
-
-const char* fragmentShader() {
-	return "#version 330 core\n"
-		   "out vec4 FragColor;\n"
-		   "void main() { FragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f); }\n";
-}
-
-unsigned int openGLCreateShader(const char* shader_source, int type, char infoLog[512]) {
+unsigned int openGLCreateShader(std::string shader_source, int type, char infoLog[512]) {
 	unsigned int shader;
+	const char* shader_code = shader_source.c_str();
 	shader = glCreateShader(type);
-	glShaderSource(shader, 1, &shader_source, NULL);
+	glShaderSource(shader, 1, &shader_code, NULL);
 	glCompileShader(shader);
 
 	int compile_success;
@@ -82,16 +85,21 @@ void openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shade
 	int linking_success;
 	glGetProgramiv(programm, GL_LINK_STATUS, &linking_success);
 	if (!linking_success) {
-		glGetShaderInfoLog(programm, 512, NULL, infoLog);
-		std::cout << "ERROR::PROGRAMM::LINKING::FAILED" << infoLog << std::endl;
+		glGetProgramInfoLog(programm, 512, NULL, infoLog);
+		std::cout << "ERROR::PROGRAMM::LINKING::FAILED: " << infoLog << std::endl;
 	} else {
 		glUseProgram(programm);
 	}
 }
 
 void rendering(GLFWwindow* window, char infoLog[512]) {
-	unsigned int vertex_shader = openGLCreateShader(vertexShader(), GL_VERTEX_SHADER, infoLog);
-	unsigned int fragment_shader = openGLCreateShader(fragmentShader(), GL_FRAGMENT_SHADER, infoLog);
+	std::string vertex_shader_code =
+			loadShaderFromFile("../../include/Shaders/vertex_shader.glsl");
+	std::string fragment_shader_code =
+			loadShaderFromFile("../../include/Shaders/fragment_shader.glsl");
+	unsigned int vertex_shader = openGLCreateShader(vertex_shader_code, GL_VERTEX_SHADER, infoLog);
+	unsigned int fragment_shader = openGLCreateShader(fragment_shader_code, GL_FRAGMENT_SHADER, infoLog);
+
 	openGLCreateProgram(vertex_shader, fragment_shader, infoLog);
 
 	float vertices[] = {0.5f, 0.5f, 0.0f, 0.5f, -0.5f, 0.0f, -0.5f, -0.5f, 0.0f, -0.5f, 0.5f, 0.0f};

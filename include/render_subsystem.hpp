@@ -8,8 +8,9 @@ const char* vertexShader();
 const char* fragmentShader();
 void rendering(GLFWwindow* window, char infoLog[512]);
 float generateVertecies();
-unsigned int openGLCreateShader(const char* shader_source, int type, char infoLog[512]);
-unsigned int openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader);
+unsigned int openGLCreateShader(std::string shader_source, int type, char infoLog[512]);
+void openGLCreateProgram(unsigned int vertex_sahder, unsigned int fragment_shader, char infoLog[512]);
+std::string loadShaderFromFile (const char *filepath);
 
 class Renderer {
 private:
