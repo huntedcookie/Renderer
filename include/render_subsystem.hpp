@@ -1,28 +1,33 @@
 #pragma once
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
+#include "..\glm-src\glm\gtc\matrix_transform.hpp"
 
-GLFWwindow* createWindow(unsigned int width, unsigned int height, const char* title);
+GLFWwindow* createWindow();
 GLFWwindow* initialize();
-const char* vertexShader();
-const char* fragmentShader();
-void rendering(GLFWwindow* window, char infoLog[512]);
-float generateVertecies();
-unsigned int openGLCreateShader(std::string shader_source, int type, char infoLog[512]);
-void openGLCreateProgram(unsigned int vertex_sahder, unsigned int fragment_shader, char infoLog[512]);
-std::string loadShaderFromFile (const char *filepath);
+void rendering(GLFWwindow* window);
+int openGLCreateShader();
+std::string loadShaderFromFile();
+int useShader();
+
+class Camera {
+private:
+	glm::vec3 position;
+
+public:
+	Camera(glm::vec3 initial_position) { this->position = initial_position; }
+	glm::vec3 getPosition();
+};
 
 class Renderer {
 private:
-	char infoLog[512];
-
 public:
 	Renderer() {
 		GLFWwindow* window = initialize();
-		rendering(window, infoLog);
+		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+		rendering(window);
 	}
 	~Renderer() {
 		// will be used to cleanup, once the renderer closes for what ever reason
 	}
-	char getInfoLog() { return infoLog[512]; }
 };

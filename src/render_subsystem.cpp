@@ -1,12 +1,19 @@
+#define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
 #include <glad/glad.h>
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
+
 #include <fstream>
-#include <input_management.hpp>
 #include <iostream>
-#include <memory>
-#include <render_subsystem.hpp>
 #include <sstream>
+
+#include <memory>
+
+#include <input_management.hpp>
+#include <render_subsystem.hpp>
+
+#include "..\glm-src\glm\gtc\matrix_transform.hpp"
+#include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
 
 GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const char* WND_TITLE) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -34,6 +41,24 @@ GLFWwindow* initialize() {
 	return window;
 }
 
+glm::mat4 mvp_matrix() {
+	glm::mat4 projection = glm::perspective(
+			glm::radians(90.0f), // fov
+			16.0f / 9.0f,		 // aspect ratio
+			0.1f,				 // near clipping
+			100.0f				 // far clipping
+	);
+	glm::mat4 view = glm::lookAt(
+			glm::vec3(0, 2, 2), // position
+			glm::vec3(0, 0, 0), // center
+			glm::vec3(0, 1, 0)	// direction
+	);
+	glm::mat4 model = glm::mat4(1.0f);
+	glm::mat4 mvp = projection * view * model;
+
+	return mvp;
+}
+
 std::string loadShaderFromFile(const char* path) {
 	std::string string;
 	std::ifstream file(path);
@@ -48,16 +73,7 @@ std::string loadShaderFromFile(const char* path) {
 	return string;
 }
 
-float generateVertecies() {
-	float vertices[] = {-0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f};
-	unsigned int VBO;
-	glGenBuffers(1, &VBO);
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-	return vertices[8];
-}
-
-unsigned int openGLCreateShader(std::string shader_source, int type, char infoLog[512]) {
+int openGLCreateShader(std::string shader_source, int type, char infoLog[512]) {
 	unsigned int shader;
 	const char* shader_code = shader_source.c_str();
 	shader = glCreateShader(type);
@@ -74,7 +90,7 @@ unsigned int openGLCreateShader(std::string shader_source, int type, char infoLo
 	return shader;
 }
 
-void openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader, char infoLog[512]) {
+int openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader, char infoLog[512]) {
 	unsigned int programm;
 	programm = glCreateProgram();
 	glAttachShader(programm, vertex_shader);
@@ -87,22 +103,32 @@ void openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shade
 	if (!linking_success) {
 		glGetProgramInfoLog(programm, 512, NULL, infoLog);
 		std::cout << "ERROR::PROGRAMM::LINKING::FAILED: " << infoLog << std::endl;
-	} else {
-		glUseProgram(programm);
+		return -1;
 	}
+	return programm;
 }
 
-void rendering(GLFWwindow* window, char infoLog[512]) {
-	std::string vertex_shader_code =
-			loadShaderFromFile("../../include/Shaders/vertex_shader.glsl");
-	std::string fragment_shader_code =
-			loadShaderFromFile("../../include/Shaders/fragment_shader.glsl");
-	unsigned int vertex_shader = openGLCreateShader(vertex_shader_code, GL_VERTEX_SHADER, infoLog);
-	unsigned int fragment_shader = openGLCreateShader(fragment_shader_code, GL_FRAGMENT_SHADER, infoLog);
+int useShaders(const char* v_path, const char* f_path) {
+	char infoLog[512];
+	std::string v_shader_code = loadShaderFromFile(v_path);
+	std::string f_shader_code = loadShaderFromFile(f_path);
+	unsigned int vertex_shader = openGLCreateShader(v_shader_code, GL_VERTEX_SHADER, infoLog);
+	unsigned int fragment_shader = openGLCreateShader(f_shader_code, GL_FRAGMENT_SHADER, infoLog);
+	int program = openGLCreateProgram(vertex_shader, fragment_shader, infoLog);
 
-	openGLCreateProgram(vertex_shader, fragment_shader, infoLog);
+	return program;
+}
 
-	float vertices[] = {0.5f, 0.5f, 0.0f, 0.5f, -0.5f, 0.0f, -0.5f, -0.5f, 0.0f, -0.5f, 0.5f, 0.0f};
+void rendering(GLFWwindow* window) {
+
+	// glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+
+	int program = useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader.glsl");
+
+	float vertices[] = {0.5f,  0.5f,  0.0f,	 // vertex 1
+						0.5f,  -0.5f, 0.0f,	 // vertex 2
+						-0.5f, -0.5f, 0.0f,	 // vertex 3
+						-0.5f, 0.5f,  0.0f}; // vertex 4
 	unsigned int indices[] = {0, 1, 3, 1, 2, 3};
 
 	unsigned int VBO, VAO, EBO;
@@ -122,8 +148,12 @@ void rendering(GLFWwindow* window, char infoLog[512]) {
 	while (!glfwWindowShouldClose(window)) {
 		input_management::processInput(window);
 
-		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		glm::mat4 mvp = mvp_matrix();
+		unsigned int matrix_id = glGetUniformLocation(program, "mvp");
+		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
+		glUseProgram(program);
 
 		glBindVertexArray(VAO);
 		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
