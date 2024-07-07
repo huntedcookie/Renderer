@@ -4,6 +4,7 @@ add_executable(myexe)
 target_sources(myexe PRIVATE
     main.cpp
     render_subsystem.cpp
+    input_handler.cpp
     glad.c
 )
 target_compile_features(myexe PUBLIC cxx_std_23)

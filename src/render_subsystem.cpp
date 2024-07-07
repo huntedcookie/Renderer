@@ -9,8 +9,8 @@
 
 #include <memory>
 
-#include <input_management.hpp>
-#include <render_subsystem.hpp>
+#include "input_handler.hpp"
+#include "render_subsystem.hpp"
 
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
 #include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
@@ -41,7 +41,7 @@ GLFWwindow* initialize() {
 	return window;
 }
 
-glm::mat4 mvp_matrix() {
+glm::mat4 mvp_matrix(Camera camera) {
 	glm::mat4 projection = glm::perspective(
 			glm::radians(90.0f), // fov
 			16.0f / 9.0f,		 // aspect ratio
@@ -49,9 +49,9 @@ glm::mat4 mvp_matrix() {
 			100.0f				 // far clipping
 	);
 	glm::mat4 view = glm::lookAt(
-			glm::vec3(0, 2, 2), // position
-			glm::vec3(0, 0, 0), // center
-			glm::vec3(0, 1, 0)	// direction
+			camera.getCameraPosition(), // position
+			glm::vec3(0, 0, 0),			// center
+			glm::vec3(0, 1, 0)			// direction
 	);
 	glm::mat4 model = glm::mat4(1.0f);
 	glm::mat4 mvp = projection * view * model;
@@ -119,10 +119,7 @@ int useShaders(const char* v_path, const char* f_path) {
 	return program;
 }
 
-void rendering(GLFWwindow* window) {
-
-	// glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-
+void rendering(GLFWwindow* window, Camera camera) {
 	int program = useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader.glsl");
 
 	float vertices[] = {0.5f,  0.5f,  0.0f,	 // vertex 1
@@ -146,11 +143,11 @@ void rendering(GLFWwindow* window) {
 	glEnableVertexAttribArray(0);
 
 	while (!glfwWindowShouldClose(window)) {
-		input_management::processInput(window);
+		user_inputs input = processInput(window, &camera); //  is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		glm::mat4 mvp = mvp_matrix();
+		glm::mat4 mvp = mvp_matrix(camera);
 		unsigned int matrix_id = glGetUniformLocation(program, "mvp");
 		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
 		glUseProgram(program);
