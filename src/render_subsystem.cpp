@@ -122,11 +122,12 @@ int useShaders(const char* v_path, const char* f_path) {
 void rendering(GLFWwindow* window, Camera camera) {
 	int program = useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader.glsl");
 
-	float vertices[] = {0.5f,  0.5f,  0.0f,	 // vertex 1
-						0.5f,  -0.5f, 0.0f,	 // vertex 2
-						-0.5f, -0.5f, 0.0f,	 // vertex 3
-						-0.5f, 0.5f,  0.0f}; // vertex 4
-	unsigned int indices[] = {0, 1, 3, 1, 2, 3};
+	MeshObject_1 mesh_one;
+	// MeshObject_2 mesh_two;
+
+	float* vertices = mesh_one.vertices;
+	unsigned int indices[6] = {0, 1, 3, 1, 2, 3};
+	// unsigned int* indices = {&mesh_one.indices};
 
 	unsigned int VBO, VAO, EBO;
 	glGenVertexArrays(1, &VAO);

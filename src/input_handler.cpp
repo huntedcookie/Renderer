@@ -5,9 +5,9 @@ void moveCameraInput(user_inputs input, Camera* ptr_camera) {
 	glm::vec3 camera_offset = glm::vec3(0.0f, 0.0f, 0.0f);
 
 	if (input == 2) { // would like the name of the interaction instead of a magic number
-		camera_offset += glm::vec3(0.0f, 0.2f, 0.0f);
+		camera_offset += glm::vec3(0.0f, 0.02f, 0.0f);
 	} else if (input == 3) {
-		camera_offset += glm::vec3(0.0f, -0.2f, 0.0f);
+		camera_offset += glm::vec3(0.0f, -0.02f, 0.0f);
 	}
 	ptr_camera->moveCamera(camera_offset);
 }
