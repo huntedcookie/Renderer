@@ -2,6 +2,7 @@
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
+#include <array>
 #include <iostream>
 
 GLFWwindow* createWindow();
@@ -49,30 +50,26 @@ public:
 
 class MeshObject_1 : public MeshObject {
 private:
-	// float vertices[12] = {0.5f,	 0.5f,	0.0f,  // vertex 1
-	// 					  0.5f,	 -0.5f, 0.0f,  // vertex 2
-	// 					  -0.5f, -0.5f, 0.0f,  // vertex 3
-	// 					  -0.5f, 0.5f,	0.0f}; // vertex 4
-	// unsigned int indices[6] = {0, 1, 3, 1, 2, 3};
+	std::array<float, 12> vertices = {0.1f,	 0.1f,	0.0f,  // vertex 1
+									  0.5f,	 -0.5f, 0.0f,  // vertex 2
+									  -0.5f, -0.5f, 0.0f,  // vertex 3
+									  -0.5f, 0.5f,	0.0f}; // vertex 4
+	std::array<unsigned int, 6> indices = {0, 1, 3, 1, 2, 3};
 
 public:
-	float vertices[12] = {0.5f,	 0.5f,	0.0f,  // vertex 1
-						  0.5f,	 -0.5f, 0.0f,  // vertex 2
-						  -0.5f, -0.5f, 0.0f,  // vertex 3
-						  -0.5f, 0.5f,	0.0f}; // vertex 4
-	unsigned int indices[6] = {0, 1, 3, 1, 2, 3};
-	// float getVertecies() { return vertices; }
-	// unsigned int getIndices() { return indices; }
+	std::array<float, 12> getVertecies() { return vertices; }
+	std::array<unsigned int, 6> getIndices() { return indices; }
 };
-// class MeshObject_2 : public MeshObject {
-// private:
-// 	float vertices[12] = {0.5f,	 0.5f,	0.3f,  // vertex 1
-// 						  0.5f,	 -0.5f, 0.3f,  // vertex 2
-// 						  -0.5f, -0.5f, 0.3f,  // vertex 3
-// 						  -0.5f, 0.5f,	0.3f}; // vertex 4
-// 	unsigned int indices[6] = {0, 1, 3, 1, 2, 3};
 
-// public:
-// 	float getVertecies() { return vertices[]; }
-// 	unsigned int getIndices() { return indices[]; }
-// };
+class MeshObject_2 : public MeshObject {
+private:
+	std::array<float, 12> vertices = {0.5f,	 0.1f,	0.2f,  // vertex 1
+									  0.5f,	 -0.5f, 0.2f,  // vertex 2
+									  -0.1f, -0.5f, 0.2f,  // vertex 3
+									  -0.5f, 0.5f,	0.2f}; // vertex 4
+	std::array<unsigned int, 6> indices = {0, 1, 3, 1, 2, 3};
+
+public:
+	std::array<float, 12> getVertecies() { return vertices; }
+	std::array<unsigned int, 6> getIndices() { return indices; }
+};
