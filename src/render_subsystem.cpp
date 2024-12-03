@@ -121,28 +121,49 @@ int useShaders(const char* v_path, const char* f_path) {
 
 void rendering(GLFWwindow* window, Camera camera) {
 	int program = useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader.glsl");
+	int program2 =
+			useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
 	MeshObject_1 mesh_one;
 	MeshObject_2 mesh_two;
 
 	std::array<float, 12> vertices = mesh_one.getVertecies();
 	std::array<unsigned int, 6> indices = mesh_one.getIndices();
-	unsigned int VBO, VAO, EBO;
+	std::array<float, 12> vertices2 = mesh_two.getVertecies();
+	std::array<unsigned int, 6> indices2 = mesh_two.getIndices();
+
+	unsigned int VBO, EBO, VAO;
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);
 	glGenBuffers(1, &EBO);
+
 	glBindVertexArray(VAO);
+
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), &vertices, GL_STATIC_DRAW);
-
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
 	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), &indices, GL_STATIC_DRAW);
 
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
+	unsigned int VBO2, EBO2, VAO2;
+	glGenVertexArrays(1, &VAO2);
+	glGenBuffers(1, &VBO2);
+	glGenBuffers(1, &EBO2);
+
+	glBindVertexArray(VAO2);
+
+	glBindBuffer(GL_ARRAY_BUFFER, VBO2);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices2), &vertices2, GL_STATIC_DRAW);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO2);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices2), &indices2, GL_STATIC_DRAW);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
 	while (!glfwWindowShouldClose(window)) {
-		user_inputs input = processInput(window, &camera); //  is currently framebased-> bad
+		user_inputs input = processInput(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 
@@ -152,6 +173,13 @@ void rendering(GLFWwindow* window, Camera camera) {
 		glUseProgram(program);
 
 		glBindVertexArray(VAO);
+		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+		unsigned int matrix_id2 = glGetUniformLocation(program2, "mvp");
+		glUniformMatrix4fv(matrix_id2, 1, GL_FALSE, &mvp[0][0]);
+		glUseProgram(program2);
+
+		glBindVertexArray(VAO2);
 		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
 		glfwSwapBuffers(window);
