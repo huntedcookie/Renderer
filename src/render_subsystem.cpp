@@ -163,7 +163,7 @@ void rendering(GLFWwindow* window, Camera camera) {
 	glEnableVertexAttribArray(0);
 
 	while (!glfwWindowShouldClose(window)) {
-		user_inputs input = processInput(window, &camera); // is currently framebased-> bad
+		user_interactions input = processInput(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 

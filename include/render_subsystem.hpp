@@ -14,6 +14,7 @@ int useShader();
 class Camera {
 private:
 	glm::vec3 position;
+	glm::vec3 camera_forward; // used later, when the camera does not automatically look at the 0,0,0 coord
 
 public:
 	Camera(glm::vec3 initial_position) { this->position = initial_position; }
