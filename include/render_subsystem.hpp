@@ -4,6 +4,7 @@
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
 #include <array>
 #include <iostream>
+#include <vector>
 
 GLFWwindow* createWindow();
 GLFWwindow* initialize();
@@ -47,6 +48,8 @@ private:
 	unsigned int EBO;
 
 public:
+	getVertecies();
+	getIndices();
 };
 
 class MeshObject_1 : public MeshObject {
@@ -62,15 +65,29 @@ public:
 	std::array<unsigned int, 6> getIndices() { return indices; }
 };
 
-class MeshObject_2 : public MeshObject {
+class DynamicMeshObject : public MeshObject {
 private:
-	std::array<float, 12> vertices = {0.5f,	 0.1f,	0.2f,  // vertex 1
-									  0.5f,	 -0.5f, 0.2f,  // vertex 2
-									  -0.1f, -0.5f, 0.2f,  // vertex 3
-									  -0.5f, 0.5f,	0.2f}; // vertex 4
-	std::array<unsigned int, 6> indices = {0, 1, 3, 1, 2, 3};
+	std::vector<float> vertices;
+	std::vector<unsigned int> indices;
+	std::vector<float> generatePlaneVertices(int rows, int collumns) {
+		int vertecies_needed = (rows + 1) * (collumns + 1);
+		std::vector<float> vertecies_generated = {};
+		for (int i = 0; i < vertecies_needed; i++) {
+			float vertex_x_pos = i % (collumns + 1);
+			float vertex_y_pos = floor(((rows + 1) / static_cast<float>(vertecies_needed)) * static_cast<float>(i));
+			std::cout << vertex_x_pos << "   other   " << vertex_y_pos << std::endl;
+			vertecies_generated.insert(vertecies_generated.end(), {vertex_x_pos, 0.0f, vertex_y_pos});
+		}
+		return vertecies_generated;
+	}
+	std::vector<unsigned int> generatePlaneIndices(int rows, int collumns) {}
 
 public:
-	std::array<float, 12> getVertecies() { return vertices; }
-	std::array<unsigned int, 6> getIndices() { return indices; }
+	DynamicMeshObject(int rows, int collumns) {
+		vertices = generatePlaneVertices(rows, collumns); // needs a length not zero check
+		indices = {0, 1, 3, 1, 2, 3};
+	}
+
+	std::vector<float> getVertecies() { return vertices; }
+	std::vector<unsigned int> getIndices() { return indices; }
 };

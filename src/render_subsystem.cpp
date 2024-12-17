@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 #include <memory>
 
@@ -125,12 +126,12 @@ void rendering(GLFWwindow* window, Camera camera) {
 			useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
 	MeshObject_1 mesh_one;
-	MeshObject_2 mesh_two;
+	DynamicMeshObject mesh_dynamic(1, 1);
 
 	std::array<float, 12> vertices = mesh_one.getVertecies();
 	std::array<unsigned int, 6> indices = mesh_one.getIndices();
-	std::array<float, 12> vertices2 = mesh_two.getVertecies();
-	std::array<unsigned int, 6> indices2 = mesh_two.getIndices();
+	std::vector<float> vertices_dynamic = mesh_dynamic.getVertecies();
+	std::vector<unsigned int> indices_dynamic = mesh_dynamic.getIndices();
 
 	unsigned int VBO, EBO, VAO;
 	glGenVertexArrays(1, &VAO);
@@ -155,9 +156,13 @@ void rendering(GLFWwindow* window, Camera camera) {
 	glBindVertexArray(VAO2);
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO2);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices2), &vertices2, GL_STATIC_DRAW);
+	glBufferData(
+			GL_ARRAY_BUFFER, vertices_dynamic.size() * 4, &vertices_dynamic.front(),
+			GL_STATIC_DRAW); //.size()*4 to get the byte
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO2);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices2), &indices2, GL_STATIC_DRAW);
+	glBufferData(
+			GL_ELEMENT_ARRAY_BUFFER, indices_dynamic.size() * 4, &indices_dynamic.front(),
+			GL_STATIC_DRAW); //.size()*4 to get the byte
 
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
@@ -168,19 +173,21 @@ void rendering(GLFWwindow* window, Camera camera) {
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		glm::mat4 mvp = mvp_matrix(camera);
+
 		unsigned int matrix_id = glGetUniformLocation(program, "mvp");
 		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
 		glUseProgram(program);
-
 		glBindVertexArray(VAO);
-		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+		glDrawElements(GL_TRIANGLE_STRIP, 6, GL_UNSIGNED_INT, 0);
 
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 		unsigned int matrix_id2 = glGetUniformLocation(program2, "mvp");
 		glUniformMatrix4fv(matrix_id2, 1, GL_FALSE, &mvp[0][0]);
 		glUseProgram(program2);
-
 		glBindVertexArray(VAO2);
 		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+		// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
