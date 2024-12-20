@@ -10,6 +10,7 @@
 
 #include <memory>
 
+#include "geometry_generation.cpp"
 #include "input_handler.hpp"
 #include "render_subsystem.hpp"
 
@@ -38,7 +39,7 @@ GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const 
 }
 GLFWwindow* initialize() {
 	glfwInit();
-	GLFWwindow* window = createWindow(800, 600, "Hello World");
+	GLFWwindow* window = createWindow(1000, 1000, "Hello World");
 	return window;
 }
 
@@ -122,15 +123,17 @@ int useShaders(const char* v_path, const char* f_path) {
 
 void rendering(GLFWwindow* window, Camera camera) {
 	int shader_red =
-			useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader.glsl");
-	int shader_blue =
-			useShaders("../../include/Shaders/vertex_shader.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
+			useShaders("../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
+	int shader_blue = useShaders(
+			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
-	MeshObject_1 mesh_one;
-	std::array<float, 12> vertices = mesh_one.getVertecies();
-	std::array<unsigned int, 6> indices = mesh_one.getIndices();
+	MeshObject static_mesh(2, 3);
+	std::vector<float> vertices_static = static_mesh.getVertecies();
+	std::vector<unsigned int> indices_static = static_mesh.getIndices();
 
-	DynamicMeshObject mesh_dynamic(9, 7);
+	MeshObject mesh_dynamic(100, 100);
+	mesh_dynamic.generatePlaneIndices();
+	mesh_dynamic.generatePlaneVertecies();
 	std::vector<float> vertices_dynamic = mesh_dynamic.getVertecies();
 	std::vector<unsigned int> indices_dynamic = mesh_dynamic.getIndices();
 
@@ -142,9 +145,10 @@ void rendering(GLFWwindow* window, Camera camera) {
 	glBindVertexArray(VAO);
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), &vertices, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, vertices_static.size() * sizeof(float), &vertices_static, GL_STATIC_DRAW);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), &indices, GL_STATIC_DRAW);
+	glBufferData(
+			GL_ELEMENT_ARRAY_BUFFER, indices_static.size() * sizeof(unsigned int), &indices_static, GL_STATIC_DRAW);
 
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
