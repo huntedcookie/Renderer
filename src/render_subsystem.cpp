@@ -121,23 +121,42 @@ int useShaders(const char* v_path, const char* f_path) {
 	return program;
 }
 
-void rendering(GLFWwindow* window, Camera camera) {
-	int shader_red =
-			useShaders("../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
-	int shader_blue = useShaders(
-			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
+void rendering(int program, glm::mat4 model_view_projection_matrix, MeshObject mesh) {
+	unsigned int matrix_id = glGetUniformLocation(program, "mvp"); // mvp hardcoded = bad
+	glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &model_view_projection_matrix[0][0]);
+	glUseProgram(program);
+	glBindVertexArray(mesh.getVAO());
+	glDrawElements(GL_TRIANGLES, mesh.getIndices().size(), GL_UNSIGNED_INT, 0);
+}
 
-	MeshObject static_mesh(2, 3);
-	std::vector<float> vertices_static = static_mesh.getVertecies();
-	std::vector<unsigned int> indices_static = static_mesh.getIndices();
+unsigned int generateFbo() {
+	unsigned int framebuffer;
+	glGenFramebuffers(1, &framebuffer);
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+	return framebuffer;
+}
 
-	MeshObject mesh_dynamic(100, 100);
-	mesh_dynamic.generatePlaneIndices();
-	mesh_dynamic.generatePlaneVertecies();
-	std::vector<float> vertices_dynamic = mesh_dynamic.getVertecies();
-	std::vector<unsigned int> indices_dynamic = mesh_dynamic.getIndices();
+unsigned int generateGlTexture(int width, int height) {
+	unsigned int gl_texture;
+	glGenTextures(1, &gl_texture);
+	glBindTexture(GL_TEXTURE_2D, gl_texture);
+	glTexImage2D(GL_TEXTURE_2D, gl_texture, 0, GL_RGB, width, height, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINE);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINE);
+	glBindTexture(GL_TEXTURE_2D, 0);
+	return gl_texture;
+}
 
-	unsigned int VBO, EBO, VAO;
+void bindTextureToFbo(unsigned int gl_texture, unsigned int fbo) {
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, gl_texture, 0);
+	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+		std::cout << "ERROR::FRAMEBUFFER:: Framebuffer is not complete" << std::endl;
+	}
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+void MeshObject::generate_RenderingBuffers() {
+	std::cout << indices.size() << std::endl;
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);
 	glGenBuffers(1, &EBO);
@@ -145,29 +164,23 @@ void rendering(GLFWwindow* window, Camera camera) {
 	glBindVertexArray(VAO);
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, vertices_static.size() * sizeof(float), &vertices_static, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), &vertices.front(), GL_STATIC_DRAW);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(
-			GL_ELEMENT_ARRAY_BUFFER, indices_static.size() * sizeof(unsigned int), &indices_static, GL_STATIC_DRAW);
-
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices.front(), GL_STATIC_DRAW);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
+}
 
-	unsigned int VBO2, EBO2, VAO2;
-	glGenVertexArrays(1, &VAO2);
-	glGenBuffers(1, &VBO2);
-	glGenBuffers(1, &EBO2);
+void onScreenRendering(GLFWwindow* window, Camera camera) {
+	int shader_red_program =
+			useShaders("../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
+	int shader_blue_program = useShaders(
+			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
-	glBindVertexArray(VAO2);
-
-	glBindBuffer(GL_ARRAY_BUFFER, VBO2);
-	glBufferData(GL_ARRAY_BUFFER, vertices_dynamic.size() * sizeof(float), &vertices_dynamic.front(), GL_STATIC_DRAW);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO2);
-	glBufferData(
-			GL_ELEMENT_ARRAY_BUFFER, indices_dynamic.size() * sizeof(unsigned int), &indices_dynamic.front(),
-			GL_STATIC_DRAW);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
+	MeshObject terrain_mesh(100, 100);
+	terrain_mesh.generatePlaneIndices();
+	terrain_mesh.generatePlaneVertecies();
+	terrain_mesh.generate_RenderingBuffers();
 
 	while (!glfwWindowShouldClose(window)) {
 		user_interactions input = processInput(window, &camera); // is currently framebased-> bad
@@ -176,19 +189,8 @@ void rendering(GLFWwindow* window, Camera camera) {
 
 		glm::mat4 mvp = mvp_matrix(camera);
 
-		unsigned int matrix_id = glGetUniformLocation(shader_red, "mvp");
-		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
-		glUseProgram(shader_red);
-		glBindVertexArray(VAO);
-		glDrawElements(GL_TRIANGLE_STRIP, 6, GL_UNSIGNED_INT, 0);
-
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		unsigned int matrix_id2 = glGetUniformLocation(shader_blue, "mvp");
-		glUniformMatrix4fv(matrix_id2, 1, GL_FALSE, &mvp[0][0]);
-		glUseProgram(shader_blue);
-		glBindVertexArray(VAO2);
-		glDrawElements(GL_TRIANGLES, indices_dynamic.size(), GL_UNSIGNED_INT, 0);
-
+		rendering(shader_blue_program, mvp, terrain_mesh);
 		// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
 		glfwSwapBuffers(window);

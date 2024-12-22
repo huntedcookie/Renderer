@@ -12,6 +12,10 @@ GLFWwindow* initialize();
 int openGLCreateShader();
 std::string loadShaderFromFile();
 int useShader();
+unsigned int generateFbo();
+unsigned int generateGlTexture();
+void bindTextureToFbo();
+void rendering();
 
 class Camera {
 private:
@@ -24,8 +28,8 @@ public:
 	void setCameraPosition(glm::vec3 new_position) { position = new_position; }
 	void moveCamera(glm::vec3 height_offset) { position += height_offset; }
 };
+void onScreenRendering(GLFWwindow* window, Camera camera);
 
-void rendering(GLFWwindow* window, Camera camera);
 class Renderer {
 private:
 	Camera camera = Camera(glm::vec3(0.0f, 2.0f, 3.0f));
@@ -34,7 +38,7 @@ public:
 	Renderer() {
 		GLFWwindow* window = initialize();
 		glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-		rendering(window, camera);
+		onScreenRendering(window, camera);
 	}
 	~Renderer() {
 		// will be used to cleanup, once the renderer closes for what ever reason
@@ -45,7 +49,7 @@ public:
 
 class MeshObject {
 private:
-	unsigned int VBO, VAO, EBO; // not yet implementet
+	unsigned int VBO, VAO, EBO;
 	unsigned int rows, colums;
 	std::vector<float> vertices;
 	std::vector<unsigned int> indices;
@@ -58,11 +62,8 @@ public:
 	}
 	void generatePlaneVertecies() { vertices = geo_generation::generatePlaneVertices(rows, colums); }
 	void generatePlaneIndices() { indices = geo_generation::generatePlaneIndices(rows, colums); }
-
-	// vertices = geo_generation::generatePlaneVertices(rows, collumns, vertices); // needs a length != zero check
-	// indices = geo_generation::generatePlaneIndices(rows, collumns, indices);	  // needs a length != zero check
 	std::vector<float> getVertecies() { return vertices; }
 	std::vector<unsigned int> getIndices() { return indices; }
-	// generate_RenderingBuffers();
-	// unsigned int getVAO() { return VAO; };
+	void generate_RenderingBuffers();
+	unsigned int getVAO() { return VAO; };
 };
