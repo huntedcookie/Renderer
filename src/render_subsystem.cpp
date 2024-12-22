@@ -122,8 +122,6 @@ int useShaders(const char* v_path, const char* f_path) {
 }
 
 void rendering(int program, glm::mat4 model_view_projection_matrix, MeshObject mesh) {
-	unsigned int matrix_id = glGetUniformLocation(program, "mvp"); // mvp hardcoded = bad
-	glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &model_view_projection_matrix[0][0]);
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
 	glDrawElements(GL_TRIANGLES, mesh.getIndices().size(), GL_UNSIGNED_INT, 0);
@@ -186,10 +184,13 @@ void onScreenRendering(GLFWwindow* window, Camera camera) {
 		user_interactions input = processInput(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 		glm::mat4 mvp = mvp_matrix(camera);
 
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+		unsigned int matrix_id =
+				glGetUniformLocation(shader_blue_program, "mvp"); // needs to be redone when an object manager exists
+		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);	  // needs to be redone when an object manager exists
 		rendering(shader_blue_program, mvp, terrain_mesh);
 		// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
