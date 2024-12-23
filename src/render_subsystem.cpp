@@ -17,12 +17,12 @@
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
 #include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
 
-GLFWwindow* createWindow(unsigned int SCR_WIDTH, unsigned int SCR_HEIGHT, const char* WND_TITLE) {
+GLFWwindow* createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-	GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, WND_TITLE, NULL, NULL);
+	GLFWwindow* window = glfwCreateWindow(scr_width, scr_height, wnd_title, NULL, NULL);
 	if (window == NULL) {
 		std::cout << "Failed to create GLFW window" << std::endl;
 		glfwTerminate();
@@ -42,19 +42,11 @@ GLFWwindow* initialize() {
 	GLFWwindow* window = createWindow(1000, 1000, "Hello World");
 	return window;
 }
-
 glm::mat4 mvp_matrix(Camera camera) {
-	glm::mat4 projection = glm::perspective(
-			glm::radians(90.0f), // fov
-			16.0f / 9.0f,		 // aspect ratio
-			0.1f,				 // near clipping
-			100.0f				 // far clipping
-	);
-	glm::mat4 view = glm::lookAt(
-			camera.getCameraPosition(), // position
-			glm::vec3(0, 0, 0),			// center
-			glm::vec3(0, 1, 0)			// direction
-	);
+	constexpr float nearclipping = 0.1f, far_clipping = 100.0f, aspect_ratio = 16.0f / 9.0f;
+	glm::mat4 projection = glm::perspective(glm::radians(90.0f), aspect_ratio, nearclipping, far_clipping);
+	constexpr glm::vec3 center = glm::vec3(0, 0, 0), direction = glm::vec3(0, 1, 0);
+	glm::mat4 view = glm::lookAt(camera.getCameraPosition(), center, direction);
 	glm::mat4 model = glm::mat4(1.0f);
 	glm::mat4 mvp = projection * view * model;
 
