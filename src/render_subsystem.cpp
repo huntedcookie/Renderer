@@ -10,6 +10,7 @@
 
 #include <memory>
 
+#include "geo_data_handling/geo_data_manager.hpp"
 #include "geometry_generation.cpp"
 #include "input_handler.hpp"
 #include "render_subsystem.hpp"
@@ -171,6 +172,9 @@ void onScreenRendering(GLFWwindow* window, Camera camera) {
 	terrain_mesh.generatePlaneIndices();
 	terrain_mesh.generatePlaneVertecies();
 	terrain_mesh.generate_RenderingBuffers();
+
+	GeoDataManager geo_manager;
+	geo_manager.import_data();
 
 	while (!glfwWindowShouldClose(window)) {
 		user_interactions input = processInput(window, &camera); // is currently framebased-> bad

@@ -6,6 +6,7 @@ target_sources(myexe PRIVATE
     render_subsystem.cpp
     input_handler.cpp
     glad.c
+    geo_data_handling/geo_data_manager.cpp
 )
 target_compile_features(myexe PUBLIC cxx_std_23)
 target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../include)
@@ -15,12 +16,16 @@ target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../include)
 ##########################################################################################
 
 #GLFW
-FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw GIT_TAG 3.4)
+FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4)
 FetchContent_MakeAvailable(glfw)
 target_link_libraries(myexe glfw)
 
 #GLM
-FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm GIT_TAG 1.0.0)
+FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm.git GIT_TAG 1.0.0)
 FetchContent_MakeAvailable(glm)
 target_link_libraries(myexe glm)
 
+#json
+FetchContent_Declare(json GIT_REPOSITORY https://github.com/nlohmann/json.git GIT_TAG v3.11.3)
+FetchContent_MakeAvailable(json)
+target_link_libraries(myexe nlohmann_json::nlohmann_json)
