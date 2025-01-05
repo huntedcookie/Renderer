@@ -168,13 +168,13 @@ void onScreenRendering(GLFWwindow* window, Camera camera) {
 	int shader_blue_program = useShaders(
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
-	MeshObject terrain_mesh(100, 100);
+	MeshObject terrain_mesh(10, 10);
 	terrain_mesh.generatePlaneIndices();
 	terrain_mesh.generatePlaneVertecies();
 	terrain_mesh.generate_RenderingBuffers();
 
 	GeoDataManager geo_manager;
-	geo_manager.import_data();
+	geo_manager.requestGeoData();
 
 	while (!glfwWindowShouldClose(window)) {
 		user_interactions input = processInput(window, &camera); // is currently framebased-> bad

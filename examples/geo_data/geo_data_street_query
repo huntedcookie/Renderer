@@ -1,0 +1,10 @@
+[out:json];
+
+(
+  way["highway"~"primary|secondary|tertiary"]({{bbox}});
+  node["highway"~"	traffic_signals|"]({{bbox}});
+);
+
+out body;
+>;
+out skel qt;

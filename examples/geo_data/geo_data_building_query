@@ -1,0 +1,9 @@
+[out:json];
+
+(
+  way["building"~"residential|"]({{bbox}});
+);
+
+out body;
+>;
+out skel qt;
