@@ -1,3 +1,4 @@
+#include "geometry_generation.hpp"
 #define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
 #include <glad/glad.h>
 
@@ -162,15 +163,22 @@ void MeshObject::generate_RenderingBuffers() {
 	glEnableVertexAttribArray(0);
 }
 
+void MeshObject::generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows, int colums) {
+	auto [vertecies, indices] = geo_generation::plane_generation::generatePlane(rows, colums);
+	vertex_ptr->insert(vertex_ptr->end(), vertecies.begin(), vertecies.end());
+	index_ptr->insert(index_ptr->end(), indices.begin(), indices.end());
+	vertex_ptr->shrink_to_fit();
+	index_ptr->shrink_to_fit();
+}
+
 void onScreenRendering(GLFWwindow* window, Camera camera) {
 	int shader_red_program =
 			useShaders("../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
 	int shader_blue_program = useShaders(
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
-	MeshObject terrain_mesh(10, 10);
-	terrain_mesh.generatePlaneIndices();
-	terrain_mesh.generatePlaneVertecies();
+	MeshObject terrain_mesh;
+	terrain_mesh.generatePlane(terrain_mesh.getVerteciesPtr(), terrain_mesh.getIndicesPtr(), 10, 10);
 	terrain_mesh.generate_RenderingBuffers();
 
 	GeoDataManager geo_manager;

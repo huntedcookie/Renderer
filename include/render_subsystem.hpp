@@ -5,6 +5,7 @@
 #include "geometry_generation.hpp"
 #include <array>
 #include <iostream>
+#include <tuple>
 #include <vector>
 
 GLFWwindow* createWindow();
@@ -50,20 +51,17 @@ public:
 class MeshObject {
 private:
 	unsigned int VBO, VAO, EBO;
-	unsigned int rows, colums;
-	std::vector<float> vertices;
-	std::vector<unsigned int> indices;
-	void generate_RenderingBuffers(std::vector<float>, std::vector<unsigned int>);
+	Vertecies vertices;
+	Indices indices;
+	void generate_RenderingBuffers(Vertecies, Indices);
 
 public:
-	MeshObject(int rows_in, int collumns_in) {
-		rows = rows_in;
-		colums = collumns_in;
-	}
-	void generatePlaneVertecies() { vertices = geo_generation::generatePlaneVertices(rows, colums); }
-	void generatePlaneIndices() { indices = geo_generation::generatePlaneIndices(rows, colums); }
-	std::vector<float> getVertecies() { return vertices; }
-	std::vector<unsigned int> getIndices() { return indices; }
+	MeshObject() {}
+	void generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows = 1, int colums = 1);
+	Vertecies getVertecies() { return vertices; }
+	Indices getIndices() { return indices; }
+	Vertecies* getVerteciesPtr() { return &vertices; }
+	Indices* getIndicesPtr() { return &indices; }
 	void generate_RenderingBuffers();
 	unsigned int getVAO() { return VAO; };
 };
