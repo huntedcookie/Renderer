@@ -1,7 +1,4 @@
 #include "geometry_generation.hpp"
-#include "..\glm-src\glm\gtc\matrix_transform.hpp"
-#include <array>
-#include <iostream>
 #include <math.h>
 #include <vector>
 

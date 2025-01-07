@@ -1,6 +1,5 @@
 #include <glad/glad.h>
-#include <iostream>
-#include <rendering/render_subsystem.hpp>
+#include <rendering/renderer.hpp>
 
 int main() {
 	Renderer renderer;

@@ -4,21 +4,17 @@
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
 
+#include "..\glm-src\glm\gtc\matrix_transform.hpp"
+#include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
 #include <fstream>
 #include <iostream>
 #include <sstream>
-#include <vector>
-
-#include <memory>
 
 #include "../geometry_generation.cpp"
 #include "geo_data_handling/geo_data_manager.hpp"
 #include "input_handler.hpp"
 #include "rendering/mesh_object.hpp"
 #include "rendering/render_subsystem.hpp"
-
-#include "..\glm-src\glm\gtc\matrix_transform.hpp"
-#include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
 
 GLFWwindow* createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);

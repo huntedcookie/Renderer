@@ -1,7 +1,5 @@
 #include <array>
-#include <cstdint>
 #include <fstream>
-#include <iostream>
 
 #include <geo_data_handling/geo_data_manager.hpp>
 #include <nlohmann/json.hpp>
