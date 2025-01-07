@@ -11,10 +11,11 @@
 
 #include <memory>
 
+#include "../geometry_generation.cpp"
 #include "geo_data_handling/geo_data_manager.hpp"
-#include "geometry_generation.cpp"
 #include "input_handler.hpp"
-#include "render_subsystem.hpp"
+#include "rendering/mesh_object.hpp"
+#include "rendering/render_subsystem.hpp"
 
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
 #include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
@@ -145,30 +146,6 @@ void bindTextureToFbo(unsigned int gl_texture, unsigned int fbo) {
 		std::cout << "ERROR::FRAMEBUFFER:: Framebuffer is not complete" << std::endl;
 	}
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
-}
-
-void MeshObject::generate_RenderingBuffers() {
-	std::cout << indices.size() << std::endl;
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &EBO);
-
-	glBindVertexArray(VAO);
-
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), &vertices.front(), GL_STATIC_DRAW);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices.front(), GL_STATIC_DRAW);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
-}
-
-void MeshObject::generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows, int colums) {
-	auto [vertecies, indices] = geo_generation::plane_generation::generatePlane(rows, colums);
-	vertex_ptr->insert(vertex_ptr->end(), vertecies.begin(), vertecies.end());
-	index_ptr->insert(index_ptr->end(), indices.begin(), indices.end());
-	vertex_ptr->shrink_to_fit();
-	index_ptr->shrink_to_fit();
 }
 
 void onScreenRendering(GLFWwindow* window, Camera camera) {

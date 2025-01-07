@@ -3,7 +3,8 @@ include(FetchContent)
 add_executable(myexe)
 target_sources(myexe PRIVATE
     main.cpp
-    render_subsystem.cpp
+    rendering/render_subsystem.cpp
+    rendering/mesh_object.cpp
     input_handler.cpp
     glad.c
     geo_data_handling/geo_data_manager.cpp

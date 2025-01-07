@@ -1,6 +1,6 @@
 #include <input_handler.hpp>
 #include <iostream>
-#include <render_subsystem.hpp>
+#include <rendering/render_subsystem.hpp>
 
 void moveCameraInput(user_interactions input, Camera* ptr_camera) {
 	glm::vec3 camera_offset = glm::vec3(0.0f, 0.0f, 0.0f);

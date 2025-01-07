@@ -2,7 +2,7 @@
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
 #include "..\glm-src\glm\gtc\matrix_transform.hpp"
-#include "render_subsystem.hpp"
+#include "rendering/render_subsystem.hpp"
 #include <iostream>
 
 enum user_interactions {
