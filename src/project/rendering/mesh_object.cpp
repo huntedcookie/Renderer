@@ -1,6 +1,6 @@
-#include <glad/glad.h>
+#include <../thirdparty/glad/glad/glad.h>
 
-#include "rendering/mesh_object.hpp"
+#include "project\rendering\mesh_object.hpp"
 
 void MeshObject::generate_RenderingBuffers() {
 	glGenVertexArrays(1, &VAO);

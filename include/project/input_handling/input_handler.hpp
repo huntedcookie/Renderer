@@ -1,7 +1,9 @@
 #pragma once
 
-#include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
-#include "rendering/render_subsystem.hpp"
+// #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
+#include "..\rendering\renderer.hpp"
+
+#include "../rendering/camera.hpp" //TODO camera logic should not be in the inpout handling
 
 enum user_interactions {
 	nothing,

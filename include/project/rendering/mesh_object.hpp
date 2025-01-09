@@ -1,6 +1,6 @@
 #pragma once
 
-#include "geometry_generation.hpp"
+#include "..\geometry_generation\geometry_generation.hpp"
 
 class MeshObject {
 private:

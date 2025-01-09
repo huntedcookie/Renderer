@@ -1,8 +1,8 @@
-#include <glad/glad.h>
-#include <rendering/renderer.hpp>
+#include <../thirdparty/glad/glad/glad.h>
+#include <project/scene_manager.hpp>
 
 int main() {
-	Renderer renderer;
+	scene main_scene;
 	glfwTerminate();
 	return 0;
 }

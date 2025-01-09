@@ -3,14 +3,18 @@ include(FetchContent)
 add_executable(myexe)
 target_sources(myexe PRIVATE
     main.cpp
-    rendering/render_subsystem.cpp
-    rendering/mesh_object.cpp
-    input_handler.cpp
-    glad.c
-    geo_data_handling/geo_data_manager.cpp
+    project/scene_manager.cpp
+    project/geo_data_manager.cpp
+    project/geo_data_handling/geo_data_import.cpp
+    project/rendering/mesh_object.cpp
+    project/rendering/render_subsystem.cpp
+    project/input_handling/input_handler.cpp
+    project/geometry_generation/geometry_generation.cpp
+    ../thirdparty/glad/glad.c
 )
 target_compile_features(myexe PUBLIC cxx_std_23)
 target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../include)
+target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../thirdparty)
 
 ##########################################################################################
 # Libraries
