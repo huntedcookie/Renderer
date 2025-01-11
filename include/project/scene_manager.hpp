@@ -1,15 +1,14 @@
 #pragma once
-#define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
-#include <../../../thirdparty\glad\glad\glad.h>
+// #define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
+// #include <../../../thirdparty/glad/glad/glad.h>
 
-#include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
-
-#include "./input_handling/input_handler.hpp"
-#include "geo_data_manager.hpp"
+// #include "../build/_deps/glfw-src/include/GLFW/glfw3.h"
 
 #include "./rendering/camera.hpp"
 #include "./rendering/mesh_object.hpp"
 #include "./rendering/render_subsystem.hpp"
+#include "action_manager.hpp"
+#include "geo_data_manager.hpp"
 
 class scene {
 private:
@@ -19,6 +18,9 @@ private:
 	void onScreenRendering(GLFWwindow* window, Camera camera);
 
 public:
+	RenderManager render_manager;
+	GeoDataManager geo_manager;
+	ActionManager action_manager;
 	Camera getCamera() { return camera; }
 	scene() {
 		GLFWwindow* window = init();

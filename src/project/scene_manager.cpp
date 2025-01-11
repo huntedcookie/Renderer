@@ -1,7 +1,6 @@
 #include <../../../thirdparty\glad\glad\glad.h>
 
-#include "project/rendering/render_subsystem.hpp"
-#include <project\scene_manager.hpp>
+#include <project/scene_manager.hpp>
 
 GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -30,8 +29,7 @@ GLFWwindow* scene::init() {
 }
 
 void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
-	RenderManager render_manager;
-	int shader_red_program = render_manager.useShader(
+	int shader_red_program = scene::render_manager.useShader(
 			"../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
 	int shader_blue_program = render_manager.useShader(
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
@@ -40,11 +38,10 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	terrain_mesh.generatePlane(terrain_mesh.getVerteciesPtr(), terrain_mesh.getIndicesPtr(), 10, 10);
 	terrain_mesh.generate_RenderingBuffers();
 
-	GeoDataManager geo_manager;
-	geo_manager.requestGeoData();
+	scene::geo_manager.requestGeoData();
 
 	while (!glfwWindowShouldClose(window)) {
-		user_interactions input = processInput(window, &camera); // is currently framebased-> bad
+		scene::action_manager.solveActions(); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);

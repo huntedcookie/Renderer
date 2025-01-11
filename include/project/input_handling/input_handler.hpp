@@ -1,9 +1,8 @@
 #pragma once
 
-// #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
-#include "..\rendering\renderer.hpp"
-
-#include "../rendering/camera.hpp" //TODO camera logic should not be in the inpout handling
+#include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
+#include <iostream>
+#include <vector>
 
 enum user_interactions {
 	nothing,
@@ -13,7 +12,7 @@ enum user_interactions {
 	camera_left,
 	camera_right,
 	camera_forward,
-	camera_backward,
+	camera_backward
 };
 
 enum key_mapping {
@@ -25,9 +24,8 @@ enum key_mapping {
 	btn_camera_left = GLFW_KEY_A,
 	btn_camera_right = GLFW_KEY_D,
 	btn_camera_forward = GLFW_KEY_W,
-	btn_camera_backward = GLFW_KEY_S,
+	btn_camera_backward = GLFW_KEY_S
 };
-
-user_interactions findingUserInput(GLFWwindow* window, Camera* camera);
-user_interactions processInput(GLFWwindow* window, Camera* camera);
-void moveCameraInput(user_interactions input, Camera* camera);
+namespace input_handling {
+	std::vector<user_interactions> findingUserInput(GLFWwindow* window);
+} // namespace input_handling

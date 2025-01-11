@@ -1,6 +1,9 @@
 #pragma once
+#define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
+#include <../../../thirdparty/glad/glad/glad.h>
 
-#include "..\glm-src\glm\gtc\matrix_transform.hpp"
+#include "../build/_deps/glfw-src/include/GLFW/glfw3.h"
+#include "../glm-src/glm/gtc/matrix_transform.hpp"
 #include <iostream>
 
 #include "./camera.hpp"
