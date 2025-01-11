@@ -1,10 +1,10 @@
 #include <project\input_handling\input_handler.hpp>
 
-std::vector<user_interactions> input_handling::findingUserInput(GLFWwindow* window) {
-	std::vector<user_interactions> input_returns = {};
+std::vector<actions_list> input_handling::inputMapping(GLFWwindow* window) {
+	std::vector<actions_list> input_returns = {};
 	if (glfwGetKey(window, btn_close) == GLFW_PRESS) {
+		// input_returns.push_back(close); // do possible check before closing
 		glfwSetWindowShouldClose(window, true);
-		input_returns.push_back(close);
 	} else if (glfwGetMouseButton(window, btn_looking_around_enabler) == GLFW_PRESS) {
 		if (glfwGetKey(window, btn_camera_up) == GLFW_PRESS) {
 			input_returns.push_back(camera_up);

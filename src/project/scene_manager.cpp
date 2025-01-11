@@ -41,7 +41,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	scene::geo_manager.requestGeoData();
 
 	while (!glfwWindowShouldClose(window)) {
-		scene::action_manager.solveActions(); // is currently framebased-> bad
+		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);

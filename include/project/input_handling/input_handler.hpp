@@ -1,10 +1,9 @@
 #pragma once
 
 #include "..\build\_deps\glfw-src\include\GLFW\glfw3.h"
-#include <iostream>
 #include <vector>
 
-enum user_interactions {
+enum actions_list {
 	nothing,
 	close,
 	camera_up,
@@ -27,5 +26,5 @@ enum key_mapping {
 	btn_camera_backward = GLFW_KEY_S
 };
 namespace input_handling {
-	std::vector<user_interactions> findingUserInput(GLFWwindow* window);
+	std::vector<actions_list> inputMapping(GLFWwindow* window);
 } // namespace input_handling
