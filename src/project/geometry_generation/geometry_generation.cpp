@@ -1,4 +1,5 @@
 #include "project\geometry_generation\geometry_generation.hpp"
+#include <iostream>
 #include <math.h>
 #include <vector>
 
@@ -40,4 +41,11 @@ std::tuple<Vertecies, Indices> geo_generation::plane_generation::generatePlane(i
 	indices.shrink_to_fit();
 	vertecies.shrink_to_fit();
 	return {vertecies, indices};
+}
+
+std::tuple<Vertecies, Indices>
+geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node> nodes, std::vector<Way> ways) {
+	for (int i = 0; i < nodes.size(); i++) {
+		std::cout << "t" << std::endl;
+	}
 }

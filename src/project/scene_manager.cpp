@@ -39,6 +39,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	terrain_mesh.generate_RenderingBuffers();
 
 	scene::geo_manager.requestGeoData();
+	// geo_generation::geo_data_to_mesh::streetGeneration();
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad

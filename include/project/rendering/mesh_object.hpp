@@ -7,7 +7,6 @@ private:
 	unsigned int VBO, VAO, EBO;
 	Vertecies vertices;
 	Indices indices;
-	void generate_RenderingBuffers(Vertecies, Indices);
 
 public:
 	MeshObject() {}

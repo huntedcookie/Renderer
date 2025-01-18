@@ -7,6 +7,7 @@
 #include "./rendering/camera.hpp"
 #include "./rendering/mesh_object.hpp"
 #include "./rendering/render_subsystem.hpp"
+#include ".\geometry_generation\geometry_generation.hpp"
 #include "action_manager.hpp"
 #include "geo_data_manager.hpp"
 
