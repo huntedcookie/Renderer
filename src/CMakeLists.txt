@@ -5,6 +5,7 @@ target_sources(myexe PRIVATE
     main.cpp
     project/scene_manager.cpp
     project/action_manager.cpp
+    project/object_manager.cpp
     project/geo_data_manager.cpp
     project/geo_data_handling/geo_data_import.cpp
     project/rendering/mesh_object.cpp

@@ -10,6 +10,7 @@
 #include ".\geometry_generation\geometry_generation.hpp"
 #include "action_manager.hpp"
 #include "geo_data_manager.hpp"
+#include "object_manager.hpp"
 
 class scene {
 private:
@@ -22,6 +23,7 @@ public:
 	RenderManager render_manager;
 	GeoDataManager geo_manager;
 	ActionManager action_manager;
+	ObjectManager object_manager;
 	Camera getCamera() { return camera; }
 	scene() {
 		GLFWwindow* window = init();

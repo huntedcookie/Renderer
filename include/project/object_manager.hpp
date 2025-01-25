@@ -2,13 +2,14 @@
 
 #include <vector>
 
-#include ".\rendering\mesh_object.hpp"
+#include ".\object_manager\object.hpp"
+#include "rendering/mesh_object.hpp"
 
 class ObjectManager {
 private:
-	std::vector<MeshObject> objects;
+	std::vector<Object> objects;
 
 public:
-	void createMesh(MeshObject mesh);
-	MeshObject getMesh(int index) { return objects[index]; }
+	void createObject();
+	std::vector<Object> getAllObjects() { return objects; }
 };

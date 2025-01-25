@@ -34,26 +34,25 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	int shader_blue_program = render_manager.useShader(
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
-	MeshObject terrain_mesh;
-	terrain_mesh.generatePlane(terrain_mesh.getVerteciesPtr(), terrain_mesh.getIndicesPtr(), 10, 10);
-	terrain_mesh.generate_RenderingBuffers();
-
 	scene::geo_manager.requestGeoData();
+	scene::object_manager.createObject();
 	// geo_generation::geo_data_to_mesh::streetGeneration();
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+		// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 		glm::mat4 mvp = render_manager.mvp_matrix(camera);
 
-		unsigned int matrix_id =
-				glGetUniformLocation(shader_blue_program, "mvp"); // needs to be redone when an object manager exists
-		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);	  // needs to be redone when an object manager exists
-		render_manager.rendering(shader_blue_program, mvp, terrain_mesh);
-		// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+		for (auto& object : scene::object_manager.getAllObjects()) {
+			unsigned int matrix_id = glGetUniformLocation(
+					shader_blue_program, "mvp");					// needs to be redone when an object manager exists
+			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
+			render_manager.rendering(shader_blue_program, mvp, object.getMesh());
+			// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+		}
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
