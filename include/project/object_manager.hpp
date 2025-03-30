@@ -1,5 +1,6 @@
 #pragma once
 
+#include <map>
 #include <vector>
 
 #include ".\object_manager\object.hpp"
@@ -7,9 +8,9 @@
 
 class ObjectManager {
 private:
-	std::vector<Object> objects;
+	std::map<std::string /*name*/, Object> objects;
 
 public:
-	void createObject();
-	std::vector<Object> getAllObjects() { return objects; }
+	void createObject(std::string name_in, Mesh mesh_in);
+	std::map<std::string, Object> getAllObjects() { return objects; }
 };

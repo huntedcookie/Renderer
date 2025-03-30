@@ -7,12 +7,13 @@
 
 using Vertecies = std::vector<float>;
 using Indices = std::vector<unsigned int>;
+using Mesh = std::tuple<Vertecies, Indices>;
 
 namespace geo_generation {
 	namespace plane_generation {
 		Vertecies generatePlaneVertices(int rows, int collumns);
 		Indices generatePlaneIndices(int rows, int collumns);
-		std::tuple<Vertecies, Indices> generatePlane(int rows, int collumns);
+		Mesh generatePlane(int rows, int collumns);
 	} // namespace plane_generation
 
 	namespace geo_data_to_mesh {

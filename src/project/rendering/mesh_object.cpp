@@ -1,5 +1,6 @@
 #include <../thirdparty/glad/glad/glad.h>
 
+#include "project/geometry_generation/geometry_generation.hpp"
 #include "project\rendering\mesh_object.hpp"
 
 void MeshObject::generate_RenderingBuffers() {
@@ -10,15 +11,18 @@ void MeshObject::generate_RenderingBuffers() {
 	glBindVertexArray(VAO);
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), &vertices.front(), GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, getVertecies().size() * sizeof(float), &getVertecies().front(), GL_STATIC_DRAW);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices.front(), GL_STATIC_DRAW);
+	glBufferData(
+			GL_ELEMENT_ARRAY_BUFFER, getIndices().size() * sizeof(unsigned int), &getIndices().front(), GL_STATIC_DRAW);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 }
 
 void MeshObject::generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows, int colums) {
-	auto [vertecies, indices] = geo_generation::plane_generation::generatePlane(rows, colums);
+	Mesh mesh = geo_generation::plane_generation::generatePlane(rows, colums);
+	Vertecies vertecies = std::get<0>(mesh);
+	Indices indices = std::get<1>(mesh);
 	vertex_ptr->insert(vertex_ptr->end(), vertecies.begin(), vertecies.end());
 	index_ptr->insert(index_ptr->end(), indices.begin(), indices.end());
 	vertex_ptr->shrink_to_fit();

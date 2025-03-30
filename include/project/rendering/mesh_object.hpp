@@ -5,16 +5,15 @@
 class MeshObject {
 private:
 	unsigned int VBO, VAO, EBO;
-	Vertecies vertices;
-	Indices indices;
+	Mesh mesh;
 
 public:
-	MeshObject() {}
+	MeshObject(Mesh mesh_in) { mesh = mesh_in; }
 	void generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows = 1, int colums = 1);
-	Vertecies getVertecies() { return vertices; }
-	Indices getIndices() { return indices; }
-	Vertecies* getVerteciesPtr() { return &vertices; }
-	Indices* getIndicesPtr() { return &indices; }
+	Vertecies getVertecies() { return std::get<0>(mesh); }
+	Indices getIndices() { return std::get<1>(mesh); }
+	Vertecies* getVerteciesPtr() { return &std::get<0>(mesh); }
+	Indices* getIndicesPtr() { return &std::get<1>(mesh); }
 	void generate_RenderingBuffers();
 	unsigned int getVAO() { return VAO; };
 };

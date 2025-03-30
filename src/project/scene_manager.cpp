@@ -1,3 +1,4 @@
+#include "project/geometry_generation/geometry_generation.hpp"
 #include <../../../thirdparty\glad\glad\glad.h>
 
 #include <project/scene_manager.hpp>
@@ -35,7 +36,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
 	scene::geo_manager.requestGeoData();
-	scene::object_manager.createObject();
+	scene::object_manager.createObject("terrain", geo_generation::plane_generation::generatePlane(5, 5));
 	// geo_generation::geo_data_to_mesh::streetGeneration();
 
 	while (!glfwWindowShouldClose(window)) {
@@ -46,12 +47,12 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 
 		glm::mat4 mvp = render_manager.mvp_matrix(camera);
 
-		for (auto& object : scene::object_manager.getAllObjects()) {
+		for (auto& value : scene::object_manager.getAllObjects()) {
+			glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 			unsigned int matrix_id = glGetUniformLocation(
 					shader_blue_program, "mvp");					// needs to be redone when an object manager exists
 			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
-			render_manager.rendering(shader_blue_program, mvp, object.getMesh());
-			// glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+			render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
 		}
 
 		glfwSwapBuffers(window);

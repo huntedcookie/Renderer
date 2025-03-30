@@ -33,14 +33,15 @@ Indices geo_generation::plane_generation::generatePlaneIndices(int rows, int col
 	return indices_generated;
 }
 
-std::tuple<Vertecies, Indices> geo_generation::plane_generation::generatePlane(int rows, int collumns) {
+Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
 	Vertecies vertecies;
 	Indices indices;
 	indices = generatePlaneIndices(rows, collumns);
 	vertecies = generatePlaneVertices(rows, collumns);
 	indices.shrink_to_fit();
 	vertecies.shrink_to_fit();
-	return {vertecies, indices};
+	Mesh mesh = {vertecies, indices};
+	return mesh;
 }
 
 std::tuple<Vertecies, Indices>
