@@ -17,6 +17,6 @@ namespace geo_generation {
 	} // namespace plane_generation
 
 	namespace geo_data_to_mesh {
-		std::tuple<Vertecies, Indices> streetGeneration(std::vector<Node> Nodes, std::vector<Way> ways);
+		Mesh streetGeneration(std::vector<Node>* Nodes, std::vector<Way>* ways);
 	}
 } // namespace geo_generation

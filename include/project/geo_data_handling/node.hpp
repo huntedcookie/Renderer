@@ -4,8 +4,8 @@
 
 struct NodeData {
 	int id;
-	int lat;
-	int lon;
+	float lat;
+	float lon;
 };
 
 class Node {

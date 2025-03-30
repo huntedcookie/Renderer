@@ -1,6 +1,8 @@
 #include <fstream>
 
+#include <iostream>
 #include <project\geo_data_handling\geo_data_import.hpp>
+#include <string>
 
 json geo_data_import::import_json(const std::string path) {
 	// TODO requires validations
@@ -17,11 +19,9 @@ std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoDat
 			continue;
 		}
 		for (const auto& value : item.value()) {
-			auto test = item.value();
 			if (value["type"] == "node") {
-				Node current_node(
-						{static_cast<int>(value["id"]), static_cast<int>(value["lat"]),
-						 static_cast<int>(value["lon"])});
+				// std::cout << "tst" << std::to_string(static_cast<float>(value["lat"])) << std::endl;
+				Node current_node({static_cast<int>(value["id"]), value["lat"], value["lon"]});
 				nodes.push_back(current_node);
 			} else if (value["type"] == "way") {
 				Way current_way(value["nodes"]);

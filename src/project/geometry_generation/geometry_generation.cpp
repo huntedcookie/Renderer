@@ -1,6 +1,8 @@
 #include "project\geometry_generation\geometry_generation.hpp"
 #include <iostream>
 #include <math.h>
+#include <string>
+#include <tuple>
 #include <vector>
 
 using namespace geo_generation;
@@ -44,9 +46,19 @@ Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
 	return mesh;
 }
 
-std::tuple<Vertecies, Indices>
-geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node> nodes, std::vector<Way> ways) {
-	for (int i = 0; i < nodes.size(); i++) {
-		std::cout << "t" << std::endl;
+Mesh geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node>* nodes, std::vector<Way>* ways) {
+	Vertecies vertecies = {};
+	Indices indices = {};
+	float lat_offset = nodes->at(0).getNodeData().lat * 500.0;
+	float lon_offset = nodes->at(0).getNodeData().lon * 500.0;
+	for (int i = 0; i < nodes->size(); i++) {
+		vertecies.push_back(nodes->at(i).getNodeData().lat * 500.0 - lat_offset);
+		vertecies.push_back(0.0f);
+		vertecies.push_back(nodes->at(i).getNodeData().lon * 500.0 - lon_offset);
+		indices.push_back(i);
 	}
+	indices.shrink_to_fit();
+	vertecies.shrink_to_fit();
+	Mesh mesh = {vertecies, indices};
+	return mesh;
 }
