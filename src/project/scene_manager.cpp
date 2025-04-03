@@ -36,17 +36,14 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 
 	scene::geo_manager.requestGeoData();
-	// scene::object_manager.createObject("terrain", geo_generation::plane_generation::generatePlane(1, 1));
-	scene::object_manager.createObject(
-			"streets", geo_generation::geo_data_to_mesh::streetGeneration(
-							   scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
+	std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
+			scene::geo_manager.getNodes(), scene::geo_manager.getWays());
+	scene::object_manager.createObject("streets", street_meshes);
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
-		// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-
 		glm::mat4 mvp = render_manager.mvp_matrix(camera);
 
 		for (auto& value : scene::object_manager.getAllObjects()) {

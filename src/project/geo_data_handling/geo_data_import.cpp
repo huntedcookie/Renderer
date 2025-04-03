@@ -20,8 +20,7 @@ std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoDat
 		}
 		for (const auto& value : item.value()) {
 			if (value["type"] == "node") {
-				// std::cout << "tst" << std::to_string(static_cast<float>(value["lat"])) << std::endl;
-				Node current_node({static_cast<int>(value["id"]), value["lat"], value["lon"]});
+				Node current_node({static_cast<long int>(value["id"]), value["lat"], value["lon"]});
 				nodes.push_back(current_node);
 			} else if (value["type"] == "way") {
 				Way current_way(value["nodes"]);

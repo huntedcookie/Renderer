@@ -3,9 +3,9 @@
 #include <vector>
 
 struct NodeData {
-	int id;
-	float lat;
-	float lon;
+	long int id;
+	double lat;
+	double lon;
 };
 
 class Node {

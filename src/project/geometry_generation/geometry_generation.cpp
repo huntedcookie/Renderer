@@ -46,19 +46,28 @@ Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
 	return mesh;
 }
 
-Mesh geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node>* nodes, std::vector<Way>* ways) {
-	Vertecies vertecies = {};
-	Indices indices = {};
-	float lat_offset = nodes->at(0).getNodeData().lat * 500.0;
-	float lon_offset = nodes->at(0).getNodeData().lon * 500.0;
-	for (int i = 0; i < nodes->size(); i++) {
-		vertecies.push_back(nodes->at(i).getNodeData().lat * 500.0 - lat_offset);
-		vertecies.push_back(0.0f);
-		vertecies.push_back(nodes->at(i).getNodeData().lon * 500.0 - lon_offset);
-		indices.push_back(i);
+std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node>* nodes, std::vector<Way>* ways) {
+	std::vector<Mesh> mesh = {};
+	int ind = 0;
+	double lat_offset = nodes->at(0).getNodeData().lat * 500.0;
+	double lon_offset = nodes->at(0).getNodeData().lon * 500.0;
+	for (int way_index = 0; way_index < ways->size(); way_index++) {
+		Vertecies vertecies = {};
+		Indices indices = {};
+		std::vector<int> street_nodes = ways->at(way_index).getNodes();
+		for (int node = 0; node < street_nodes.size(); node++) {
+			for (int i = 0; i < nodes->size(); i++) {
+				if (nodes->at(i).getNodeData().id == street_nodes[node]) {
+					vertecies.push_back(nodes->at(i).getNodeData().lat * 500.0 - lat_offset);
+					vertecies.push_back(0.0f);
+					vertecies.push_back(nodes->at(i).getNodeData().lon * 500.0 - lon_offset);
+					indices.push_back(ind);
+					ind++;
+				}
+			}
+		}
+		mesh.push_back({vertecies, indices});
 	}
-	indices.shrink_to_fit();
-	vertecies.shrink_to_fit();
-	Mesh mesh = {vertecies, indices};
+	mesh.shrink_to_fit();
 	return mesh;
 }

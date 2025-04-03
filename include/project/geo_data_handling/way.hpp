@@ -10,4 +10,5 @@ public:
 		nodes = geo_data_nodes;
 		nodes.shrink_to_fit();
 	}
+	std::vector<int> getNodes() { return nodes; }
 };
