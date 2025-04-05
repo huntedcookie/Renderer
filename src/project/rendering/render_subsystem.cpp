@@ -84,7 +84,7 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 void RenderManager::rendering(int program, glm::mat4 model_view_projection_matrix, MeshObject mesh) {
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
-	glDrawElements(GL_TRIANGLE_STRIP, mesh.getIndices().size(), GL_UNSIGNED_INT, 0);
+	glDrawElements(GL_LINES, mesh.getIndices().size() + 1, GL_UNSIGNED_INT, 0);
 }
 
 unsigned int RenderManager::generateFbo() {

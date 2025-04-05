@@ -14,7 +14,7 @@
 
 class scene {
 private:
-	Camera camera = Camera(glm::vec3(0.0f, 2.0f, 0.0f));
+	Camera camera = Camera(glm::vec3(0.0f, 2.0f, 3.0f));
 	GLFWwindow* init();
 	GLFWwindow* createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title);
 	void onScreenRendering(GLFWwindow* window, Camera camera);

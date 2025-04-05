@@ -2,6 +2,7 @@
 #include <../../../thirdparty\glad\glad\glad.h>
 
 #include <project/scene_manager.hpp>
+#include <string>
 
 GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -34,11 +35,12 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
 	int shader_blue_program = render_manager.useShader(
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
-
-	scene::geo_manager.requestGeoData();
-	std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
-			scene::geo_manager.getNodes(), scene::geo_manager.getWays());
-	scene::object_manager.createObject("streets", street_meshes);
+	{
+		scene::geo_manager.requestGeoData();
+		std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
+				scene::geo_manager.getNodes(), scene::geo_manager.getWays());
+		scene::object_manager.createObject("streets", street_meshes);
+	}
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
