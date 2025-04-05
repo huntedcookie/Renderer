@@ -15,6 +15,7 @@ target_sources(myexe PRIVATE
     project/action_handling/camera_actions.cpp
     ../thirdparty/glad/glad.c
 )
+
 target_compile_features(myexe PUBLIC cxx_std_23)
 target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../include)
 target_include_directories(myexe PUBLIC ${CMAKE_CURRENT_LIST_DIR}/../thirdparty)
@@ -37,3 +38,17 @@ target_link_libraries(myexe glm)
 FetchContent_Declare(json GIT_REPOSITORY https://github.com/nlohmann/json.git GIT_TAG v3.11.3)
 FetchContent_MakeAvailable(json)
 target_link_libraries(myexe nlohmann_json::nlohmann_json)
+
+#imgui
+FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG v1.91.9)
+FetchContent_MakeAvailable(imgui)
+add_library(imgui STATIC
+    ${CMAKE_CURRENT_LIST_DIR}/../build/_deps/imgui-src/imgui.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../build/_deps/imgui-src/imgui_demo.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../build/_deps/imgui-src/imgui_draw.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../build/_deps/imgui-src/imgui_tables.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../build/_deps/imgui-src/imgui_widgets.cpp
+)
+target_link_libraries(myexe imgui)
+
+
