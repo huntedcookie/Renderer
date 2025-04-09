@@ -1,8 +1,14 @@
+
 #include "project/geometry_generation/geometry_generation.hpp"
 #include <../../../thirdparty\glad\glad\glad.h>
 
 #include <project/scene_manager.hpp>
 #include <string>
+
+#include <imgui.h>
+
+#include <backends/imgui_impl_glfw.h>
+#include <backends/imgui_impl_opengl3.h>
 
 GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -30,18 +36,6 @@ GLFWwindow* scene::init() {
 	return window;
 }
 
-void setUpImgui() { // move to own folder once it is working
-	// Setup Dear ImGui context
-	IMGUI_CHECKVERSION();
-	ImGui::CreateContext();
-	ImGuiIO& io = ImGui::GetIO();
-	// Setup Platform/Renderer bindings
-	ImGui_ImplGlfw_InitForOpenGL(window, true);
-	ImGui_ImplOpenGL3_Init(glsl_version);
-	// Setup Dear ImGui style
-	ImGui::StyleColorsDark();
-}
-
 void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	int shader_red_program = scene::render_manager.useShader(
 			"../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
@@ -54,14 +48,18 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		scene::object_manager.createObject("streets", street_meshes);
 	}
 
-	setUpImgui();
+	IMGUI_CHECKVERSION();
+	ImGui::CreateContext();
+	ImGui::StyleColorsDark();
+	ImGui_ImplGlfw_InitForOpenGL(window, true);
+	ImGui_ImplOpenGL3_Init("#version 330");
+
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
 		glm::mat4 mvp = render_manager.mvp_matrix(camera);
 
-		// feed inputs to dear imgui, start new frame
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
@@ -74,15 +72,16 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
 		}
 
-		// render your GUI
 		ImGui::Begin("Demo window");
 		ImGui::Button("Hello!");
 		ImGui::End();
-		// Render dear imgui into screen
 		ImGui::Render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
+	ImGui_ImplOpenGL3_Shutdown();
+	ImGui_ImplGlfw_Shutdown();
+	ImGui::DestroyContext();
 }
