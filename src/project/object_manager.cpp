@@ -3,9 +3,12 @@
 #include <project\object_manager.hpp>
 #include <string>
 
-void ObjectManager::createObject(std::vector<std::string> name_in, std::vector<Mesh> mesh_in) {
-	for (unsigned int index = 0; index < mesh_in.size(); index++) {
-		Object created_object(name_in[index] + std::to_string(index), mesh_in[index]);
-		objects.insert({name_in[index] + std::to_string(index), created_object});
+void ObjectManager::createObject(std::vector<std::string> name, std::vector<Mesh> mesh, std::vector<Tags> tags) {
+	for (unsigned int index = 0; index < mesh.size(); index++) {
+		std::string object_name = name[index] + std::to_string(index);
+		Mesh object_mesh = mesh[index];
+		Tags object_tags = tags[index];
+		Object created_object(object_name, object_mesh, object_tags);
+		objects.insert({object_name, created_object});
 	}
 }

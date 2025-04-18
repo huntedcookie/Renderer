@@ -49,10 +49,12 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
 				scene::geo_manager.getNodes(), scene::geo_manager.getWays());
 		std::vector<std::string> street_names = {};
+		std::vector<Tags> street_tags = {};
 		for (unsigned int index; index < ways.size(); index++) {
 			street_names.push_back(ways[index].getName());
+			street_tags.push_back(ways[index].getTags());
 		}
-		scene::object_manager.createObject(street_names, street_meshes);
+		scene::object_manager.createObject(street_names, street_meshes, street_tags);
 	}
 
 	IMGUI_CHECKVERSION();
@@ -62,6 +64,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	ImGui_ImplOpenGL3_Init("#version 330");
 
 	const char* street_name = "street name not set";
+	std::string debug_tags_text;
 	int number_streets_to_render = 0;
 	auto street_objects = scene::object_manager.getAllObjects();
 
@@ -95,7 +98,12 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 				render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
 				index++;
 			} else {
-				street_name = value.first.c_str();
+				// debug_tags_text.app
+				// street_name = value.first.c_str();
+				Tags object_tags = value.second.getTags();
+				auto test = object_tags["name"] + "\n" +
+							object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
+				street_name = test.c_str();
 				break;
 			}
 		}

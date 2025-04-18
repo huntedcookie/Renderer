@@ -8,12 +8,12 @@ class Object {
 private:
 	std::string name;
 	MeshObject mesh;
+	Tags tags;
 
 public:
-	Object(std::string name_in, Mesh mesh_in) : mesh(mesh_in) {
-		name = name_in;
-		// mesh.generatePlane(mesh.getVerteciesPtr(), mesh.getIndicesPtr(), 2, 2);
+	Object(std::string name, MeshObject mesh, Tags tags) : mesh(mesh), tags(tags), name(name) {
 		mesh.generate_RenderingBuffers();
 	}
 	MeshObject getMesh() { return mesh; }
+	Tags getTags() { return tags; }
 };
