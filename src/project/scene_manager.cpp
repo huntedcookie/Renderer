@@ -43,8 +43,8 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 	{
 		scene::geo_manager.requestGeoData();
-		std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
-				scene::geo_manager.getNodes(), scene::geo_manager.getWays());
+		std::vector<Mesh> street_meshes (geo_generation::geo_data_to_mesh::streetGeneration(
+				scene::geo_manager.getNodes(), scene::geo_manager.getWays())); //use direct init here, to avoid copying the vector
 		scene::object_manager.createObject("streets", street_meshes);
 	}
 
@@ -64,7 +64,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 
-		for (auto& value : scene::object_manager.getAllObjects()) {
+		for (const auto& value : scene::object_manager.getAllObjects()) {
 			glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 			unsigned int matrix_id = glGetUniformLocation(
 					shader_blue_program, "mvp");					// needs to be redone when an object manager exists

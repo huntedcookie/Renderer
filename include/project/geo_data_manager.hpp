@@ -22,6 +22,6 @@ private:
 
 public:
 	void requestGeoData(/* TODO later Bounding Box or Source can be given here*/);
-	std::vector<Node>* getNodes() { return &nodes; };
+	std::vector<Node>& getNodes() { return nodes; };
 	std::vector<Way>* getWays() { return &ways; };
 };
