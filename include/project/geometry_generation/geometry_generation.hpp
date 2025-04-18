@@ -6,14 +6,15 @@
 #include "../geo_data_handling/way.hpp"
 
 using Vertecies = std::vector<float>;
-using Indices = std::vector<unsigned int>;
+using Indices = std::vector<unsigned size_t>;
 using Mesh = std::tuple<Vertecies, Indices>;
 
 namespace geo_generation {
 	namespace plane_generation {
-		Vertecies generatePlaneVertices(int rows, int collumns);
-		Indices generatePlaneIndices(int rows, int collumns);
-		Mesh generatePlane(int rows, int collumns);
+		//use size_t for unsigned int to ensure input is >=0
+		Vertecies generatePlaneVertices(size_t rows, size_t collumns);
+		Indices generatePlaneIndices(size_t rows, size_t collumns);
+		Mesh generatePlane(size_t rows, size_t collumns);
 	} // namespace plane_generation
 
 	namespace geo_data_to_mesh {

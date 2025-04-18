@@ -11,6 +11,7 @@ private:
 	std::map<std::string /*name*/, Object> objects;
 
 public:
-	void createObject(std::string name_in, std::vector<Mesh> mesh_in);
+	//&& for string to avoid copy of string, const & for vector to avoid copy
+	void createObject(std::string&& name_in, const std::vector<Mesh>& mesh_in);
 	std::map<std::string, Object> getAllObjects() { return objects; }
 };

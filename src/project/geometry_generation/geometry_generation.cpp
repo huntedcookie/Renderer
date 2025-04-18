@@ -8,11 +8,11 @@
 using namespace geo_generation;
 using namespace plane_generation;
 
-Vertecies geo_generation::plane_generation::generatePlaneVertices(int rows, int collumns) {
-	int vertecies_needed = (rows + 1) * (collumns + 1);
+Vertecies geo_generation::plane_generation::generatePlaneVertices(size_t rows, size_t collumns) {
+	size_t vertecies_needed = (rows + 1) * (collumns + 1);
 	const float scale_value = 0.2;
 	Vertecies vertecies_generated = {};
-	for (int i = 0; i < vertecies_needed; i++) {
+	for (size_t i = 0; i < vertecies_needed; i++) {
 		float vertex_x_pos = static_cast<float>(i % (rows + 1));
 		float vertex_z_pos = floor(((collumns + 1) / static_cast<float>(vertecies_needed)) * static_cast<float>(i));
 		vertex_x_pos *= scale_value;
@@ -23,19 +23,19 @@ Vertecies geo_generation::plane_generation::generatePlaneVertices(int rows, int 
 	return vertecies_generated;
 }
 
-Indices geo_generation::plane_generation::generatePlaneIndices(int rows, int collumns) {
-	int num_indices = rows * collumns * 2;
+Indices geo_generation::plane_generation::generatePlaneIndices(size_t rows, size_t collumns) {
+	size_t num_indices = rows * collumns * 2;
 	Indices indices_generated = {};
 	for (float i = 0.0f; i < num_indices; i++) {
-		unsigned int first_indice = floor(i * 0.5f) + floor(i * (1.0f / (static_cast<float>(rows) * 2.0)));
-		unsigned int second_indice = first_indice + rows + 1 + (static_cast<unsigned int>(i) % 2);
-		unsigned int third_indice = second_indice + 1 - (rows + 2) * (static_cast<unsigned int>(i) % 2);
+		size_t first_indice = floor(i * 0.5f) + floor(i * (1.0f / (static_cast<float>(rows) * 2.0)));
+		size_t second_indice = first_indice + rows + 1 + (static_cast<unsigned size_t>(i) % 2);
+		size_t third_indice = second_indice + 1 - (rows + 2) * (static_cast<size_t>(i) % 2);
 		indices_generated.insert(indices_generated.end(), {first_indice, second_indice, third_indice});
 	}
 	return indices_generated;
 }
 
-Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
+Mesh geo_generation::plane_generation::generatePlane(size_t rows, size_t collumns) {
 	Vertecies vertecies;
 	Indices indices;
 	indices = generatePlaneIndices(rows, collumns);
@@ -48,15 +48,15 @@ Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
 
 std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node>* nodes, std::vector<Way>* ways) {
 	std::vector<Mesh> mesh = {};
-	int ind = 0;
+	size_t ind = 0;
 	double lat_offset = nodes->at(0).getNodeData().lat * 500.0;
 	double lon_offset = nodes->at(0).getNodeData().lon * 500.0;
-	for (int way_index = 0; way_index < ways->size(); way_index++) {
+	for (size_t way_index = 0; way_index < ways->size(); way_index++) {
 		Vertecies vertecies = {};
 		Indices indices = {};
-		std::vector<int> street_nodes = ways->at(way_index).getNodes();
-		for (int node = 0; node < street_nodes.size(); node++) {
-			for (int i = 0; i < nodes->size(); i++) {
+		std::vector<size_t> street_nodes = ways->at(way_index).getNodes();
+		for (size_t node = 0; node < street_nodes.size(); node++) {
+			for (size_t i = 0; i < nodes->size(); i++) {
 				if (nodes->at(i).getNodeData().id == street_nodes[node]) {
 					vertecies.push_back(nodes->at(i).getNodeData().lat * 500.0 - lat_offset);
 					vertecies.push_back(0.0f);
