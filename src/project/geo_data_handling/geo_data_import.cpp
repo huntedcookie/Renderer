@@ -23,7 +23,13 @@ std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoDat
 				Node current_node({static_cast<long int>(value["id"]), value["lat"], value["lon"]});
 				nodes.push_back(current_node);
 			} else if (value["type"] == "way") {
-				Way current_way(value["nodes"]);
+				// for (auto& element : value["tags"].items()) {
+				// 	// tags.push_back(element.key())
+				// 	std::cout << element.key() << "   " << element.value() << std::endl;
+				// }
+				std::vector<std::string> tags = {value["tags"]["name"]};
+				// std::tuple<std::vector<string>, std::vector<string>> tags = {value["tags"]["name"], "TEST"};
+				Way current_way(tags, value["nodes"]);
 				ways.push_back(current_way);
 			}
 		}

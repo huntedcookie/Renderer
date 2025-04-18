@@ -1,913 +1,817 @@
 {
     "version": 0.6,
-    "generator": "Overpass API 0.7.62.4 2390de5a",
+    "generator": "Overpass API 0.7.62.5 1bd436f1",
     "osm3s": {
-        "timestamp_osm_base": "2025-01-03T16:09:09Z",
+        "timestamp_osm_base": "2025-04-18T12:38:15Z",
         "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
     },
     "elements": [
         {
+            "type": "node",
+            "id": 248846120,
+            "lat": 49.4623086,
+            "lon": 10.9867363,
+            "tags": {
+                "TMC:cid_58:tabcd_1:Class": "Point",
+                "TMC:cid_58:tabcd_1:Direction": "both",
+                "TMC:cid_58:tabcd_1:LCLversion": "9.00",
+                "TMC:cid_58:tabcd_1:LocationCode": "27904",
+                "TMC:cid_58:tabcd_1:PrevLocationCode": "31682",
+                "button_operated": "no",
+                "highway": "traffic_signals",
+                "tactile_paving": "no",
+                "traffic_signals:sound": "no",
+                "traffic_signals:vibration": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 309111502,
+            "lat": 49.4602386,
+            "lon": 10.9874695,
+            "tags": {
+                "bench": "yes",
+                "bin": "yes",
+                "bus": "yes",
+                "bus_routes": "67;152;173;174;178",
+                "highway": "bus_stop",
+                "lit": "yes",
+                "name": "Flößaustraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "platform:width": "1.5",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2262:0:2",
+                "shelter": "yes",
+                "tactile_paving": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 322762312,
+            "lat": 49.4617654,
+            "lon": 10.9914372,
+            "tags": {
+                "bench": "yes",
+                "bin": "yes",
+                "bus": "yes",
+                "highway": "bus_stop",
+                "kerb": "raised",
+                "kerb:height": "0.1",
+                "lit": "yes",
+                "name": "Steubenstraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "platform:width": "1.3",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2264:0:2",
+                "shelter": "yes",
+                "tactile_paving": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 354618532,
+            "lat": 49.4621553,
+            "lon": 10.9869801,
+            "tags": {
+                "bench": "no",
+                "bin": "yes",
+                "bus": "yes",
+                "highway": "bus_stop",
+                "lit": "no",
+                "name": "Kaiserstraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "platform:width": "2.0",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2261:0:1",
+                "shelter": "yes",
+                "tactile_paving": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 354618534,
+            "lat": 49.4620022,
+            "lon": 10.9867163,
+            "tags": {
+                "bench": "yes",
+                "bin": "yes",
+                "bus": "yes",
+                "bus_routes": "67;112;113;152",
+                "highway": "bus_stop",
+                "kerb": "raised",
+                "kerb:height": "0.05",
+                "lit": "no",
+                "name": "Kaiserstraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "platform:width": "2.5",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2261:0:2",
+                "shelter": "no",
+                "tactile_paving": "no",
+                "wheelchair": "limited"
+            }
+        },
+        {
+            "type": "node",
+            "id": 3872550457,
+            "lat": 49.4614004,
+            "lon": 10.9908841,
+            "tags": {
+                "bench": "no",
+                "bin": "yes",
+                "bus": "yes",
+                "highway": "bus_stop",
+                "lit": "yes",
+                "name": "Steubenstraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2264:0:3",
+                "shelter": "no",
+                "tactile_paving": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 3872551357,
+            "lat": 49.4631548,
+            "lon": 10.9916491,
+            "tags": {
+                "bench": "no",
+                "bin": "yes",
+                "bus": "yes",
+                "highway": "bus_stop",
+                "lit": "no",
+                "name": "Kornstraße",
+                "network": "Verkehrsverbund Großraum Nürnberg",
+                "network:short": "VGN",
+                "network:wikidata": "Q2516463",
+                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
+                "operator": "INFRA",
+                "platform:width": "3.5",
+                "public_transport": "platform",
+                "ref:IFOPT": "de:09563:2263:0:1",
+                "shelter": "no",
+                "tactile_paving": "no",
+                "wheelchair": "yes"
+            }
+        },
+        {
+            "type": "node",
+            "id": 4735673125,
+            "lat": 49.4611353,
+            "lon": 10.9872580,
+            "tags": {
+                "button_operated": "no",
+                "crossing": "traffic_signals",
+                "highway": "traffic_signals",
+                "lanes:backward": "2",
+                "tactile_paving": "no",
+                "traffic_signals:sound": "no",
+                "traffic_signals:vibration": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 4735789421,
+            "lat": 49.4610466,
+            "lon": 10.9876930,
+            "tags": {
+                "button_operated": "no",
+                "crossing": "traffic_signals",
+                "highway": "traffic_signals",
+                "tactile_paving": "no",
+                "traffic_signals:sound": "no",
+                "traffic_signals:vibration": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 4735789521,
+            "lat": 49.4609089,
+            "lon": 10.9870788,
+            "tags": {
+                "button_operated": "no",
+                "crossing": "traffic_signals",
+                "highway": "traffic_signals",
+                "tactile_paving": "no",
+                "traffic_signals:sound": "no",
+                "traffic_signals:vibration": "no"
+            }
+        },
+        {
+            "type": "node",
+            "id": 4735789621,
+            "lat": 49.4607982,
+            "lon": 10.9874650,
+            "tags": {
+                "button_operated": "no",
+                "crossing": "traffic_signals",
+                "highway": "traffic_signals",
+                "tactile_paving": "no",
+                "traffic_signals:sound": "no",
+                "traffic_signals:vibration": "no"
+            }
+        },
+        {
             "type": "way",
-            "id": 4020286,
+            "id": 23218486,
             "nodes": [
-                440666,
-                2940935739,
-                9453317754,
-                418688097,
-                1696755843,
-                1038286533,
-                440665
+                248846095,
+                5657062709,
+                1596090876
             ],
             "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "highway": "secondary_link",
+                "cycleway:both": "separate",
+                "highway": "secondary",
                 "lanes": "2",
                 "lit": "yes",
-                "maxspeed": "50",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
+                "maxspeed": "30",
+                "name": "Kaiserstraße",
+                "ref": "St 2242",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
+                "source:maxspeed": "sign",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 4020288,
+            "id": 46994397,
             "nodes": [
-                295521,
-                440662
+                308123882,
+                4735789621,
+                4727358790,
+                21748548
             ],
             "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "hgv": "delivery",
-                "highway": "secondary",
-                "lane_markings": "no",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Hanauer Straße",
-                "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "width": "7"
-            }
-        },
-        {
-            "type": "way",
-            "id": 10200036,
-            "nodes": [
-                440662,
-                529359032,
-                2733485939,
-                4704334513,
-                4704334508,
-                295544
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "hgv": "delivery",
-                "highway": "secondary",
-                "lanes": "2",
-                "lanes:forward": "1",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Hanauer Straße",
-                "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:35347/35348"
-            }
-        },
-        {
-            "type": "way",
-            "id": 10200037,
-            "nodes": [
-                440664,
-                295521
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "hgv": "delivery",
-                "highway": "secondary",
-                "lane_markings": "no",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Hanauer Straße",
-                "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "width": "7"
-            }
-        },
-        {
-            "type": "way",
-            "id": 30909675,
-            "nodes": [
-                295521,
-                565446240,
-                1613749039,
-                8123648331,
-                4413967201,
-                300017368,
-                3268826835,
-                8405839051,
-                1174102435,
-                943783009,
-                4210342726,
-                9453314485,
-                3896497148,
-                295576
-            ],
-            "tags": {
-                "bicycle": "no",
-                "cycleway:left": "no",
-                "cycleway:right": "separate",
-                "dual_carriageway": "yes",
-                "foot": "no",
-                "highway": "primary",
-                "lanes": "3",
-                "lit": "yes",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "shoulder": "no",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:35345/27965"
-            }
-        },
-        {
-            "type": "way",
-            "id": 98478768,
-            "nodes": [
-                440662,
-                440664
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "dual_carriageway": "yes",
-                "foot": "use_sidepath",
-                "highway": "primary",
-                "lanes": "2",
-                "lit": "yes",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "shoulder": "no",
-                "surface": "asphalt",
-                "tmc": "DE:35345"
-            }
-        },
-        {
-            "type": "way",
-            "id": 98481227,
-            "nodes": [
-                440665,
-                2733485930,
-                2055173794,
-                440642,
-                2055173815,
-                418688094,
-                2055173858,
-                440643,
-                36236968,
-                2055173848,
-                418688089,
-                11937174,
-                293475133,
-                8405468743,
-                565447447,
-                11937156
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "dual_carriageway": "yes",
-                "foot": "use_sidepath",
-                "highway": "primary",
-                "lanes": "2",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:27964/35345"
-            }
-        },
-        {
-            "type": "way",
-            "id": 98481230,
-            "nodes": [
-                440666,
-                9453317756,
-                565445243,
-                440664
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "hgv": "delivery",
-                "highway": "secondary",
-                "lanes": "3",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Hanauer Straße",
-                "oneway": "yes",
-                "sidewalk": "no",
-                "surface": "asphalt",
-                "tmc": "DE:35347/35348",
-                "turn:lanes": "left|through|through"
-            }
-        },
-        {
-            "type": "way",
-            "id": 98481234,
-            "nodes": [
-                440664,
-                565445746,
-                440665
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "dual_carriageway": "yes",
-                "foot": "use_sidepath",
-                "highway": "primary",
-                "lanes": "3",
-                "lit": "yes",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "parking:both": "no",
-                "shoulder": "no",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:27964/35345"
-            }
-        },
-        {
-            "type": "way",
-            "id": 269170230,
-            "nodes": [
-                2733485916,
-                9453317758,
-                565446243,
-                440662
-            ],
-            "tags": {
-                "bicycle": "no",
-                "dual_carriageway": "yes",
-                "foot": "no",
-                "highway": "primary",
-                "lanes": "5",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "surface": "asphalt",
-                "tmc": "DE:35345/27965",
-                "turn:lanes": "left|through|through|through|right"
-            }
-        },
-        {
-            "type": "way",
-            "id": 290579662,
-            "nodes": [
-                11937303,
-                565447487,
-                2940935725,
-                361843,
-                2940935729,
-                10960099271,
-                361844,
-                10960099272,
-                418688086,
-                295496,
-                1130784944,
-                11303563836,
-                295497,
-                2055173902,
-                418688083,
-                10960086470,
-                11303563808,
-                1038286535,
-                11303563793,
-                11303563790,
-                3960527969
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "highway": "primary",
-                "lanes": "2",
-                "maxspeed": "60",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "parking:both": "no",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:27964/35345"
-            }
-        },
-        {
-            "type": "way",
-            "id": 392862082,
-            "nodes": [
-                3960527969,
-                9453317757,
-                565445749,
-                295521
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "dual_carriageway": "yes",
-                "foot": "use_sidepath",
-                "highway": "primary",
-                "lanes": "6",
-                "lit": "yes",
-                "maxspeed": "60",
-                "name": "Georg-Brauchle-Ring",
-                "oneway": "yes",
-                "parking:both": "no",
-                "shoulder": "no",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
-                "surface": "asphalt",
-                "tmc": "DE:27964/35345",
-                "turn:lanes": "left|left|through|through|through|right"
-            }
-        },
-        {
-            "type": "way",
-            "id": 392862084,
-            "nodes": [
-                3960527972,
-                440666
-            ],
-            "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
-                "hgv": "delivery",
+                "cycleway:right": "no",
                 "highway": "secondary",
                 "lanes": "4",
                 "lit": "yes",
                 "maxspeed": "50",
-                "name": "Hanauer Straße",
+                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
+                "name": "Schwabacher Straße",
+                "name:etymology:wikidata": "Q14889",
                 "oneway": "yes",
-                "sidewalk:left": "no",
-                "sidewalk:right": "separate",
+                "ref": "St 2407",
+                "sidewalk": "right",
+                "sidewalk:right:surface": "paving_stones",
+                "smoothness": "good",
                 "surface": "asphalt",
-                "tmc": "DE:35347/35348",
                 "turn:lanes": "left|through|through|right"
             }
         },
         {
             "type": "way",
-            "id": 392862086,
+            "id": 47139776,
             "nodes": [
-                3960527968,
-                11303563787,
-                4210342371,
-                4210342372,
-                9453317755,
-                1038276790,
-                295521
+                248845323,
+                3249815165,
+                2141185251,
+                3933540457,
+                261708594,
+                986874910,
+                261708596,
+                863393244,
+                251902462,
+                2141185265,
+                322763246,
+                3933540459,
+                248845345,
+                986874100,
+                1763680369,
+                995122215,
+                248845346
             ],
             "tags": {
-                "bicycle": "use_sidepath",
-                "foot": "use_sidepath",
+                "cycleway": "lane",
                 "highway": "tertiary",
-                "lanes": "4",
-                "lanes:backward": "1",
-                "lanes:forward": "3",
+                "lanes": "2",
                 "lit": "yes",
-                "maxspeed": "50",
-                "name": "Hanauer Straße",
-                "sidewalk": "separate",
-                "surface": "asphalt",
-                "turn:lanes:forward": "left|through|through;right"
+                "name": "Flößaustraße",
+                "sidewalk": "both",
+                "smoothness": "excellent",
+                "source": "HiRes aerial imagery",
+                "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 1149995645,
+            "id": 47139789,
             "nodes": [
-                472173,
-                472174,
-                2733485916
+                248845347,
+                248845348,
+                3661283935,
+                7026979259,
+                248846326,
+                251902599,
+                4735789421,
+                21748548
             ],
             "tags": {
-                "bicycle": "no",
-                "dual_carriageway": "yes",
-                "foot": "no",
-                "highway": "primary",
+                "highway": "tertiary",
+                "lit": "yes",
+                "maxspeed": "50",
+                "name": "Flößaustraße",
+                "source": "HiRes aerial imagery",
+                "source:maxspeed": "sign",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 56467420,
+            "nodes": [
+                248846120,
+                4735789422,
+                251903324,
+                4735789721,
+                248845364
+            ],
+            "tags": {
+                "cycleway:both": "no",
+                "highway": "secondary",
+                "lanes": "4",
+                "lanes:backward": "2",
+                "lanes:forward": "2",
+                "lit": "yes",
+                "maxspeed": "50",
+                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
+                "name": "Schwabacher Straße",
+                "name:etymology:wikidata": "Q14889",
+                "parking:both": "yes",
+                "parking:both:orientation": "parallel",
+                "parking:lane:both:parallel": "marked",
+                "ref": "St 2242",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 56689702,
+            "nodes": [
+                248845346,
+                8122235469,
+                3926992661,
+                248845347
+            ],
+            "tags": {
+                "cycleway:both": "separate",
+                "highway": "tertiary",
+                "lanes": "2",
+                "lit": "yes",
+                "maxspeed": "50",
+                "name": "Flößaustraße",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
+                "source": "HiRes aerial imagery",
+                "source:maxspeed": "sign",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 144377335,
+            "nodes": [
+                1596090876,
+                2516417828,
+                1748893797,
+                248846120
+            ],
+            "tags": {
+                "cycleway:both": "no",
+                "highway": "secondary",
                 "lanes": "3",
-                "maxspeed": "60",
-                "motorroad": "no",
-                "name": "Georg-Brauchle-Ring",
+                "lanes:backward": "1",
+                "lanes:forward": "2",
+                "lit": "yes",
+                "maxspeed": "30",
+                "name": "Kaiserstraße",
+                "ref": "St 2242",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
+                "source:maxspeed": "sign",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 144377342,
+            "nodes": [
+                21748548,
+                4727384189,
+                1001313465,
+                3926994261,
+                1001313426,
+                1001313452,
+                1788441549,
+                1001313445
+            ],
+            "tags": {
+                "cycleway:right": "no",
+                "highway": "secondary",
+                "lanes": "2",
+                "lit": "yes",
+                "maxspeed": "50",
+                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
+                "name": "Schwabacher Straße",
+                "name:etymology:wikidata": "Q14889",
                 "oneway": "yes",
+                "ref": "St 2407",
+                "sidewalk": "right",
+                "sidewalk:right:surface": "paving_stones",
+                "smoothness": "good",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 479682450,
+            "nodes": [
+                4734420223,
+                3927065457,
+                4735673124,
+                248846120
+            ],
+            "tags": {
+                "cycleway:both": "no",
+                "highway": "secondary",
+                "lanes": "4",
+                "lanes:backward": "2",
+                "lit": "yes",
+                "maxspeed": "50",
+                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
+                "name": "Schwabacher Straße",
+                "name:etymology:wikidata": "Q14889",
+                "ref": "St 2407",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
                 "surface": "asphalt",
-                "tmc": "DE:35345/27965"
+                "turn:lanes:forward": "left;through|through"
+            }
+        },
+        {
+            "type": "way",
+            "id": 480431658,
+            "nodes": [
+                21748548,
+                4735673125,
+                4734420223
+            ],
+            "tags": {
+                "cycleway:both": "no",
+                "highway": "secondary",
+                "lanes": "5",
+                "lanes:forward": "2",
+                "lit": "yes",
+                "maxspeed": "50",
+                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
+                "name": "Schwabacher Straße",
+                "name:etymology:wikidata": "Q14889",
+                "parking:both": "yes",
+                "parking:both:orientation": "parallel",
+                "parking:lane:left:parallel": "lay_by",
+                "parking:lane:right:parallel": "marked",
+                "ref": "St 2407",
+                "sidewalk": "both",
+                "sidewalk:both:surface": "paving_stones",
+                "smoothness": "excellent",
+                "surface": "asphalt",
+                "turn:lanes:backward": "left|through|through;right"
             }
         },
         {
             "type": "node",
-            "id": 295496,
-            "lat": 48.1762641,
-            "lon": 11.5238843
+            "id": 248846095,
+            "lat": 49.4613376,
+            "lon": 10.9829576
         },
         {
             "type": "node",
-            "id": 295497,
-            "lat": 48.1763201,
-            "lon": 11.5244038
+            "id": 5657062709,
+            "lat": 49.4613842,
+            "lon": 10.9830710
         },
         {
             "type": "node",
-            "id": 361843,
-            "lat": 48.1760130,
-            "lon": 11.5228080
+            "id": 21748548,
+            "lat": 49.4609691,
+            "lon": 10.9873319
         },
         {
             "type": "node",
-            "id": 361844,
-            "lat": 48.1761339,
-            "lon": 11.5232081
+            "id": 248845348,
+            "lat": 49.4614612,
+            "lon": 10.9896868
         },
         {
             "type": "node",
-            "id": 440642,
-            "lat": 48.1765577,
-            "lon": 11.5251817
+            "id": 248846120,
+            "lat": 49.4623086,
+            "lon": 10.9867363
         },
         {
             "type": "node",
-            "id": 440643,
-            "lat": 48.1764757,
-            "lon": 11.5237989
+            "id": 248846326,
+            "lat": 49.4612052,
+            "lon": 10.9884479
         },
         {
             "type": "node",
-            "id": 11937156,
-            "lat": 48.1759216,
-            "lon": 11.5220048
+            "id": 251902599,
+            "lat": 49.4611675,
+            "lon": 10.9882585
         },
         {
             "type": "node",
-            "id": 11937174,
-            "lat": 48.1762232,
-            "lon": 11.5227356
+            "id": 251903324,
+            "lat": 49.4629718,
+            "lon": 10.9864261
         },
         {
             "type": "node",
-            "id": 11937303,
-            "lat": 48.1757866,
-            "lon": 11.5222505
+            "id": 308123882,
+            "lat": 49.4600391,
+            "lon": 10.9877806
         },
         {
             "type": "node",
-            "id": 36236968,
-            "lat": 48.1764263,
-            "lon": 11.5234974
+            "id": 1001313426,
+            "lat": 49.4600023,
+            "lon": 10.9876561
         },
         {
             "type": "node",
-            "id": 293475133,
-            "lat": 48.1760912,
-            "lon": 11.5224242
+            "id": 1001313445,
+            "lat": 49.4592063,
+            "lon": 10.9879014
         },
         {
             "type": "node",
-            "id": 418688083,
-            "lat": 48.1763429,
-            "lon": 11.5251424
+            "id": 1001313452,
+            "lat": 49.4595805,
+            "lon": 10.9878024
         },
         {
             "type": "node",
-            "id": 418688086,
-            "lat": 48.1762055,
-            "lon": 11.5235240
+            "id": 1001313465,
+            "lat": 49.4604248,
+            "lon": 10.9874825
         },
         {
             "type": "node",
-            "id": 418688089,
-            "lat": 48.1763050,
-            "lon": 11.5229894
+            "id": 1596090876,
+            "lat": 49.4619697,
+            "lon": 10.9844946
         },
         {
             "type": "node",
-            "id": 418688094,
-            "lat": 48.1765398,
-            "lon": 11.5244119
+            "id": 1748893797,
+            "lat": 49.4621408,
+            "lon": 10.9854636
         },
         {
             "type": "node",
-            "id": 565447447,
-            "lat": 48.1759739,
-            "lon": 11.5221132
+            "id": 1788441549,
+            "lat": 49.4593437,
+            "lon": 10.9878670
         },
         {
             "type": "node",
-            "id": 565447487,
-            "lat": 48.1758420,
-            "lon": 11.5223728
+            "id": 2516417828,
+            "lat": 49.4620905,
+            "lon": 10.9850984
         },
         {
             "type": "node",
-            "id": 1038286535,
-            "lat": 48.1763344,
-            "lon": 11.5262795
+            "id": 3661283935,
+            "lat": 49.4613293,
+            "lon": 10.9890698
         },
         {
             "type": "node",
-            "id": 1130784944,
-            "lat": 48.1762957,
-            "lon": 11.5241371
+            "id": 3926994261,
+            "lat": 49.4602389,
+            "lon": 10.9875650
         },
         {
             "type": "node",
-            "id": 2055173794,
-            "lat": 48.1765453,
-            "lon": 11.5260659
+            "id": 3927065457,
+            "lat": 49.4620528,
+            "lon": 10.9868501
         },
         {
             "type": "node",
-            "id": 2055173815,
-            "lat": 48.1765511,
-            "lon": 11.5247627
+            "id": 4727358790,
+            "lat": 49.4608426,
+            "lon": 10.9874466
         },
         {
             "type": "node",
-            "id": 2055173848,
-            "lat": 48.1763693,
-            "lon": 11.5232399
+            "id": 4727384189,
+            "lat": 49.4608165,
+            "lon": 10.9873205
         },
         {
             "type": "node",
-            "id": 2055173858,
-            "lat": 48.1765137,
-            "lon": 11.5240944
+            "id": 4734420223,
+            "lat": 49.4618328,
+            "lon": 10.9869478
         },
         {
             "type": "node",
-            "id": 2055173902,
-            "lat": 48.1763333,
-            "lon": 11.5246781
+            "id": 4735673124,
+            "lat": 49.4621682,
+            "lon": 10.9867987
         },
         {
             "type": "node",
-            "id": 2940935725,
-            "lat": 48.1759244,
-            "lon": 11.5225670
+            "id": 4735673125,
+            "lat": 49.4611353,
+            "lon": 10.9872580
         },
         {
             "type": "node",
-            "id": 2940935729,
-            "lat": 48.1760754,
-            "lon": 11.5229974
+            "id": 4735789421,
+            "lat": 49.4610466,
+            "lon": 10.9876930
         },
         {
             "type": "node",
-            "id": 8405468743,
-            "lat": 48.1760143,
-            "lon": 11.5222203
+            "id": 4735789422,
+            "lat": 49.4624439,
+            "lon": 10.9866671
         },
         {
             "type": "node",
-            "id": 10960086470,
-            "lat": 48.1763401,
-            "lon": 11.5255185
+            "id": 4735789621,
+            "lat": 49.4607982,
+            "lon": 10.9874650
         },
         {
             "type": "node",
-            "id": 10960099271,
-            "lat": 48.1761139,
-            "lon": 11.5231360
+            "id": 7026979259,
+            "lat": 49.4612605,
+            "lon": 10.9887251
         },
         {
             "type": "node",
-            "id": 10960099272,
-            "lat": 48.1761643,
-            "lon": 11.5233422
+            "id": 248845345,
+            "lat": 49.4623673,
+            "lon": 10.9940536
         },
         {
             "type": "node",
-            "id": 11303563793,
-            "lat": 48.1763313,
-            "lon": 11.5271151
+            "id": 248845346,
+            "lat": 49.4619950,
+            "lon": 10.9922758
         },
         {
             "type": "node",
-            "id": 11303563808,
-            "lat": 48.1763377,
-            "lon": 11.5258384
+            "id": 248845347,
+            "lat": 49.4617069,
+            "lon": 10.9908608
         },
         {
             "type": "node",
-            "id": 11303563836,
-            "lat": 48.1763126,
-            "lon": 11.5243222
+            "id": 251902462,
+            "lat": 49.4625845,
+            "lon": 10.9950912
         },
         {
             "type": "node",
-            "id": 295521,
-            "lat": 48.1763198,
-            "lon": 11.5291276
+            "id": 261708594,
+            "lat": 49.4629698,
+            "lon": 10.9969316
         },
         {
             "type": "node",
-            "id": 295544,
-            "lat": 48.1776431,
-            "lon": 11.5292119
+            "id": 261708596,
+            "lat": 49.4627432,
+            "lon": 10.9958373
         },
         {
             "type": "node",
-            "id": 440662,
-            "lat": 48.1765238,
-            "lon": 11.5292039
+            "id": 322763246,
+            "lat": 49.4623968,
+            "lon": 10.9941948
         },
         {
             "type": "node",
-            "id": 440664,
-            "lat": 48.1765238,
-            "lon": 11.5291002
+            "id": 863393244,
+            "lat": 49.4626206,
+            "lon": 10.9952635
         },
         {
             "type": "node",
-            "id": 440665,
-            "lat": 48.1765236,
-            "lon": 11.5285366
+            "id": 986874100,
+            "lat": 49.4622471,
+            "lon": 10.9934795
         },
         {
             "type": "node",
-            "id": 440666,
-            "lat": 48.1768882,
-            "lon": 11.5290831
+            "id": 986874910,
+            "lat": 49.4629357,
+            "lon": 10.9967763
         },
         {
             "type": "node",
-            "id": 472173,
-            "lat": 48.1764798,
-            "lon": 11.5319349
+            "id": 995122215,
+            "lat": 49.4621913,
+            "lon": 10.9932133
         },
         {
             "type": "node",
-            "id": 472174,
-            "lat": 48.1765002,
-            "lon": 11.5309641
+            "id": 1763680369,
+            "lat": 49.4622209,
+            "lon": 10.9933542
         },
         {
             "type": "node",
-            "id": 300017368,
-            "lat": 48.1763150,
-            "lon": 11.5328108
+            "id": 2141185265,
+            "lat": 49.4625399,
+            "lon": 10.9948780
         },
         {
             "type": "node",
-            "id": 418688097,
-            "lat": 48.1766817,
-            "lon": 11.5288837
+            "id": 3926992661,
+            "lat": 49.4618185,
+            "lon": 10.9914036
         },
         {
             "type": "node",
-            "id": 529359032,
-            "lat": 48.1766380,
-            "lon": 11.5292218
+            "id": 3933540459,
+            "lat": 49.4623815,
+            "lon": 10.9941177
         },
         {
             "type": "node",
-            "id": 565445243,
-            "lat": 48.1766293,
-            "lon": 11.5290940
+            "id": 8122235469,
+            "lat": 49.4619358,
+            "lon": 10.9919794
         },
         {
             "type": "node",
-            "id": 565445746,
-            "lat": 48.1765238,
-            "lon": 11.5289496
+            "id": 248845364,
+            "lat": 49.4636835,
+            "lon": 10.9861207
         },
         {
             "type": "node",
-            "id": 565445749,
-            "lat": 48.1763225,
-            "lon": 11.5289060
+            "id": 4735789721,
+            "lat": 49.4635604,
+            "lon": 10.9861574
         },
         {
             "type": "node",
-            "id": 565446240,
-            "lat": 48.1763129,
-            "lon": 11.5293160
+            "id": 248845323,
+            "lat": 49.4632854,
+            "lon": 10.9984393
         },
         {
             "type": "node",
-            "id": 565446243,
-            "lat": 48.1765239,
-            "lon": 11.5293480
+            "id": 2141185251,
+            "lat": 49.4631330,
+            "lon": 10.9977111
         },
         {
             "type": "node",
-            "id": 1038276790,
-            "lat": 48.1761848,
-            "lon": 11.5290921
+            "id": 3249815165,
+            "lat": 49.4631744,
+            "lon": 10.9979066
         },
         {
             "type": "node",
-            "id": 1038286533,
-            "lat": 48.1766052,
-            "lon": 11.5287668
-        },
-        {
-            "type": "node",
-            "id": 1613749039,
-            "lat": 48.1762866,
-            "lon": 11.5309898
-        },
-        {
-            "type": "node",
-            "id": 1696755843,
-            "lat": 48.1766605,
-            "lon": 11.5288512
-        },
-        {
-            "type": "node",
-            "id": 2733485916,
-            "lat": 48.1765189,
-            "lon": 11.5299198
-        },
-        {
-            "type": "node",
-            "id": 2733485930,
-            "lat": 48.1765275,
-            "lon": 11.5281983
-        },
-        {
-            "type": "node",
-            "id": 2733485939,
-            "lat": 48.1769332,
-            "lon": 11.5292367
-        },
-        {
-            "type": "node",
-            "id": 2940935739,
-            "lat": 48.1767611,
-            "lon": 11.5289741
-        },
-        {
-            "type": "node",
-            "id": 3268826835,
-            "lat": 48.1763258,
-            "lon": 11.5332752
-        },
-        {
-            "type": "node",
-            "id": 3960527968,
-            "lat": 48.1758542,
-            "lon": 11.5290214
-        },
-        {
-            "type": "node",
-            "id": 3960527969,
-            "lat": 48.1763293,
-            "lon": 11.5283438
-        },
-        {
-            "type": "node",
-            "id": 3960527972,
-            "lat": 48.1773657,
-            "lon": 11.5290630
-        },
-        {
-            "type": "node",
-            "id": 4210342371,
-            "lat": 48.1759824,
-            "lon": 11.5290476
-        },
-        {
-            "type": "node",
-            "id": 4210342372,
-            "lat": 48.1760915,
-            "lon": 11.5290718
-        },
-        {
-            "type": "node",
-            "id": 4413967201,
-            "lat": 48.1763064,
-            "lon": 11.5325265
-        },
-        {
-            "type": "node",
-            "id": 4704334508,
-            "lat": 48.1772943,
-            "lon": 11.5292241
-        },
-        {
-            "type": "node",
-            "id": 4704334513,
-            "lat": 48.1770859,
-            "lon": 11.5292314
-        },
-        {
-            "type": "node",
-            "id": 8123648331,
-            "lat": 48.1762833,
-            "lon": 11.5319281
-        },
-        {
-            "type": "node",
-            "id": 8405839051,
-            "lat": 48.1763117,
-            "lon": 11.5341573
-        },
-        {
-            "type": "node",
-            "id": 9453317754,
-            "lat": 48.1767059,
-            "lon": 11.5289113
-        },
-        {
-            "type": "node",
-            "id": 9453317755,
-            "lat": 48.1761281,
-            "lon": 11.5290798
-        },
-        {
-            "type": "node",
-            "id": 9453317756,
-            "lat": 48.1766944,
-            "lon": 11.5290913
-        },
-        {
-            "type": "node",
-            "id": 9453317757,
-            "lat": 48.1763236,
-            "lon": 11.5288116
-        },
-        {
-            "type": "node",
-            "id": 9453317758,
-            "lat": 48.1765230,
-            "lon": 11.5294500
-        },
-        {
-            "type": "node",
-            "id": 11303563787,
-            "lat": 48.1758837,
-            "lon": 11.5290274
-        },
-        {
-            "type": "node",
-            "id": 11303563790,
-            "lat": 48.1763281,
-            "lon": 11.5279768
-        },
-        {
-            "type": "node",
-            "id": 295576,
-            "lat": 48.1762836,
-            "lon": 11.5363223
-        },
-        {
-            "type": "node",
-            "id": 943783009,
-            "lat": 48.1762935,
-            "lon": 11.5353001
-        },
-        {
-            "type": "node",
-            "id": 1174102435,
-            "lat": 48.1762958,
-            "lon": 11.5351582
-        },
-        {
-            "type": "node",
-            "id": 3896497148,
-            "lat": 48.1762846,
-            "lon": 11.5361481
-        },
-        {
-            "type": "node",
-            "id": 4210342726,
-            "lat": 48.1762867,
-            "lon": 11.5358559
-        },
-        {
-            "type": "node",
-            "id": 9453314485,
-            "lat": 48.1762847,
-            "lon": 11.5360703
+            "id": 3933540457,
+            "lat": 49.4629785,
+            "lon": 10.9969731
         }
     ]
 }

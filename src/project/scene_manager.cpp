@@ -10,6 +10,8 @@
 #include <backends/imgui_impl_glfw.h>
 #include <backends/imgui_impl_opengl3.h>
 
+#include <iostream>
+
 GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -43,9 +45,14 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 	{
 		scene::geo_manager.requestGeoData();
+		std::vector<Way> ways = *scene::geo_manager.getWays();
 		std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
 				scene::geo_manager.getNodes(), scene::geo_manager.getWays());
-		scene::object_manager.createObject("streets", street_meshes);
+		std::vector<std::string> street_names = {};
+		for (unsigned int index; index < ways.size(); index++) {
+			street_names.push_back(ways[index].getName());
+		}
+		scene::object_manager.createObject(street_names, street_meshes);
 	}
 
 	IMGUI_CHECKVERSION();
@@ -53,6 +60,10 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	ImGui::StyleColorsDark();
 	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init("#version 330");
+
+	const char* street_name = "street name not set";
+	int number_streets_to_render = 0;
+	auto street_objects = scene::object_manager.getAllObjects();
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
@@ -64,20 +75,32 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 
-		for (auto& value : scene::object_manager.getAllObjects()) {
-			glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-			unsigned int matrix_id = glGetUniformLocation(
-					shader_blue_program, "mvp");					// needs to be redone when an object manager exists
-			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
-			render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
-		}
-
 		ImGui::Begin("Demo window");
-		ImGui::Button("Hello!");
+		int index = 0;
+		ImGui::SliderInt("street", &number_streets_to_render, 0, street_objects.size());
+		ImGui::Text(street_name);
 		ImGui::End();
+
+		for (auto& value : street_objects) {
+			if (index <= number_streets_to_render) {
+				glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+				unsigned int matrix_id = glGetUniformLocation(
+						shader_blue_program, "mvp"); // needs to be redone when an object manager exists
+				unsigned int debug_highlight = glGetUniformLocation(
+						shader_blue_program, "debug_highlight"); // needs to be redone when an object manager exists
+				glUniformMatrix4fv(
+						matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
+				int is_highlight = std::clamp(index - number_streets_to_render + 1, 0, 1);
+				glUniform1i(debug_highlight, is_highlight);
+				render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
+				index++;
+			} else {
+				street_name = value.first.c_str();
+				break;
+			}
+		}
 		ImGui::Render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
