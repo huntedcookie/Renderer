@@ -8,7 +8,7 @@
 using namespace geo_generation;
 using namespace plane_generation;
 
-Vertecies geo_generation::plane_generation::generatePlaneVertices(int rows, int collumns) {
+Vertecies geo_generation::plane_generation::generatePlaneVertices(size_t rows, size_t collumns) {
 	int vertecies_needed = (rows + 1) * (collumns + 1);
 	const float scale_value = 0.2;
 	Vertecies vertecies_generated = {};
@@ -23,7 +23,7 @@ Vertecies geo_generation::plane_generation::generatePlaneVertices(int rows, int 
 	return vertecies_generated;
 }
 
-Indices geo_generation::plane_generation::generatePlaneIndices(int rows, int collumns) {
+Indices geo_generation::plane_generation::generatePlaneIndices(size_t rows, size_t collumns) {
 	int num_indices = rows * collumns * 2;
 	Indices indices_generated = {};
 	for (float i = 0.0f; i < num_indices; i++) {
@@ -35,7 +35,7 @@ Indices geo_generation::plane_generation::generatePlaneIndices(int rows, int col
 	return indices_generated;
 }
 
-Mesh geo_generation::plane_generation::generatePlane(int rows, int collumns) {
+Mesh geo_generation::plane_generation::generatePlane(size_t rows, size_t collumns) {
 	Vertecies vertecies;
 	Indices indices;
 	indices = generatePlaneIndices(rows, collumns);

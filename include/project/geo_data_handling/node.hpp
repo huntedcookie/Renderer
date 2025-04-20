@@ -3,7 +3,7 @@
 #include <vector>
 
 struct NodeData {
-	long int id;
+	long id;
 	double lat;
 	double lon;
 };

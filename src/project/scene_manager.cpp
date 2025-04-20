@@ -46,8 +46,8 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	{
 		scene::geo_manager.requestGeoData();
 		std::vector<Way> ways = *scene::geo_manager.getWays();
-		std::vector<Mesh> street_meshes = geo_generation::geo_data_to_mesh::streetGeneration(
-				scene::geo_manager.getNodes(), scene::geo_manager.getWays());
+		std::vector<Mesh> street_meshes(geo_generation::geo_data_to_mesh::streetGeneration(
+				scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
 		std::vector<std::string> street_names = {};
 		std::vector<Tags> street_tags = {};
 		for (unsigned int index; index < ways.size(); index++) {

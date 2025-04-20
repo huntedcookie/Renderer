@@ -8,7 +8,7 @@ private:
 	Mesh mesh;
 
 public:
-	MeshObject(Mesh mesh_in) { mesh = mesh_in; }
+	MeshObject(Mesh mesh_in) : mesh(mesh_in) {}
 	void generatePlane(Vertecies* vertex_ptr, Indices* index_ptr, int rows = 1, int colums = 1);
 	Vertecies getVertecies() { return std::get<0>(mesh); }
 	Indices getIndices() { return std::get<1>(mesh); }

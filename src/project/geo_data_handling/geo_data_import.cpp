@@ -4,7 +4,7 @@
 #include <project\geo_data_handling\geo_data_import.hpp>
 #include <string>
 
-json geo_data_import::import_json(const std::string path) {
+json geo_data_import::import_json(const std::string& path) {
 	// TODO requires validations
 	std::ifstream file(path);
 	json json_content = json::parse(file);
