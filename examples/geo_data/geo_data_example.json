@@ -2,816 +2,1620 @@
     "version": 0.6,
     "generator": "Overpass API 0.7.62.5 1bd436f1",
     "osm3s": {
-        "timestamp_osm_base": "2025-04-18T12:38:15Z",
+        "timestamp_osm_base": "2025-05-02T10:19:30Z",
         "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
     },
     "elements": [
         {
-            "type": "node",
-            "id": 248846120,
-            "lat": 49.4623086,
-            "lon": 10.9867363,
-            "tags": {
-                "TMC:cid_58:tabcd_1:Class": "Point",
-                "TMC:cid_58:tabcd_1:Direction": "both",
-                "TMC:cid_58:tabcd_1:LCLversion": "9.00",
-                "TMC:cid_58:tabcd_1:LocationCode": "27904",
-                "TMC:cid_58:tabcd_1:PrevLocationCode": "31682",
-                "button_operated": "no",
-                "highway": "traffic_signals",
-                "tactile_paving": "no",
-                "traffic_signals:sound": "no",
-                "traffic_signals:vibration": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 309111502,
-            "lat": 49.4602386,
-            "lon": 10.9874695,
-            "tags": {
-                "bench": "yes",
-                "bin": "yes",
-                "bus": "yes",
-                "bus_routes": "67;152;173;174;178",
-                "highway": "bus_stop",
-                "lit": "yes",
-                "name": "Flößaustraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "platform:width": "1.5",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2262:0:2",
-                "shelter": "yes",
-                "tactile_paving": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 322762312,
-            "lat": 49.4617654,
-            "lon": 10.9914372,
-            "tags": {
-                "bench": "yes",
-                "bin": "yes",
-                "bus": "yes",
-                "highway": "bus_stop",
-                "kerb": "raised",
-                "kerb:height": "0.1",
-                "lit": "yes",
-                "name": "Steubenstraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "platform:width": "1.3",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2264:0:2",
-                "shelter": "yes",
-                "tactile_paving": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 354618532,
-            "lat": 49.4621553,
-            "lon": 10.9869801,
-            "tags": {
-                "bench": "no",
-                "bin": "yes",
-                "bus": "yes",
-                "highway": "bus_stop",
-                "lit": "no",
-                "name": "Kaiserstraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "platform:width": "2.0",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2261:0:1",
-                "shelter": "yes",
-                "tactile_paving": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 354618534,
-            "lat": 49.4620022,
-            "lon": 10.9867163,
-            "tags": {
-                "bench": "yes",
-                "bin": "yes",
-                "bus": "yes",
-                "bus_routes": "67;112;113;152",
-                "highway": "bus_stop",
-                "kerb": "raised",
-                "kerb:height": "0.05",
-                "lit": "no",
-                "name": "Kaiserstraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "platform:width": "2.5",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2261:0:2",
-                "shelter": "no",
-                "tactile_paving": "no",
-                "wheelchair": "limited"
-            }
-        },
-        {
-            "type": "node",
-            "id": 3872550457,
-            "lat": 49.4614004,
-            "lon": 10.9908841,
-            "tags": {
-                "bench": "no",
-                "bin": "yes",
-                "bus": "yes",
-                "highway": "bus_stop",
-                "lit": "yes",
-                "name": "Steubenstraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2264:0:3",
-                "shelter": "no",
-                "tactile_paving": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 3872551357,
-            "lat": 49.4631548,
-            "lon": 10.9916491,
-            "tags": {
-                "bench": "no",
-                "bin": "yes",
-                "bus": "yes",
-                "highway": "bus_stop",
-                "lit": "no",
-                "name": "Kornstraße",
-                "network": "Verkehrsverbund Großraum Nürnberg",
-                "network:short": "VGN",
-                "network:wikidata": "Q2516463",
-                "network:wikipedia": "de:Verkehrsverbund Großraum Nürnberg",
-                "operator": "INFRA",
-                "platform:width": "3.5",
-                "public_transport": "platform",
-                "ref:IFOPT": "de:09563:2263:0:1",
-                "shelter": "no",
-                "tactile_paving": "no",
-                "wheelchair": "yes"
-            }
-        },
-        {
-            "type": "node",
-            "id": 4735673125,
-            "lat": 49.4611353,
-            "lon": 10.9872580,
-            "tags": {
-                "button_operated": "no",
-                "crossing": "traffic_signals",
-                "highway": "traffic_signals",
-                "lanes:backward": "2",
-                "tactile_paving": "no",
-                "traffic_signals:sound": "no",
-                "traffic_signals:vibration": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 4735789421,
-            "lat": 49.4610466,
-            "lon": 10.9876930,
-            "tags": {
-                "button_operated": "no",
-                "crossing": "traffic_signals",
-                "highway": "traffic_signals",
-                "tactile_paving": "no",
-                "traffic_signals:sound": "no",
-                "traffic_signals:vibration": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 4735789521,
-            "lat": 49.4609089,
-            "lon": 10.9870788,
-            "tags": {
-                "button_operated": "no",
-                "crossing": "traffic_signals",
-                "highway": "traffic_signals",
-                "tactile_paving": "no",
-                "traffic_signals:sound": "no",
-                "traffic_signals:vibration": "no"
-            }
-        },
-        {
-            "type": "node",
-            "id": 4735789621,
-            "lat": 49.4607982,
-            "lon": 10.9874650,
-            "tags": {
-                "button_operated": "no",
-                "crossing": "traffic_signals",
-                "highway": "traffic_signals",
-                "tactile_paving": "no",
-                "traffic_signals:sound": "no",
-                "traffic_signals:vibration": "no"
-            }
-        },
-        {
             "type": "way",
-            "id": 23218486,
+            "id": 27484325,
             "nodes": [
-                248846095,
-                5657062709,
-                1596090876
+                11998244571,
+                303823631,
+                11998212963,
+                303823632,
+                11850967274,
+                11998244578,
+                11998244581,
+                303823633,
+                303823635,
+                2314759545,
+                303823636,
+                301743175,
+                2510248244,
+                301743181,
+                2314759543,
+                301743157
             ],
             "tags": {
-                "cycleway:both": "separate",
-                "highway": "secondary",
-                "lanes": "2",
-                "lit": "yes",
+                "highway": "residential",
                 "maxspeed": "30",
-                "name": "Kaiserstraße",
-                "ref": "St 2242",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
-                "source:maxspeed": "sign",
+                "name": "Auenweg",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 46994397,
+            "id": 27484335,
             "nodes": [
-                308123882,
-                4735789621,
-                4727358790,
-                21748548
+                301743164,
+                511119978,
+                301743217,
+                2987431741,
+                511119885,
+                511119976,
+                301743227,
+                301743218
             ],
             "tags": {
-                "cycleway:right": "no",
                 "highway": "secondary",
-                "lanes": "4",
-                "lit": "yes",
                 "maxspeed": "50",
-                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
-                "name": "Schwabacher Straße",
-                "name:etymology:wikidata": "Q14889",
-                "oneway": "yes",
-                "ref": "St 2407",
-                "sidewalk": "right",
-                "sidewalk:right:surface": "paving_stones",
-                "smoothness": "good",
+                "name": "Wellheimer Straße",
+                "postal_code": "91795",
+                "ref": "St 2047",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484338,
+            "nodes": [
+                301743216,
+                301743217
+            ],
+            "tags": {
+                "created_by": "JOSM",
+                "highway": "footway",
+                "name": "Figurweg"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484339,
+            "nodes": [
+                301743218,
+                301743220,
+                2314759535,
+                301743221,
+                301743224
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Moosweg",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484340,
+            "nodes": [
+                301743221,
+                301743216
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Figurweg",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484342,
+            "nodes": [
+                301743227,
+                11851322355,
+                2314759541,
+                2314759538,
+                301743229
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Alte Säge",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484343,
+            "nodes": [
+                301743233,
+                12296555173,
+                301743273
+            ],
+            "tags": {
+                "highway": "residential",
+                "maxspeed": "50",
+                "name": "Urdonauweg",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484346,
+            "nodes": [
+                301743270,
+                301743271,
+                301743272,
+                301743273
+            ],
+            "tags": {
+                "highway": "residential",
+                "maxspeed": "50",
+                "name": "Urdonauweg",
+                "surface": "asphalt"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484347,
+            "nodes": [
+                301743279,
+                11998244577,
+                2510188370,
+                11850967275,
+                2510248255,
+                2510188368,
+                301743281
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Krautgarten"
+            }
+        },
+        {
+            "type": "way",
+            "id": 27484349,
+            "nodes": [
+                2339090893,
+                292337352,
+                292337353,
+                11998212964,
+                2339090887,
+                11998244582,
+                292337354,
+                2339090886,
+                2339090885,
+                292337355,
+                2339090880,
+                2987431781,
+                292337356,
+                292337358,
+                11851322354,
+                11850970957,
+                292337359
+            ],
+            "tags": {
+                "bicycle": "designated",
+                "foot": "designated",
+                "highway": "path",
+                "railway": "abandoned",
+                "segregated": "no",
+                "surface": "compacted",
+                "traffic_sign": "DE:240"
+            }
+        },
+        {
+            "type": "way",
+            "id": 40773218,
+            "nodes": [
+                495559232,
+                11851322353,
+                301743250
+            ],
+            "tags": {
+                "highway": "path",
+                "surface": "grass"
+            }
+        },
+        {
+            "type": "way",
+            "id": 40773222,
+            "nodes": [
+                495559352,
+                6373897040,
+                3101768592,
+                495559354,
+                495559355,
+                6373897041,
+                6373897042,
+                3101768593,
+                3101768594,
+                495559358,
+                495559359,
+                495559361,
+                6373897043,
+                6373897044,
+                495559363,
+                495559365,
+                8090562574,
+                495559367,
+                6373897045,
+                495559368,
+                6373897046,
+                495559369,
+                3439812998,
+                12296555161,
+                12296555162,
+                3439813000,
+                495559371,
+                4383017405,
+                495559373,
+                4383017406,
+                4383017407,
+                4383017408,
+                495559377
+            ],
+            "tags": {
+                "highway": "path"
+            }
+        },
+        {
+            "type": "way",
+            "id": 41642604,
+            "nodes": [
+                511120022,
+                511120025,
+                2510248239,
+                2510248240,
+                511119885
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Parkstraße",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 41642608,
+            "nodes": [
+                511120036,
+                3101796124,
+                3101796125,
+                3101796126,
+                511120037,
+                6371818295,
+                511120039,
+                511120059,
+                511120042,
+                1570106152,
+                303823459
+            ],
+            "tags": {
+                "highway": "track",
                 "surface": "asphalt",
-                "turn:lanes": "left|through|through|right"
+                "tracktype": "grade1"
             }
         },
         {
             "type": "way",
-            "id": 47139776,
+            "id": 41642612,
             "nodes": [
-                248845323,
-                3249815165,
-                2141185251,
-                3933540457,
-                261708594,
-                986874910,
-                261708596,
-                863393244,
-                251902462,
-                2141185265,
-                322763246,
-                3933540459,
-                248845345,
-                986874100,
-                1763680369,
-                995122215,
-                248845346
+                2984895785,
+                2984895796,
+                2984895802,
+                6371818300,
+                2984895830,
+                6371818301,
+                6371818302,
+                511120056,
+                2984895848,
+                511120059
             ],
             "tags": {
-                "cycleway": "lane",
-                "highway": "tertiary",
-                "lanes": "2",
-                "lit": "yes",
-                "name": "Flößaustraße",
-                "sidewalk": "both",
-                "smoothness": "excellent",
-                "source": "HiRes aerial imagery",
+                "highway": "track",
+                "tracktype": "grade3"
+            }
+        },
+        {
+            "type": "way",
+            "id": 222518801,
+            "nodes": [
+                2314759538,
+                2314759536
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Alte Säge",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 222518802,
+            "nodes": [
+                2314759541,
+                2314759537
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Alte Säge",
+                "postal_code": "91795"
+            }
+        },
+        {
+            "type": "way",
+            "id": 262112582,
+            "nodes": [
+                495559381,
+                301743265,
+                301743263,
+                301743262,
+                12296555163,
+                301743256,
+                12296555164,
+                301743255,
+                301743254,
+                12296555165,
+                12296555166,
+                301743253,
+                12296555167,
+                12296555168,
+                301743250
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Am Gänsbuck",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 47139789,
+            "id": 263331336,
             "nodes": [
-                248845347,
-                248845348,
-                3661283935,
-                7026979259,
-                248846326,
-                251902599,
-                4735789421,
-                21748548
+                495559228,
+                301743224
             ],
             "tags": {
-                "highway": "tertiary",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Flößaustraße",
-                "source": "HiRes aerial imagery",
-                "source:maxspeed": "sign",
-                "surface": "asphalt"
+                "highway": "track",
+                "tracktype": "grade2"
             }
         },
         {
             "type": "way",
-            "id": 56467420,
+            "id": 263818693,
             "nodes": [
-                248846120,
-                4735789422,
-                251903324,
-                4735789721,
-                248845364
+                301743218,
+                2987431785,
+                262598137,
+                301743233,
+                511119889,
+                301743279,
+                1570106182,
+                301743277,
+                457478550,
+                11851322356,
+                262598139,
+                262598140,
+                6373897060,
+                301743285,
+                301743276
             ],
             "tags": {
-                "cycleway:both": "no",
                 "highway": "secondary",
-                "lanes": "4",
-                "lanes:backward": "2",
-                "lanes:forward": "2",
                 "lit": "yes",
                 "maxspeed": "50",
-                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
-                "name": "Schwabacher Straße",
-                "name:etymology:wikidata": "Q14889",
-                "parking:both": "yes",
-                "parking:both:orientation": "parallel",
-                "parking:lane:both:parallel": "marked",
-                "ref": "St 2242",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
+                "name": "Wellheimer Straße",
+                "ref": "St 2047",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 56689702,
+            "id": 305534804,
             "nodes": [
-                248845346,
-                8122235469,
-                3926992661,
-                248845347
+                1570106093,
+                1570106123,
+                6371818307,
+                6371818306,
+                1570106130,
+                1570106149,
+                9283469284,
+                1570106131,
+                1570106125,
+                6371818305,
+                1570106127,
+                6371818304,
+                6371818303,
+                1570106151,
+                1570106152
             ],
             "tags": {
-                "cycleway:both": "separate",
-                "highway": "tertiary",
-                "lanes": "2",
-                "lit": "yes",
-                "maxspeed": "50",
-                "name": "Flößaustraße",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
-                "source": "HiRes aerial imagery",
-                "source:maxspeed": "sign",
+                "highway": "track",
+                "tracktype": "grade2"
+            }
+        },
+        {
+            "type": "way",
+            "id": 442949043,
+            "nodes": [
+                301743236,
+                4405979778
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Urdonauweg",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 144377335,
+            "id": 680702523,
             "nodes": [
-                1596090876,
-                2516417828,
-                1748893797,
-                248846120
+                495559377,
+                2339217490,
+                6373897047,
+                6373897049
             ],
             "tags": {
-                "cycleway:both": "no",
-                "highway": "secondary",
-                "lanes": "3",
-                "lanes:backward": "1",
-                "lanes:forward": "2",
-                "lit": "yes",
-                "maxspeed": "30",
-                "name": "Kaiserstraße",
-                "ref": "St 2242",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
-                "source:maxspeed": "sign",
+                "highway": "track",
+                "tracktype": "grade3"
+            }
+        },
+        {
+            "type": "way",
+            "id": 1276410021,
+            "nodes": [
+                301743236,
+                12296555174,
+                301743240,
+                301743242,
+                301743245,
+                12296555172,
+                301743246,
+                12296555171,
+                301743248,
+                301743249,
+                12296555170,
+                2314759531,
+                12296555169,
+                301743250
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Sonnleiten",
                 "surface": "asphalt"
             }
         },
         {
             "type": "way",
-            "id": 144377342,
+            "id": 1294644126,
             "nodes": [
-                21748548,
-                4727384189,
-                1001313465,
-                3926994261,
-                1001313426,
-                1001313452,
-                1788441549,
-                1001313445
+                292337354,
+                11998244581
             ],
             "tags": {
-                "cycleway:right": "no",
-                "highway": "secondary",
-                "lanes": "2",
-                "lit": "yes",
-                "maxspeed": "50",
-                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
-                "name": "Schwabacher Straße",
-                "name:etymology:wikidata": "Q14889",
-                "oneway": "yes",
-                "ref": "St 2407",
-                "sidewalk": "right",
-                "sidewalk:right:surface": "paving_stones",
-                "smoothness": "good",
+                "bicycle": "yes",
+                "foot": "yes",
+                "highway": "path",
+                "informal": "yes",
+                "surface": "compacted"
+            }
+        },
+        {
+            "type": "way",
+            "id": 1329072996,
+            "nodes": [
+                301743273,
+                301743235,
+                12296555175,
+                301743236
+            ],
+            "tags": {
+                "highway": "residential",
+                "name": "Urdonauweg",
                 "surface": "asphalt"
             }
         },
         {
-            "type": "way",
-            "id": 479682450,
-            "nodes": [
-                4734420223,
-                3927065457,
-                4735673124,
-                248846120
-            ],
-            "tags": {
-                "cycleway:both": "no",
-                "highway": "secondary",
-                "lanes": "4",
-                "lanes:backward": "2",
-                "lit": "yes",
-                "maxspeed": "50",
-                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
-                "name": "Schwabacher Straße",
-                "name:etymology:wikidata": "Q14889",
-                "ref": "St 2407",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
-                "surface": "asphalt",
-                "turn:lanes:forward": "left;through|through"
-            }
-        },
-        {
-            "type": "way",
-            "id": 480431658,
-            "nodes": [
-                21748548,
-                4735673125,
-                4734420223
-            ],
-            "tags": {
-                "cycleway:both": "no",
-                "highway": "secondary",
-                "lanes": "5",
-                "lanes:forward": "2",
-                "lit": "yes",
-                "maxspeed": "50",
-                "maxspeed:conditional": "30 @ (Mo-Fr 07:00-17:00)",
-                "name": "Schwabacher Straße",
-                "name:etymology:wikidata": "Q14889",
-                "parking:both": "yes",
-                "parking:both:orientation": "parallel",
-                "parking:lane:left:parallel": "lay_by",
-                "parking:lane:right:parallel": "marked",
-                "ref": "St 2407",
-                "sidewalk": "both",
-                "sidewalk:both:surface": "paving_stones",
-                "smoothness": "excellent",
-                "surface": "asphalt",
-                "turn:lanes:backward": "left|through|through;right"
-            }
+            "type": "node",
+            "id": 292337359,
+            "lat": 48.8660849,
+            "lon": 11.0733440
         },
         {
             "type": "node",
-            "id": 248846095,
-            "lat": 49.4613376,
-            "lon": 10.9829576
+            "id": 301743164,
+            "lat": 48.8659902,
+            "lon": 11.0739471
         },
         {
             "type": "node",
-            "id": 5657062709,
-            "lat": 49.4613842,
-            "lon": 10.9830710
+            "id": 301743216,
+            "lat": 48.8666920,
+            "lon": 11.0748973
         },
         {
             "type": "node",
-            "id": 21748548,
-            "lat": 49.4609691,
-            "lon": 10.9873319
+            "id": 301743217,
+            "lat": 48.8666673,
+            "lon": 11.0742897
         },
         {
             "type": "node",
-            "id": 248845348,
-            "lat": 49.4614612,
-            "lon": 10.9896868
+            "id": 511119978,
+            "lat": 48.8661619,
+            "lon": 11.0740152
         },
         {
             "type": "node",
-            "id": 248846120,
-            "lat": 49.4623086,
-            "lon": 10.9867363
+            "id": 11850970957,
+            "lat": 48.8661484,
+            "lon": 11.0733417
         },
         {
             "type": "node",
-            "id": 248846326,
-            "lat": 49.4612052,
-            "lon": 10.9884479
+            "id": 11851322354,
+            "lat": 48.8665224,
+            "lon": 11.0733122
         },
         {
             "type": "node",
-            "id": 251902599,
-            "lat": 49.4611675,
-            "lon": 10.9882585
+            "id": 301743221,
+            "lat": 48.8667237,
+            "lon": 11.0759717
         },
         {
             "type": "node",
-            "id": 251903324,
-            "lat": 49.4629718,
-            "lon": 10.9864261
+            "id": 301743224,
+            "lat": 48.8666112,
+            "lon": 11.0760247
         },
         {
             "type": "node",
-            "id": 308123882,
-            "lat": 49.4600391,
-            "lon": 10.9877806
+            "id": 301743248,
+            "lat": 48.8667917,
+            "lon": 11.0766163
         },
         {
             "type": "node",
-            "id": 1001313426,
-            "lat": 49.4600023,
-            "lon": 10.9876561
+            "id": 301743249,
+            "lat": 48.8667345,
+            "lon": 11.0766926
         },
         {
             "type": "node",
-            "id": 1001313445,
-            "lat": 49.4592063,
-            "lon": 10.9879014
+            "id": 301743250,
+            "lat": 48.8667490,
+            "lon": 11.0769636
         },
         {
             "type": "node",
-            "id": 1001313452,
-            "lat": 49.4595805,
-            "lon": 10.9878024
+            "id": 301743253,
+            "lat": 48.8669126,
+            "lon": 11.0770392
         },
         {
             "type": "node",
-            "id": 1001313465,
-            "lat": 49.4604248,
-            "lon": 10.9874825
+            "id": 495559228,
+            "lat": 48.8663482,
+            "lon": 11.0761960
         },
         {
             "type": "node",
-            "id": 1596090876,
-            "lat": 49.4619697,
-            "lon": 10.9844946
+            "id": 495559232,
+            "lat": 48.8664508,
+            "lon": 11.0770903
         },
         {
             "type": "node",
-            "id": 1748893797,
-            "lat": 49.4621408,
-            "lon": 10.9854636
+            "id": 495559352,
+            "lat": 48.8643433,
+            "lon": 11.0806299
         },
         {
             "type": "node",
-            "id": 1788441549,
-            "lat": 49.4593437,
-            "lon": 10.9878670
+            "id": 495559354,
+            "lat": 48.8644657,
+            "lon": 11.0804475
         },
         {
             "type": "node",
-            "id": 2516417828,
-            "lat": 49.4620905,
-            "lon": 10.9850984
+            "id": 495559355,
+            "lat": 48.8647010,
+            "lon": 11.0802571
         },
         {
             "type": "node",
-            "id": 3661283935,
-            "lat": 49.4613293,
-            "lon": 10.9890698
+            "id": 495559358,
+            "lat": 48.8652332,
+            "lon": 11.0799789
         },
         {
             "type": "node",
-            "id": 3926994261,
-            "lat": 49.4602389,
-            "lon": 10.9875650
+            "id": 495559359,
+            "lat": 48.8653929,
+            "lon": 11.0799160
         },
         {
             "type": "node",
-            "id": 3927065457,
-            "lat": 49.4620528,
-            "lon": 10.9868501
+            "id": 495559361,
+            "lat": 48.8655196,
+            "lon": 11.0799365
         },
         {
             "type": "node",
-            "id": 4727358790,
-            "lat": 49.4608426,
-            "lon": 10.9874466
+            "id": 495559363,
+            "lat": 48.8659331,
+            "lon": 11.0796123
         },
         {
             "type": "node",
-            "id": 4727384189,
-            "lat": 49.4608165,
-            "lon": 10.9873205
+            "id": 495559365,
+            "lat": 48.8664007,
+            "lon": 11.0793607
         },
         {
             "type": "node",
-            "id": 4734420223,
-            "lat": 49.4618328,
-            "lon": 10.9869478
+            "id": 2314759531,
+            "lat": 48.8667025,
+            "lon": 11.0768540
         },
         {
             "type": "node",
-            "id": 4735673124,
-            "lat": 49.4621682,
-            "lon": 10.9867987
+            "id": 3101768592,
+            "lat": 48.8644109,
+            "lon": 11.0804786
         },
         {
             "type": "node",
-            "id": 4735673125,
-            "lat": 49.4611353,
-            "lon": 10.9872580
+            "id": 3101768593,
+            "lat": 48.8649700,
+            "lon": 11.0801543
         },
         {
             "type": "node",
-            "id": 4735789421,
-            "lat": 49.4610466,
-            "lon": 10.9876930
+            "id": 3101768594,
+            "lat": 48.8651011,
+            "lon": 11.0800369
         },
         {
             "type": "node",
-            "id": 4735789422,
-            "lat": 49.4624439,
-            "lon": 10.9866671
+            "id": 6373897040,
+            "lat": 48.8643742,
+            "lon": 11.0805313
         },
         {
             "type": "node",
-            "id": 4735789621,
-            "lat": 49.4607982,
-            "lon": 10.9874650
+            "id": 6373897041,
+            "lat": 48.8647845,
+            "lon": 11.0802443
         },
         {
             "type": "node",
-            "id": 7026979259,
-            "lat": 49.4612605,
-            "lon": 10.9887251
+            "id": 6373897042,
+            "lat": 48.8648700,
+            "lon": 11.0802175
         },
         {
             "type": "node",
-            "id": 248845345,
-            "lat": 49.4623673,
-            "lon": 10.9940536
+            "id": 6373897043,
+            "lat": 48.8656349,
+            "lon": 11.0799640
         },
         {
             "type": "node",
-            "id": 248845346,
-            "lat": 49.4619950,
-            "lon": 10.9922758
+            "id": 6373897044,
+            "lat": 48.8657152,
+            "lon": 11.0799131
         },
         {
             "type": "node",
-            "id": 248845347,
-            "lat": 49.4617069,
-            "lon": 10.9908608
+            "id": 8090562574,
+            "lat": 48.8668710,
+            "lon": 11.0790754
         },
         {
             "type": "node",
-            "id": 251902462,
-            "lat": 49.4625845,
-            "lon": 10.9950912
+            "id": 11851322353,
+            "lat": 48.8666042,
+            "lon": 11.0770324
         },
         {
             "type": "node",
-            "id": 261708594,
-            "lat": 49.4629698,
-            "lon": 10.9969316
+            "id": 12296555167,
+            "lat": 48.8668116,
+            "lon": 11.0770072
         },
         {
             "type": "node",
-            "id": 261708596,
-            "lat": 49.4627432,
-            "lon": 10.9958373
+            "id": 12296555168,
+            "lat": 48.8667742,
+            "lon": 11.0769866
         },
         {
             "type": "node",
-            "id": 322763246,
-            "lat": 49.4623968,
-            "lon": 10.9941948
+            "id": 12296555169,
+            "lat": 48.8667158,
+            "lon": 11.0769065
         },
         {
             "type": "node",
-            "id": 863393244,
-            "lat": 49.4626206,
-            "lon": 10.9952635
+            "id": 12296555170,
+            "lat": 48.8667085,
+            "lon": 11.0767733
         },
         {
             "type": "node",
-            "id": 986874100,
-            "lat": 49.4622471,
-            "lon": 10.9934795
+            "id": 511120036,
+            "lat": 48.8626083,
+            "lon": 11.0869232
         },
         {
             "type": "node",
-            "id": 986874910,
-            "lat": 49.4629357,
-            "lon": 10.9967763
+            "id": 511120037,
+            "lat": 48.8643958,
+            "lon": 11.0848347
         },
         {
             "type": "node",
-            "id": 995122215,
-            "lat": 49.4621913,
-            "lon": 10.9932133
+            "id": 2984895785,
+            "lat": 48.8646592,
+            "lon": 11.0885296
         },
         {
             "type": "node",
-            "id": 1763680369,
-            "lat": 49.4622209,
-            "lon": 10.9933542
+            "id": 2984895796,
+            "lat": 48.8656856,
+            "lon": 11.0863400
         },
         {
             "type": "node",
-            "id": 2141185265,
-            "lat": 49.4625399,
-            "lon": 10.9948780
+            "id": 2984895802,
+            "lat": 48.8669076,
+            "lon": 11.0843904
         },
         {
             "type": "node",
-            "id": 3926992661,
-            "lat": 49.4618185,
-            "lon": 10.9914036
+            "id": 3101796124,
+            "lat": 48.8631723,
+            "lon": 11.0863260
         },
         {
             "type": "node",
-            "id": 3933540459,
-            "lat": 49.4623815,
-            "lon": 10.9941177
+            "id": 3101796125,
+            "lat": 48.8635439,
+            "lon": 11.0858709
         },
         {
             "type": "node",
-            "id": 8122235469,
-            "lat": 49.4619358,
-            "lon": 10.9919794
+            "id": 3101796126,
+            "lat": 48.8641398,
+            "lon": 11.0851427
         },
         {
             "type": "node",
-            "id": 248845364,
-            "lat": 49.4636835,
-            "lon": 10.9861207
+            "id": 6371818295,
+            "lat": 48.8662370,
+            "lon": 11.0831770
         },
         {
             "type": "node",
-            "id": 4735789721,
-            "lat": 49.4635604,
-            "lon": 10.9861574
+            "id": 262598137,
+            "lat": 48.8690080,
+            "lon": 11.0746359
         },
         {
             "type": "node",
-            "id": 248845323,
-            "lat": 49.4632854,
-            "lon": 10.9984393
+            "id": 262598139,
+            "lat": 48.8711416,
+            "lon": 11.0755775
         },
         {
             "type": "node",
-            "id": 2141185251,
-            "lat": 49.4631330,
-            "lon": 10.9977111
+            "id": 292337352,
+            "lat": 48.8707363,
+            "lon": 11.0740795
         },
         {
             "type": "node",
-            "id": 3249815165,
-            "lat": 49.4631744,
-            "lon": 10.9979066
+            "id": 292337353,
+            "lat": 48.8704803,
+            "lon": 11.0737423
         },
         {
             "type": "node",
-            "id": 3933540457,
-            "lat": 49.4629785,
-            "lon": 10.9969731
+            "id": 292337354,
+            "lat": 48.8696767,
+            "lon": 11.0730989
+        },
+        {
+            "type": "node",
+            "id": 292337355,
+            "lat": 48.8689473,
+            "lon": 11.0729378
+        },
+        {
+            "type": "node",
+            "id": 292337356,
+            "lat": 48.8677864,
+            "lon": 11.0730594
+        },
+        {
+            "type": "node",
+            "id": 292337358,
+            "lat": 48.8670103,
+            "lon": 11.0732091
+        },
+        {
+            "type": "node",
+            "id": 301743157,
+            "lat": 48.8690031,
+            "lon": 11.0702018
+        },
+        {
+            "type": "node",
+            "id": 301743175,
+            "lat": 48.8691662,
+            "lon": 11.0722496
+        },
+        {
+            "type": "node",
+            "id": 301743181,
+            "lat": 48.8689229,
+            "lon": 11.0713867
+        },
+        {
+            "type": "node",
+            "id": 301743218,
+            "lat": 48.8681490,
+            "lon": 11.0748867
+        },
+        {
+            "type": "node",
+            "id": 301743220,
+            "lat": 48.8680928,
+            "lon": 11.0749939
+        },
+        {
+            "type": "node",
+            "id": 301743227,
+            "lat": 48.8680059,
+            "lon": 11.0748687
+        },
+        {
+            "type": "node",
+            "id": 301743229,
+            "lat": 48.8678391,
+            "lon": 11.0735019
+        },
+        {
+            "type": "node",
+            "id": 301743233,
+            "lat": 48.8694396,
+            "lon": 11.0745781
+        },
+        {
+            "type": "node",
+            "id": 301743273,
+            "lat": 48.8693958,
+            "lon": 11.0753750
+        },
+        {
+            "type": "node",
+            "id": 301743277,
+            "lat": 48.8709442,
+            "lon": 11.0749624
+        },
+        {
+            "type": "node",
+            "id": 301743279,
+            "lat": 48.8703016,
+            "lon": 11.0747015
+        },
+        {
+            "type": "node",
+            "id": 301743281,
+            "lat": 48.8695732,
+            "lon": 11.0732676
+        },
+        {
+            "type": "node",
+            "id": 303823631,
+            "lat": 48.8707745,
+            "lon": 11.0740506
+        },
+        {
+            "type": "node",
+            "id": 303823632,
+            "lat": 48.8702046,
+            "lon": 11.0733862
+        },
+        {
+            "type": "node",
+            "id": 303823633,
+            "lat": 48.8696594,
+            "lon": 11.0730360
+        },
+        {
+            "type": "node",
+            "id": 303823635,
+            "lat": 48.8694145,
+            "lon": 11.0729352
+        },
+        {
+            "type": "node",
+            "id": 303823636,
+            "lat": 48.8692082,
+            "lon": 11.0726020
+        },
+        {
+            "type": "node",
+            "id": 457478550,
+            "lat": 48.8710538,
+            "lon": 11.0751660
+        },
+        {
+            "type": "node",
+            "id": 511119885,
+            "lat": 48.8673283,
+            "lon": 11.0746740
+        },
+        {
+            "type": "node",
+            "id": 511119889,
+            "lat": 48.8698969,
+            "lon": 11.0746367
+        },
+        {
+            "type": "node",
+            "id": 511119976,
+            "lat": 48.8677777,
+            "lon": 11.0748434
+        },
+        {
+            "type": "node",
+            "id": 511120022,
+            "lat": 48.8675638,
+            "lon": 11.0734554
+        },
+        {
+            "type": "node",
+            "id": 511120025,
+            "lat": 48.8672556,
+            "lon": 11.0735661
+        },
+        {
+            "type": "node",
+            "id": 1570106182,
+            "lat": 48.8708266,
+            "lon": 11.0748572
+        },
+        {
+            "type": "node",
+            "id": 2314759535,
+            "lat": 48.8674257,
+            "lon": 11.0755446
+        },
+        {
+            "type": "node",
+            "id": 2314759536,
+            "lat": 48.8675867,
+            "lon": 11.0740752
+        },
+        {
+            "type": "node",
+            "id": 2314759537,
+            "lat": 48.8677001,
+            "lon": 11.0744268
+        },
+        {
+            "type": "node",
+            "id": 2314759538,
+            "lat": 48.8679133,
+            "lon": 11.0739498
+        },
+        {
+            "type": "node",
+            "id": 2314759541,
+            "lat": 48.8679745,
+            "lon": 11.0743187
+        },
+        {
+            "type": "node",
+            "id": 2314759543,
+            "lat": 48.8688834,
+            "lon": 11.0708606
+        },
+        {
+            "type": "node",
+            "id": 2314759545,
+            "lat": 48.8692902,
+            "lon": 11.0727694
+        },
+        {
+            "type": "node",
+            "id": 2339090880,
+            "lat": 48.8687018,
+            "lon": 11.0729251
+        },
+        {
+            "type": "node",
+            "id": 2339090885,
+            "lat": 48.8692555,
+            "lon": 11.0729851
+        },
+        {
+            "type": "node",
+            "id": 2339090886,
+            "lat": 48.8694727,
+            "lon": 11.0730226
+        },
+        {
+            "type": "node",
+            "id": 2339090887,
+            "lat": 48.8700694,
+            "lon": 11.0733537
+        },
+        {
+            "type": "node",
+            "id": 2339090893,
+            "lat": 48.8708404,
+            "lon": 11.0742298
+        },
+        {
+            "type": "node",
+            "id": 2510188368,
+            "lat": 48.8696810,
+            "lon": 11.0732379
+        },
+        {
+            "type": "node",
+            "id": 2510188370,
+            "lat": 48.8701551,
+            "lon": 11.0736495
+        },
+        {
+            "type": "node",
+            "id": 2510248239,
+            "lat": 48.8673416,
+            "lon": 11.0743938
+        },
+        {
+            "type": "node",
+            "id": 2510248240,
+            "lat": 48.8673488,
+            "lon": 11.0745301
+        },
+        {
+            "type": "node",
+            "id": 2510248244,
+            "lat": 48.8691018,
+            "lon": 11.0719743
+        },
+        {
+            "type": "node",
+            "id": 2510248255,
+            "lat": 48.8699911,
+            "lon": 11.0734387
+        },
+        {
+            "type": "node",
+            "id": 2987431741,
+            "lat": 48.8671190,
+            "lon": 11.0745812
+        },
+        {
+            "type": "node",
+            "id": 2987431781,
+            "lat": 48.8684222,
+            "lon": 11.0729525
+        },
+        {
+            "type": "node",
+            "id": 2987431785,
+            "lat": 48.8686723,
+            "lon": 11.0747164
+        },
+        {
+            "type": "node",
+            "id": 11850967274,
+            "lat": 48.8700353,
+            "lon": 11.0732508
+        },
+        {
+            "type": "node",
+            "id": 11850967275,
+            "lat": 48.8701195,
+            "lon": 11.0735462
+        },
+        {
+            "type": "node",
+            "id": 11851322355,
+            "lat": 48.8680111,
+            "lon": 11.0745158
+        },
+        {
+            "type": "node",
+            "id": 11851322356,
+            "lat": 48.8711070,
+            "lon": 11.0753573
+        },
+        {
+            "type": "node",
+            "id": 11998212963,
+            "lat": 48.8705100,
+            "lon": 11.0736875
+        },
+        {
+            "type": "node",
+            "id": 11998212964,
+            "lat": 48.8701870,
+            "lon": 11.0734558
+        },
+        {
+            "type": "node",
+            "id": 11998244571,
+            "lat": 48.8708804,
+            "lon": 11.0742182
+        },
+        {
+            "type": "node",
+            "id": 11998244577,
+            "lat": 48.8702808,
+            "lon": 11.0745523
+        },
+        {
+            "type": "node",
+            "id": 11998244578,
+            "lat": 48.8698310,
+            "lon": 11.0731109
+        },
+        {
+            "type": "node",
+            "id": 11998244581,
+            "lat": 48.8697700,
+            "lon": 11.0730843
+        },
+        {
+            "type": "node",
+            "id": 11998244582,
+            "lat": 48.8698174,
+            "lon": 11.0731833
+        },
+        {
+            "type": "node",
+            "id": 12296555173,
+            "lat": 48.8694259,
+            "lon": 11.0750246
+        },
+        {
+            "type": "node",
+            "id": 262598140,
+            "lat": 48.8711626,
+            "lon": 11.0757235
+        },
+        {
+            "type": "node",
+            "id": 301743235,
+            "lat": 48.8693672,
+            "lon": 11.0755973
+        },
+        {
+            "type": "node",
+            "id": 301743236,
+            "lat": 48.8693429,
+            "lon": 11.0757034
+        },
+        {
+            "type": "node",
+            "id": 301743240,
+            "lat": 48.8692940,
+            "lon": 11.0757270
+        },
+        {
+            "type": "node",
+            "id": 301743242,
+            "lat": 48.8686580,
+            "lon": 11.0757500
+        },
+        {
+            "type": "node",
+            "id": 301743245,
+            "lat": 48.8681268,
+            "lon": 11.0759059
+        },
+        {
+            "type": "node",
+            "id": 301743246,
+            "lat": 48.8671277,
+            "lon": 11.0763937
+        },
+        {
+            "type": "node",
+            "id": 301743254,
+            "lat": 48.8673764,
+            "lon": 11.0770475
+        },
+        {
+            "type": "node",
+            "id": 301743255,
+            "lat": 48.8677333,
+            "lon": 11.0768945
+        },
+        {
+            "type": "node",
+            "id": 301743256,
+            "lat": 48.8683096,
+            "lon": 11.0767235
+        },
+        {
+            "type": "node",
+            "id": 301743262,
+            "lat": 48.8689013,
+            "lon": 11.0766933
+        },
+        {
+            "type": "node",
+            "id": 301743263,
+            "lat": 48.8698176,
+            "lon": 11.0766927
+        },
+        {
+            "type": "node",
+            "id": 301743265,
+            "lat": 48.8701311,
+            "lon": 11.0768055
+        },
+        {
+            "type": "node",
+            "id": 301743270,
+            "lat": 48.8705195,
+            "lon": 11.0761831
+        },
+        {
+            "type": "node",
+            "id": 301743271,
+            "lat": 48.8700149,
+            "lon": 11.0758517
+        },
+        {
+            "type": "node",
+            "id": 301743272,
+            "lat": 48.8698119,
+            "lon": 11.0756634
+        },
+        {
+            "type": "node",
+            "id": 301743276,
+            "lat": 48.8712816,
+            "lon": 11.0759869
+        },
+        {
+            "type": "node",
+            "id": 301743285,
+            "lat": 48.8712331,
+            "lon": 11.0759166
+        },
+        {
+            "type": "node",
+            "id": 303823459,
+            "lat": 48.8708067,
+            "lon": 11.0789053
+        },
+        {
+            "type": "node",
+            "id": 495559367,
+            "lat": 48.8671408,
+            "lon": 11.0789118
+        },
+        {
+            "type": "node",
+            "id": 495559368,
+            "lat": 48.8674313,
+            "lon": 11.0786489
+        },
+        {
+            "type": "node",
+            "id": 495559369,
+            "lat": 48.8677031,
+            "lon": 11.0783302
+        },
+        {
+            "type": "node",
+            "id": 495559371,
+            "lat": 48.8684518,
+            "lon": 11.0778018
+        },
+        {
+            "type": "node",
+            "id": 495559373,
+            "lat": 48.8689187,
+            "lon": 11.0776343
+        },
+        {
+            "type": "node",
+            "id": 495559377,
+            "lat": 48.8696365,
+            "lon": 11.0770576
+        },
+        {
+            "type": "node",
+            "id": 495559381,
+            "lat": 48.8704514,
+            "lon": 11.0769390
+        },
+        {
+            "type": "node",
+            "id": 511120042,
+            "lat": 48.8699392,
+            "lon": 11.0797480
+        },
+        {
+            "type": "node",
+            "id": 511120056,
+            "lat": 48.8688295,
+            "lon": 11.0817974
+        },
+        {
+            "type": "node",
+            "id": 511120059,
+            "lat": 48.8695311,
+            "lon": 11.0802061
+        },
+        {
+            "type": "node",
+            "id": 1570106093,
+            "lat": 48.8693604,
+            "lon": 11.0783023
+        },
+        {
+            "type": "node",
+            "id": 1570106123,
+            "lat": 48.8696860,
+            "lon": 11.0780894
+        },
+        {
+            "type": "node",
+            "id": 1570106125,
+            "lat": 48.8697764,
+            "lon": 11.0794304
+        },
+        {
+            "type": "node",
+            "id": 1570106127,
+            "lat": 48.8697969,
+            "lon": 11.0796450
+        },
+        {
+            "type": "node",
+            "id": 1570106130,
+            "lat": 48.8698152,
+            "lon": 11.0781855
+        },
+        {
+            "type": "node",
+            "id": 1570106131,
+            "lat": 48.8698149,
+            "lon": 11.0789706
+        },
+        {
+            "type": "node",
+            "id": 1570106149,
+            "lat": 48.8698335,
+            "lon": 11.0782853
+        },
+        {
+            "type": "node",
+            "id": 1570106151,
+            "lat": 48.8699965,
+            "lon": 11.0796265
+        },
+        {
+            "type": "node",
+            "id": 1570106152,
+            "lat": 48.8700420,
+            "lon": 11.0796382
+        },
+        {
+            "type": "node",
+            "id": 2339217490,
+            "lat": 48.8698820,
+            "lon": 11.0770662
+        },
+        {
+            "type": "node",
+            "id": 2984895848,
+            "lat": 48.8692413,
+            "lon": 11.0810342
+        },
+        {
+            "type": "node",
+            "id": 3439812998,
+            "lat": 48.8681651,
+            "lon": 11.0780253
+        },
+        {
+            "type": "node",
+            "id": 3439813000,
+            "lat": 48.8683499,
+            "lon": 11.0778450
+        },
+        {
+            "type": "node",
+            "id": 4383017405,
+            "lat": 48.8686785,
+            "lon": 11.0777353
+        },
+        {
+            "type": "node",
+            "id": 4383017406,
+            "lat": 48.8690388,
+            "lon": 11.0775648
+        },
+        {
+            "type": "node",
+            "id": 4383017407,
+            "lat": 48.8691654,
+            "lon": 11.0774607
+        },
+        {
+            "type": "node",
+            "id": 4383017408,
+            "lat": 48.8692630,
+            "lon": 11.0773344
+        },
+        {
+            "type": "node",
+            "id": 4405979778,
+            "lat": 48.8692955,
+            "lon": 11.0763824
+        },
+        {
+            "type": "node",
+            "id": 6371818303,
+            "lat": 48.8699055,
+            "lon": 11.0796542
+        },
+        {
+            "type": "node",
+            "id": 6371818304,
+            "lat": 48.8698297,
+            "lon": 11.0796730
+        },
+        {
+            "type": "node",
+            "id": 6371818305,
+            "lat": 48.8697820,
+            "lon": 11.0795805
+        },
+        {
+            "type": "node",
+            "id": 6371818306,
+            "lat": 48.8697917,
+            "lon": 11.0781147
+        },
+        {
+            "type": "node",
+            "id": 6371818307,
+            "lat": 48.8697468,
+            "lon": 11.0780771
+        },
+        {
+            "type": "node",
+            "id": 6373897045,
+            "lat": 48.8672970,
+            "lon": 11.0787919
+        },
+        {
+            "type": "node",
+            "id": 6373897046,
+            "lat": 48.8675555,
+            "lon": 11.0784794
+        },
+        {
+            "type": "node",
+            "id": 6373897047,
+            "lat": 48.8699571,
+            "lon": 11.0770505
+        },
+        {
+            "type": "node",
+            "id": 6373897049,
+            "lat": 48.8700211,
+            "lon": 11.0770170
+        },
+        {
+            "type": "node",
+            "id": 6373897060,
+            "lat": 48.8711930,
+            "lon": 11.0758274
+        },
+        {
+            "type": "node",
+            "id": 9283469284,
+            "lat": 48.8698332,
+            "lon": 11.0786188
+        },
+        {
+            "type": "node",
+            "id": 12296555161,
+            "lat": 48.8682452,
+            "lon": 11.0779593
+        },
+        {
+            "type": "node",
+            "id": 12296555162,
+            "lat": 48.8683037,
+            "lon": 11.0778914
+        },
+        {
+            "type": "node",
+            "id": 12296555163,
+            "lat": 48.8685947,
+            "lon": 11.0766932
+        },
+        {
+            "type": "node",
+            "id": 12296555164,
+            "lat": 48.8680199,
+            "lon": 11.0768055
+        },
+        {
+            "type": "node",
+            "id": 12296555165,
+            "lat": 48.8672547,
+            "lon": 11.0770696
+        },
+        {
+            "type": "node",
+            "id": 12296555166,
+            "lat": 48.8670553,
+            "lon": 11.0770637
+        },
+        {
+            "type": "node",
+            "id": 12296555171,
+            "lat": 48.8669459,
+            "lon": 11.0764992
+        },
+        {
+            "type": "node",
+            "id": 12296555172,
+            "lat": 48.8676184,
+            "lon": 11.0761393
+        },
+        {
+            "type": "node",
+            "id": 12296555174,
+            "lat": 48.8693190,
+            "lon": 11.0757231
+        },
+        {
+            "type": "node",
+            "id": 12296555175,
+            "lat": 48.8693615,
+            "lon": 11.0756539
+        },
+        {
+            "type": "node",
+            "id": 511120039,
+            "lat": 48.8671198,
+            "lon": 11.0823821
+        },
+        {
+            "type": "node",
+            "id": 2984895830,
+            "lat": 48.8680181,
+            "lon": 11.0827870
+        },
+        {
+            "type": "node",
+            "id": 6371818300,
+            "lat": 48.8674126,
+            "lon": 11.0836467
+        },
+        {
+            "type": "node",
+            "id": 6371818301,
+            "lat": 48.8682189,
+            "lon": 11.0825980
+        },
+        {
+            "type": "node",
+            "id": 6371818302,
+            "lat": 48.8683777,
+            "lon": 11.0824290
         }
     ]
 }

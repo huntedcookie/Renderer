@@ -13,8 +13,7 @@ void MeshObject::generate_RenderingBuffers() {
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, getVertecies().size() * sizeof(float), &getVertecies().front(), GL_STATIC_DRAW);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(
-			GL_ELEMENT_ARRAY_BUFFER, getIndices().size() * sizeof(unsigned int), &getIndices().front(), GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, getIndices().size() * sizeof(size_t), &getIndices().front(), GL_STATIC_DRAW);
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 }

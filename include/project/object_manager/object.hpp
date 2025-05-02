@@ -15,5 +15,6 @@ public:
 		mesh.generate_RenderingBuffers();
 	}
 	MeshObject getMesh() { return mesh; }
+	MeshObject& getMeshPtr() { return mesh; }
 	Tags getTags() { return tags; }
 };
