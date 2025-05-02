@@ -1,5 +1,8 @@
 
 #include "project/geometry_generation/geometry_generation.hpp"
+#include "project/object_manager.hpp"
+#include "project/object_manager/object.hpp"
+#include "project/rendering/mesh_object.hpp"
 #include <../../../thirdparty\glad\glad\glad.h>
 
 #include <project/scene_manager.hpp>
@@ -65,8 +68,12 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 
 	const char* street_name = "street name not set";
 	std::string debug_tags_text;
-	int number_streets_to_render = 0;
+	int number_streets_to_render = 1;
 	auto street_objects = scene::object_manager.getAllObjects();
+
+	Mesh plane = geo_generation::plane_generation::generatePlane(3, 5);
+	MeshObject plane_object(plane);
+	Object object("test", plane_object, {});
 
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
@@ -79,34 +86,37 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		ImGui::NewFrame();
 
 		ImGui::Begin("Demo window");
-		int index = 0;
-		ImGui::SliderInt("street", &number_streets_to_render, 0, street_objects.size());
-		ImGui::Text(street_name);
+		// int index = 0;
+		// ImGui::SliderInt("street", &number_streets_to_render, 1, street_objects.size());
+		// ImGui::Text(street_name);
 		ImGui::End();
 
-		for (auto& value : street_objects) {
-			if (index <= number_streets_to_render) {
-				glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-				unsigned int matrix_id = glGetUniformLocation(
-						shader_blue_program, "mvp"); // needs to be redone when an object manager exists
-				unsigned int debug_highlight = glGetUniformLocation(
-						shader_blue_program, "debug_highlight"); // needs to be redone when an object manager exists
-				glUniformMatrix4fv(
-						matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
-				int is_highlight = std::clamp(index - number_streets_to_render + 1, 0, 1);
-				glUniform1i(debug_highlight, is_highlight);
-				render_manager.rendering(shader_blue_program, mvp, value.second.getMesh());
-				index++;
-			} else {
-				// debug_tags_text.app
-				// street_name = value.first.c_str();
-				Tags object_tags = value.second.getTags();
-				auto test = object_tags["name"] + "\n" +
-							object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
-				street_name = test.c_str();
-				break;
-			}
-		}
+		// for (auto& value : street_objects) {
+		// 	if (index < number_streets_to_render) {
+		// 		// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
+		// 		unsigned int matrix_id = glGetUniformLocation(
+		// 				shader_blue_program, "mvp"); // needs to be redone when an object manager exists
+		// 		unsigned int debug_highlight = glGetUniformLocation(
+		// 				shader_blue_program, "debug_highlight"); // needs to be redone when an object manager exists
+		// 		glUniformMatrix4fv(
+		// 				matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
+		// 		int is_highlight = std::clamp(index - number_streets_to_render + 1, 0, 1);
+		// 		glUniform1i(debug_highlight, is_highlight);
+		// 		render_manager.rendering(shader_blue_program, mvp, value.second.getMeshPtr());
+		// 		index++;
+		// 		Tags object_tags = value.second.getTags();
+		// 		auto test = object_tags["name"] + "\n" +
+		// 					object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
+		// 		street_name = test.c_str();
+		// 	} else {
+		// 		break;
+		// 	}
+		// }
+
+		unsigned int matrix_id = glGetUniformLocation(shader_red_program, "mvp");
+		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
+		render_manager.rendering(shader_red_program, mvp, object.getMeshPtr());
+
 		ImGui::Render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		glfwSwapBuffers(window);
