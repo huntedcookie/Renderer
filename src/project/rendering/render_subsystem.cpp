@@ -85,7 +85,7 @@ void RenderManager::rendering(int program, glm::mat4 model_view_projection_matri
 	glUseProgram(program);
 	// glBindVertexArray(mesh.getVAO());
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getEBO());
-	glDrawElements(GL_LINE_STRIP, mesh.getIndicesPtr().size(), GL_UNSIGNED_INT, 0);
+	glDrawElements(GL_LINE_STRIP, mesh.getIndicesRef().size(), GL_UNSIGNED_INT, 0);
 }
 
 unsigned int RenderManager::generateFbo() {

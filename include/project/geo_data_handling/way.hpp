@@ -18,7 +18,7 @@ public:
 		tagsToVariables(tags);
 		nodes.shrink_to_fit();
 	}
-	std::vector<int> getNodes() { return nodes; }
-	std::string getName() { return name; }
-	Tags getTags() { return tags; }
+	std::vector<int>& getNodes() { return nodes; }
+	const std::string& getName() { return name; }
+	const Tags getTags() & { return tags; }
 };

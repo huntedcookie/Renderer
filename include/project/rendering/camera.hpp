@@ -8,7 +8,7 @@ private:
 
 public:
 	Camera(glm::vec3 initial_position) { this->position = initial_position; }
-	glm::vec3 getCameraPosition(void) { return position; }
+	glm::vec3& getCameraPosition(void) { return position; }
 	void setCameraPosition(glm::vec3 new_position) { position = new_position; }
 	void moveCamera(glm::vec3 height_offset) { position += height_offset; }
 };

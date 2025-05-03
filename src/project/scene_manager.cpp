@@ -48,7 +48,7 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
 	{
 		scene::geo_manager.requestGeoData();
-		std::vector<Way> ways = *scene::geo_manager.getWays();
+		std::vector<Way>& ways = scene::geo_manager.getWays();
 		std::vector<Mesh> street_meshes(geo_generation::geo_data_to_mesh::streetGeneration(
 				scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
 		std::vector<std::string> street_names = {};

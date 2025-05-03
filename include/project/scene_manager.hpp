@@ -24,7 +24,7 @@ public:
 	GeoDataManager geo_manager;
 	ActionManager action_manager;
 	ObjectManager object_manager;
-	Camera getCamera() { return camera; }
+	Camera& getCamera() { return camera; }
 	scene() {
 		GLFWwindow* window = init();
 		glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
