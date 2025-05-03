@@ -11,14 +11,14 @@ private:
 	std::string name = "no name set";
 	Tags tags;
 
-	void tagsToVariables(Tags tags) { name = tags["name"]; };
+	void tagsToVariables(Tags tags) { name = tags["name"]; }; // ugly solution andate for now
 
 public:
 	Way(Tags tags, std::vector<int> geo_data_nodes) : tags(tags), nodes(geo_data_nodes) {
 		tagsToVariables(tags);
 		nodes.shrink_to_fit();
 	}
-	std::vector<int>& getNodes() { return nodes; }
-	const std::string& getName() { return name; }
-	const Tags getTags() & { return tags; }
+	std::vector<int>& getNodes() noexcept { return nodes; }
+	const std::string& getName() noexcept { return name; }
+	const Tags& getTags() noexcept { return tags; }
 };

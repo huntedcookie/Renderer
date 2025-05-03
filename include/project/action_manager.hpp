@@ -5,5 +5,5 @@
 
 class ActionManager {
 public:
-	void solveActions(GLFWwindow* window, Camera* ptr_camera);
+	void solveActions(GLFWwindow* window, Camera* ptr_camera) noexcept;
 };

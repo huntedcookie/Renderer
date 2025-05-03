@@ -18,5 +18,5 @@ public:
 		id_and_position = in_id_and_position;
 		// tags = in_tags;
 	}
-	NodeData& getNodeData() { return id_and_position; };
+	NodeData& getNodeData() noexcept { return id_and_position; };
 };

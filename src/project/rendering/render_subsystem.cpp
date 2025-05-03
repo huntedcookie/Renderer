@@ -10,7 +10,7 @@
 // #include <project\input_handling\input_handler.hpp>
 #include <project\rendering\render_subsystem.hpp>
 
-glm::mat4 RenderManager::mvp_matrix(Camera camera) {
+glm::mat4 RenderManager::mvp_matrix(Camera camera) noexcept {
 	constexpr float nearclipping = 0.1f, far_clipping = 100.0f, aspect_ratio = 16.0f / 9.0f;
 	glm::mat4 projection = glm::perspective(glm::radians(90.0f), aspect_ratio, nearclipping, far_clipping);
 	constexpr glm::vec3 center = glm::vec3(0, 0, 0), direction = glm::vec3(0, 1, 0);
@@ -81,7 +81,7 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 	return program;
 }
 
-void RenderManager::rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh) {
+void RenderManager::rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh) noexcept {
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
 	glDrawArrays(GL_LINE_STRIP, 0, mesh.getIndicesRef().size());

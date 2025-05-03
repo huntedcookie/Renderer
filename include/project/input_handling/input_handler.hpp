@@ -26,5 +26,5 @@ enum key_mapping {
 	btn_camera_backward = GLFW_KEY_S
 };
 namespace input_handling {
-	std::vector<actions_list> inputMapping(GLFWwindow* window);
+	std::vector<actions_list> inputMapping(GLFWwindow* window) noexcept;
 } // namespace input_handling

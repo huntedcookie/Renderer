@@ -1,6 +1,6 @@
 #include <project\input_handling\input_handler.hpp>
 
-std::vector<actions_list> input_handling::inputMapping(GLFWwindow* window) {
+std::vector<actions_list> input_handling::inputMapping(GLFWwindow* window) noexcept {
 	std::vector<actions_list> input_returns = {};
 	if (glfwGetKey(window, btn_close) == GLFW_PRESS) {
 		// input_returns.push_back(close); // do possible check before closing

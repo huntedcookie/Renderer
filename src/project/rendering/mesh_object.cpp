@@ -3,7 +3,7 @@
 #include "project/geometry_generation/geometry_generation.hpp"
 #include "project\rendering\mesh_object.hpp"
 
-void MeshObject::generateRenderingBuffers() {
+void MeshObject::generateRenderingBuffers() noexcept {
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);
 	glGenBuffers(1, &EBO);
@@ -23,7 +23,7 @@ void MeshObject::generateRenderingBuffers() {
 	glEnableVertexAttribArray(0);
 }
 
-void MeshObject::generatePlane(Vertecies& vertex_ptr, Indices& index_ptr, int rows, int colums) {
+void MeshObject::generatePlane(Vertecies& vertex_ptr, Indices& index_ptr, int rows, int colums) noexcept {
 	Mesh mesh = geo_generation::plane_generation::generatePlane(rows, colums);
 	Vertecies vertecies = std::get<0>(mesh);
 	Indices indices = std::get<1>(mesh);

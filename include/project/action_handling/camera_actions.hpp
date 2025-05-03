@@ -6,5 +6,5 @@
 #include "../rendering/camera.hpp"
 
 namespace cam_translation {
-	void moveCamera(actions_list input, Camera* ptr_camera);
+	void moveCamera(actions_list input, Camera* ptr_camera) noexcept;
 }

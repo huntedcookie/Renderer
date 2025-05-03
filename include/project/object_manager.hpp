@@ -11,6 +11,6 @@ private:
 	std::map<std::string /*name*/, Object> objects;
 
 public:
-	void createObject(std::vector<std::string> name_in, std::vector<Mesh> mesh_in, std::vector<Tags> tags);
-	std::map<std::string, Object>& getAllObjects() { return objects; }
+	void createObject(std::vector<std::string> name_in, std::vector<Mesh> mesh_in, std::vector<Tags> tags) noexcept;
+	std::map<std::string, Object>& getAllObjects() noexcept { return objects; }
 };

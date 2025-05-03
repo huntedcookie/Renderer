@@ -3,7 +3,8 @@
 #include <project\object_manager.hpp>
 #include <string>
 
-void ObjectManager::createObject(std::vector<std::string> name, std::vector<Mesh> mesh, std::vector<Tags> tags) {
+void ObjectManager::createObject(
+		std::vector<std::string> name, std::vector<Mesh> mesh, std::vector<Tags> tags) noexcept {
 	for (unsigned int index = 0; index < mesh.size(); index++) {
 		std::string object_name = name[index] + std::to_string(index);
 		Mesh object_mesh = mesh[index];

@@ -11,9 +11,9 @@ using Mesh = std::tuple<Vertecies, Indices>;
 
 namespace geo_generation {
 	namespace plane_generation {
-		Vertecies generatePlaneVertices(size_t rows, size_t collumns);
-		Indices generatePlaneIndices(size_t rows, size_t collumns);
-		Mesh generatePlane(size_t rows, size_t collumns);
+		Vertecies generatePlaneVertices(size_t rows, size_t collumns) noexcept;
+		Indices generatePlaneIndices(size_t rows, size_t collumns) noexcept;
+		Mesh generatePlane(size_t rows, size_t collumns) noexcept;
 	} // namespace plane_generation
 
 	namespace geo_data_to_mesh {
