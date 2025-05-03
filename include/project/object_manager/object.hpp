@@ -11,9 +11,9 @@ private:
 	Tags tags;
 
 public:
-	Object(std::string name, MeshObject mesh, Tags tags) : mesh(mesh), tags(tags), name(name) {
-		this->mesh.generate_RenderingBuffers();
+	Object(std::string name, MeshObject mesh, Tags tags) : name(name), mesh(mesh), tags(tags) {
+		this->mesh.generateRenderingBuffers();
 	}
-	MeshObject& getMeshPtr() { return mesh; }
+	MeshObject& getMeshRef() { return mesh; }
 	Tags& getTags() { return tags; }
 };
