@@ -2,7 +2,7 @@
 
 void cam_translation::moveCamera(actions_list input, Camera* ptr_camera) {
 	glm::vec3 camera_offset = glm::vec3(0.0f, 0.0f, 0.0f);
-	const float camera_movement_speed = 0.001f;
+	const float camera_movement_speed = 0.01f;
 	// can later be mutiplied with a normalized roation
 	const glm::vec3 vector_right = glm::vec3(1.0f, 0.0f, 0.0f);
 	const glm::vec3 vector_up = glm::vec3(0.0f, 1.0f, 0.0f);

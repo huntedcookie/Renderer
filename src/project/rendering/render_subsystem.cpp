@@ -81,11 +81,12 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 	return program;
 }
 
-void RenderManager::rendering(int program, glm::mat4 model_view_projection_matrix, MeshObject& mesh) {
+void RenderManager::rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh) {
 	glUseProgram(program);
-	// glBindVertexArray(mesh.getVAO());
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getEBO());
-	glDrawElements(GL_LINE_STRIP, mesh.getIndicesRef().size(), GL_UNSIGNED_INT, 0);
+	glBindVertexArray(mesh.getVAO());
+	glDrawArrays(GL_LINE_STRIP, 0, mesh.getIndicesRef().size());
+	// glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getEBO());
+	// glDrawElements(GL_POINTS, mesh.getIndicesRef().size(), GL_UNSIGNED_INT, 0);
 }
 
 unsigned int RenderManager::generateFbo() {

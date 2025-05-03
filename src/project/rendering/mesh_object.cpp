@@ -12,9 +12,13 @@ void MeshObject::generateRenderingBuffers() {
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, getVerteciesRef().size() * sizeof(float), getVerteciesRef().data(), GL_STATIC_DRAW);
+	// std::cout << getVerteciesRef().size() * sizeof(float) << std::endl;
+	// std::cout << getVerteciesRef().data() << std::endl;
+	// std::cout << "---------------------" << std::endl;
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
 	glBufferData(
 			GL_ELEMENT_ARRAY_BUFFER, getIndicesRef().size() * sizeof(size_t), getIndicesRef().data(), GL_STATIC_DRAW);
+
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 }

@@ -18,6 +18,6 @@ public:
 	unsigned int generateFbo();
 	unsigned int generateGlTexture(int width, int height);
 	void bindTextureToFbo(unsigned int gl_texture, unsigned int fbo);
-	void rendering(int program, glm::mat4 model_view_projection_matrix, MeshObject& mesh);
+	void rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh);
 	glm::mat4 mvp_matrix(Camera camera);
 };
