@@ -10,11 +10,10 @@
 // #include <project\input_handling\input_handler.hpp>
 #include <project\rendering\render_subsystem.hpp>
 
-glm::mat4 RenderManager::mvp_matrix(Camera camera) noexcept {
+glm::mat4 RenderManager::mvp_matrix(const Camera& camera) noexcept {
 	constexpr float nearclipping = 0.1f, far_clipping = 100.0f, aspect_ratio = 16.0f / 9.0f;
 	glm::mat4 projection = glm::perspective(glm::radians(90.0f), aspect_ratio, nearclipping, far_clipping);
-	constexpr glm::vec3 center = glm::vec3(0, 0, 0), direction = glm::vec3(0, 1, 0);
-	glm::mat4 view = glm::lookAt(camera.getCameraPosition(), center, direction);
+	glm::mat4 view = glm::lookAt(camera.getPosition(), camera.getPosition() + camera.getFront(), camera.getUp());
 	glm::mat4 model = glm::mat4(1.0f);
 	glm::mat4 mvp = projection * view * model;
 

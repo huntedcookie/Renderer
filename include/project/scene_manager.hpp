@@ -14,10 +14,12 @@
 
 class scene {
 private:
-	Camera camera = Camera(glm::vec3(0.0f, 2.0f, 3.0f));
+	const glm::vec3 initial_position = glm::vec3(0.0f, 2.0f, 3.0f);
+	const glm::vec3 up_vector = glm::vec3(0.0f, 1.0f, 0.0f);
+	Camera camera = Camera(initial_position, up_vector, -90.0f, 0.0f, 0.1f);
 	GLFWwindow* init();
 	GLFWwindow* createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title);
-	void onScreenRendering(GLFWwindow* window, Camera camera);
+	void onScreenRendering(GLFWwindow* window);
 
 public:
 	RenderManager render_manager;
@@ -28,6 +30,6 @@ public:
 	scene() {
 		GLFWwindow* window = init();
 		glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-		onScreenRendering(window, camera);
+		onScreenRendering(window);
 	}
 };

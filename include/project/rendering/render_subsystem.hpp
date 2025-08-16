@@ -19,5 +19,5 @@ public:
 	unsigned int generateGlTexture(int width, int height);
 	void bindTextureToFbo(unsigned int gl_texture, unsigned int fbo);
 	void rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh) noexcept;
-	glm::mat4 mvp_matrix(Camera camera) noexcept;
+	glm::mat4 mvp_matrix(const Camera& camera) noexcept;
 };

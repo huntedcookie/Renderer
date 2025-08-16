@@ -41,7 +41,7 @@ GLFWwindow* scene::init() {
 	return window;
 }
 
-void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
+void scene::onScreenRendering(GLFWwindow* window) {
 	int shader_red_program = scene::render_manager.useShader(
 			"../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
 	int shader_blue_program = render_manager.useShader(
@@ -49,8 +49,9 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 	{
 		scene::geo_manager.requestGeoData();
 		std::vector<Way>& ways = scene::geo_manager.getWays();
-		std::vector<Mesh> street_meshes(geo_generation::geo_data_to_mesh::streetGeneration(
-				scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
+		std::vector<Mesh> street_meshes(
+				geo_generation::geo_data_to_mesh::streetGeneration(
+						scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
 		std::vector<std::string> street_names = {};
 		std::vector<Tags> street_tags = {};
 		for (unsigned int index; index < ways.size(); index++) {
@@ -68,18 +69,22 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 
 	const char* street_name = "street name not set";
 	std::string debug_tags_text;
-	int number_streets_to_render = 1;
+	int number_streets_to_render = 700;
 	auto street_objects = scene::object_manager.getAllObjects();
 
-	// const Mesh& plane = geo_generation::plane_generation::generatePlane(3, 5);
-	// MeshObject plane_object(plane);
-	// Object object("test", plane_object, {});
+	MouseCallbackData callback_data = {
+			.action_manager_ptr = &action_manager,
+			.camera_ptr = &this->camera,
+			.imgui_ptr = glfwSetCursorPosCallback(window, nullptr),
+	};
 
+	glfwSetWindowUserPointer(window, &callback_data);
+	glfwSetCursorPosCallback(window, action_manager.mouseCallback);
 	while (!glfwWindowShouldClose(window)) {
-		scene::action_manager.solveActions(window, &camera); // is currently framebased-> bad
+		scene::action_manager.solveActions(window, &this->camera); // is currently framebased-> bad
 
 		glClear(GL_COLOR_BUFFER_BIT);
-		glm::mat4 mvp = render_manager.mvp_matrix(camera);
+		glm::mat4 mvp = render_manager.mvp_matrix(this->camera);
 
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
@@ -92,30 +97,24 @@ void scene::onScreenRendering(GLFWwindow* window, Camera camera) {
 		ImGui::End();
 
 		for (auto& value : street_objects) {
-			if (index < number_streets_to_render) {
-				// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
-				unsigned int matrix_id = glGetUniformLocation(
-						shader_blue_program, "mvp"); // needs to be redone when an object manager exists
-				unsigned int debug_highlight = glGetUniformLocation(
-						shader_blue_program, "debug_highlight"); // needs to be redone when an object manager exists
-				glUniformMatrix4fv(
-						matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
-				int is_highlight = std::clamp(index - number_streets_to_render + 1, 0, 1);
-				glUniform1i(debug_highlight, is_highlight);
-				render_manager.rendering(shader_blue_program, mvp, value.second.getMeshRef());
-				index++;
-				Tags object_tags = value.second.getTags();
-				auto test = object_tags["name"] + "\n" +
-							object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
-				street_name = test.c_str();
-			} else {
-				break;
+			int is_highlight = 0;
+			if (index == number_streets_to_render) {
+				is_highlight = 1;
 			}
+			// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
+			unsigned int matrix_id = glGetUniformLocation(
+					shader_blue_program, "mvp"); // needs to be redone when an object manager exists
+			unsigned int debug_highlight = glGetUniformLocation(
+					shader_blue_program, "debug_highlight");		// needs to be redone when an object manager exists
+			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
+			glUniform1i(debug_highlight, is_highlight);
+			render_manager.rendering(shader_blue_program, mvp, value.second.getMeshRef());
+			index++;
+			Tags object_tags = value.second.getTags();
+			auto test = object_tags["name"] + "\n" +
+						object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
+			street_name = test.c_str();
 		}
-
-		// unsigned int matrix_id = glGetUniformLocation(shader_red_program, "mvp");
-		// glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);
-		// render_manager.rendering(shader_red_program, mvp, object.getMeshRef());
 
 		ImGui::Render();
 		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

@@ -11,7 +11,8 @@ enum actions_list {
 	camera_left,
 	camera_right,
 	camera_forward,
-	camera_backward
+	camera_backward,
+	camera_rotate
 };
 
 enum key_mapping {

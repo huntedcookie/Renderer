@@ -2,7 +2,7 @@
 
 void cam_translation::moveCamera(actions_list input, Camera* ptr_camera) noexcept {
 	glm::vec3 camera_offset = glm::vec3(0.0f, 0.0f, 0.0f);
-	const float camera_movement_speed = 0.01f;
+	const float camera_movement_speed = 0.05f;
 	// can later be mutiplied with a normalized roation
 	const glm::vec3 vector_right = glm::vec3(1.0f, 0.0f, 0.0f);
 	const glm::vec3 vector_up = glm::vec3(0.0f, 1.0f, 0.0f);
@@ -27,3 +27,5 @@ void cam_translation::moveCamera(actions_list input, Camera* ptr_camera) noexcep
 	}
 	ptr_camera->moveCamera(camera_offset);
 }
+
+// Update camera rotation could be moved here and turned into one action calling both, move and rotate actions

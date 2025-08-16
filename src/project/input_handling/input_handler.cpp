@@ -24,6 +24,7 @@ std::vector<actions_list> input_handling::inputMapping(GLFWwindow* window) noexc
 		if (glfwGetKey(window, btn_camera_backward) == GLFW_PRESS) {
 			input_returns.push_back(camera_backward);
 		}
+		input_returns.push_back(camera_rotate);
 	}
 	return input_returns;
 }
