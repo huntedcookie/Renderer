@@ -15,6 +15,8 @@
 
 #include <iostream>
 
+void scene::framebuffer_size_callback(GLFWwindow* window, int width, int height) { glViewport(0, 0, width, height); }
+
 GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title) {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -26,8 +28,8 @@ GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height,
 		glfwTerminate();
 		std::exception();
 	}
-	// glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 	glfwMakeContextCurrent(window);
+	glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 		std::cout << "Failed to initialize GLAD" << std::endl;
@@ -35,6 +37,7 @@ GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height,
 	}
 	return window;
 }
+
 GLFWwindow* scene::init() {
 	glfwInit();
 	GLFWwindow* window = createWindow(1000, 1000, "Hello World");
