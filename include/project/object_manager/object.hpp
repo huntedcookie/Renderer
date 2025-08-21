@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "..\rendering\mesh_object.hpp"
+#include "project/rendering/mesh_object.hpp"
 
 class Object {
 private:

@@ -1,4 +1,4 @@
-#include <../thirdparty/glad/glad/glad.h>
+#include <glad/glad/glad.h>
 #include <project/scene_manager.hpp>
 
 int main() {

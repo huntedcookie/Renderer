@@ -1,16 +1,12 @@
 #pragma once
-// #define GLM_ENABLE_EXPERIMENTAL // for any gtx or gtx package
-// #include <../../../thirdparty/glad/glad/glad.h>
 
-// #include "../build/_deps/glfw-src/include/GLFW/glfw3.h"
-
-#include "./rendering/camera.hpp"
-#include "./rendering/mesh_object.hpp"
-#include "./rendering/render_subsystem.hpp"
-#include ".\geometry_generation\geometry_generation.hpp"
 #include "action_manager.hpp"
 #include "geo_data_manager.hpp"
 #include "object_manager.hpp"
+#include "project/geometry_generation/geometry_generation.hpp"
+#include "project/rendering/camera.hpp"
+#include "project/rendering/mesh_object.hpp"
+#include "project/rendering/render_subsystem.hpp"
 
 class scene {
 private:

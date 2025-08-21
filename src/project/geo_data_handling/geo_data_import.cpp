@@ -1,7 +1,7 @@
 #include <fstream>
 
 #include <iostream>
-#include <project\geo_data_handling\geo_data_import.hpp>
+#include <project/geo_data_handling/geo_data_import.hpp>
 #include <string>
 
 json geo_data_import::import_json(const std::string& path) {

@@ -1,7 +1,7 @@
-#include <../thirdparty/glad/glad/glad.h>
+#include <glad/glad/glad.h>
 
 #include "project/geometry_generation/geometry_generation.hpp"
-#include "project\rendering\mesh_object.hpp"
+#include "project/rendering/mesh_object.hpp"
 
 void MeshObject::generateRenderingBuffers() noexcept {
 	glGenVertexArrays(1, &VAO);

@@ -1,4 +1,4 @@
-#include "project\geometry_generation\geometry_generation.hpp"
+#include "project/geometry_generation/geometry_generation.hpp"
 #include <iostream>
 #include <math.h>
 #include <string>

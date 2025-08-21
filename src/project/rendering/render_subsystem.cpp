@@ -1,14 +1,12 @@
-#include "..\glm-src\glm\gtc\matrix_transform.hpp"
-// #include "..\glm-src\glm\gtx\string_cast.hpp" //needed for to_string for mat4
+#include "glm/gtc/matrix_transform.hpp"
 #include <fstream>
 #include <iostream>
 #include <sstream>
 
-#include "project\geometry_generation\geometry_generation.hpp"
-#include "project\rendering\mesh_object.hpp"
-#include <project\geo_data_manager.hpp>
-// #include <project\input_handling\input_handler.hpp>
-#include <project\rendering\render_subsystem.hpp>
+#include "project/geo_data_manager.hpp"
+#include "project/geometry_generation/geometry_generation.hpp"
+#include "project/rendering/mesh_object.hpp"
+#include "project/rendering/render_subsystem.hpp"
 
 glm::mat4 RenderManager::mvp_matrix(const Camera& camera) noexcept {
 	constexpr float nearclipping = 0.1f, far_clipping = 100.0f, aspect_ratio = 16.0f / 9.0f;

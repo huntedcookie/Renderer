@@ -1,4 +1,4 @@
-#include "project\rendering\camera.hpp"
+#include "project/rendering/camera.hpp"
 
 void Camera::updateCameraVectors() noexcept {
 	glm::vec3 front;

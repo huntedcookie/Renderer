@@ -1,4 +1,4 @@
-#include <project\input_handling\input_handler.hpp>
+#include <project/input_handling/input_handler.hpp>
 
 std::vector<actions_list> input_handling::inputMapping(GLFWwindow* window) noexcept {
 	std::vector<actions_list> input_returns = {};

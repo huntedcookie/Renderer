@@ -1,6 +1,6 @@
+#include "project/object_manager.hpp"
 #include "project/object_manager/object.hpp"
 #include "project/rendering/mesh_object.hpp"
-#include <project\object_manager.hpp>
 #include <string>
 
 void ObjectManager::createObject(

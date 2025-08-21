@@ -3,7 +3,7 @@
 #include <map>
 #include <vector>
 
-#include ".\object_manager\object.hpp"
+#include "project/object_manager/object.hpp"
 #include "rendering/mesh_object.hpp"
 
 class ObjectManager {

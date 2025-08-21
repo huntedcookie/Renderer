@@ -3,9 +3,9 @@
 #include <tuple>
 #include <vector>
 
-#include "./geo_data_handling/geo_data_import.hpp"
-#include "./geo_data_handling/node.hpp"
-#include "./geo_data_handling/way.hpp"
+#include "project/geo_data_handling/geo_data_import.hpp"
+#include "project/geo_data_handling/node.hpp"
+#include "project/geo_data_handling/way.hpp"
 
 using json = nlohmann::json;
 

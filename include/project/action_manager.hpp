@@ -1,7 +1,7 @@
 #pragma once
 
-#include "./action_handling/camera_actions.hpp"
-#include "./input_handling/input_handler.hpp"
+#include "project/action_handling/camera_actions.hpp"
+#include "project/input_handling/input_handler.hpp"
 
 class ActionManager {
 private:

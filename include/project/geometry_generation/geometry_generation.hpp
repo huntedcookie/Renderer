@@ -2,8 +2,8 @@
 #include <tuple>
 #include <vector>
 
-#include "../geo_data_handling/node.hpp"
-#include "../geo_data_handling/way.hpp"
+#include "project/geo_data_handling/node.hpp"
+#include "project/geo_data_handling/way.hpp"
 
 using Vertecies = std::vector<float>;
 using Indices = std::vector<size_t>;

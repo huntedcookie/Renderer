@@ -3,9 +3,9 @@
 #include "project/object_manager.hpp"
 #include "project/object_manager/object.hpp"
 #include "project/rendering/mesh_object.hpp"
-#include <../../../thirdparty\glad\glad\glad.h>
+#include <glad/glad/glad.h>
 
-#include <project/scene_manager.hpp>
+#include "project/scene_manager.hpp"
 #include <string>
 
 #include <imgui.h>
