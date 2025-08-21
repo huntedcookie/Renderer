@@ -47,7 +47,7 @@ void ActionManager::onMouseMove(GLFWwindow* window, double xpos, double ypos, Ca
 	lastX = xpos;
 	lastY = ypos;
 
-	float& sensitivity = camera->getSensitivity();
+	const float& sensitivity = camera->getSensitivity();
 	offsetX *= sensitivity;
 	offsetY *= sensitivity;
 

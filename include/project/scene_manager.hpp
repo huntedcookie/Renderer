@@ -16,7 +16,7 @@ class scene {
 private:
 	const glm::vec3 initial_position = glm::vec3(0.0f, 2.0f, 3.0f);
 	const glm::vec3 up_vector = glm::vec3(0.0f, 1.0f, 0.0f);
-	Camera camera = Camera(initial_position, up_vector, -90.0f, 0.0f, 0.1f);
+	Camera camera = Camera(initial_position, up_vector, -90.0f, 0.0f, 0.1f, 0.05f);
 	GLFWwindow* init();
 	static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 	GLFWwindow* createWindow(unsigned int scr_width, unsigned int scr_height, const char* wnd_title);

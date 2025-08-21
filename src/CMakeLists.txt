@@ -10,6 +10,7 @@ target_sources(myexe PRIVATE
     project/geo_data_handling/geo_data_import.cpp
     project/rendering/mesh_object.cpp
     project/rendering/render_subsystem.cpp
+    project/rendering/camera.cpp
     project/input_handling/input_handler.cpp
     project/geometry_generation/geometry_generation.cpp
     project/action_handling/camera_actions.cpp

@@ -13,9 +13,6 @@ public:
 	void solveActions(GLFWwindow* window, Camera* ptr_camera) noexcept;
 	static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
 	void onMouseMove(GLFWwindow* window, double xpos, double ypos, Camera* camera);
-	void setImGuiCursortCallback(GLFWcursorposfun imGui_cursor_callback_new) {
-		imgui_cursor_callback = imGui_cursor_callback_new;
-	}
 };
 
 struct MouseCallbackData {
