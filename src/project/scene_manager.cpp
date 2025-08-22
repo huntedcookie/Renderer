@@ -46,9 +46,9 @@ GLFWwindow* scene::init() {
 
 void scene::onScreenRendering(GLFWwindow* window) {
 	int shader_red_program = scene::render_manager.useShader(
-			"../../include/Shaders/vertex_shader_red.glsl", "../../include/Shaders/fragment_shader.glsl");
+			"../include/Shaders/vertex_shader_red.glsl", "../include/Shaders/fragment_shader.glsl");
 	int shader_blue_program = render_manager.useShader(
-			"../../include/Shaders/vertex_shader_blue.glsl", "../../include/Shaders/fragment_shader_blue.glsl");
+			"../include/Shaders/vertex_shader_blue.glsl", "../include/Shaders/fragment_shader_blue.glsl");
 	{
 		scene::geo_manager.requestGeoData();
 		std::vector<Way>& ways = scene::geo_manager.getWays();
