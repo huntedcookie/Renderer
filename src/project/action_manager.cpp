@@ -1,17 +1,21 @@
-#include "project/action_manager.hpp"
+#include <iostream>
+
 #include "project/action_handling/camera_actions.hpp"
 #include "project/input_handling/input_handler.hpp"
 
-#include <iostream>
+#include "project/action_manager.hpp"
 
 void ActionManager::solveActions(GLFWwindow* window, Camera* ptr_camera) noexcept {
+	if (!ptr_camera) {
+		return;
+	}
 	std::vector<actions_list> actions = input_handling::inputMapping(window);
 	// extemely bad because it assumes only those actions, a more generic solution would be good
-	for (unsigned int i = 0; i < actions.size(); i++) {
-		if (actions[i] == camera_rotate) {
+	for (const auto& action : actions) {
+		if (action == camera_rotate) {
 			ptr_camera->updateCameraVectors();
 		} else {
-			cam_translation::moveCamera(actions[i], ptr_camera);
+			cam_translation::moveCamera(action, ptr_camera);
 		}
 	}
 }
@@ -41,15 +45,12 @@ void ActionManager::onMouseMove(GLFWwindow* window, double xpos, double ypos, Ca
 		firstMouse = false;
 	}
 
-	float offsetX = xpos - lastX;
-	float offsetY = lastY - ypos;
+	const float& sensitivity = camera->getSensitivity();
+	const float offsetX = (xpos - lastX) * sensitivity;
+	const float offsetY = (lastY - ypos) * sensitivity;
 
 	lastX = xpos;
 	lastY = ypos;
-
-	const float& sensitivity = camera->getSensitivity();
-	offsetX *= sensitivity;
-	offsetY *= sensitivity;
 
 	camera->setYaw(camera->getYaw() + offsetX);
 	camera->setPitch(camera->getPitch() + offsetY);
