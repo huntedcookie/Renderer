@@ -18,7 +18,7 @@ public:
 		tagsToVariables(tags);
 		nodes.shrink_to_fit();
 	}
-	std::vector<int>& getNodes() noexcept { return nodes; }
-	const std::string& getName() noexcept { return name; }
-	const Tags& getTags() noexcept { return tags; }
+	const std::vector<int>& getNodes() const noexcept { return nodes; }
+	const std::string& getName() const noexcept { return name; }
+	const Tags& getTags() const noexcept { return tags; }
 };

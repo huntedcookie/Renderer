@@ -47,18 +47,11 @@ void scene::onScreenRendering(GLFWwindow* window) {
 	int shader_blue_program = render_manager.useShader(
 			"../include/Shaders/vertex_shader_blue.glsl", "../include/Shaders/fragment_shader_blue.glsl");
 	{
-		scene::geo_manager.requestGeoData();
-		std::vector<Way>& ways = scene::geo_manager.getWays();
-		std::vector<Mesh> street_meshes(
-				geo_generation::geo_data_to_mesh::streetGeneration(
-						scene::geo_manager.getNodes(), scene::geo_manager.getWays()));
-		std::vector<std::string> street_names = {};
-		std::vector<Tags> street_tags = {};
-		for (size_t index; index < ways.size(); index++) {
-			street_names.push_back(ways[index].getName());
-			street_tags.push_back(ways[index].getTags());
-		}
-		scene::object_manager.createObject(street_names, street_meshes, street_tags);
+		scene::geo_manager.requestStreetData();
+		scene::geo_manager.requestBuildingData();
+		std::vector<std::reference_wrapper<GeoDataContainer>> geo_data = {
+				scene::geo_manager.getStreetData(), scene::geo_manager.getBuildingData()};
+		scene::object_manager.createObjectsFromGeoData(geo_data);
 	}
 
 	IMGUI_CHECKVERSION();

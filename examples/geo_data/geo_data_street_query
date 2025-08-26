@@ -1,7 +1,7 @@
 [out:json];
 
 (
-  way["highway"~"primary|secondary|tertiary"]({{bbox}});
+  way["highway"~"primary|secondary|tertiary|residential"]({{bbox}});
   node["highway"~"	traffic_signals|"]({{bbox}});
 );
 
