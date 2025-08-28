@@ -2,8 +2,7 @@
 #include <tuple>
 #include <vector>
 
-#include "project/geo_data_handling/node.hpp"
-#include "project/geo_data_handling/way.hpp"
+#include "project/geo_data_handling/geo_data_container.hpp"
 
 using Vertecies = std::vector<float>;
 using Indices = std::vector<size_t>;
@@ -17,6 +16,9 @@ namespace geo_generation {
 	} // namespace plane_generation
 
 	namespace geo_data_to_mesh {
-		std::vector<Mesh> streetGeneration(std::vector<Node>& Nodes, std::vector<Way>& ways);
-	}
+		const std::vector<Mesh>
+		streetGeneration(GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept;
+		const std::vector<Mesh>
+		buildingGeneration(GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept;
+	} // namespace geo_data_to_mesh
 } // namespace geo_generation

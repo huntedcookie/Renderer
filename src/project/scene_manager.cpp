@@ -62,16 +62,17 @@ void scene::onScreenRendering(GLFWwindow* window) {
 
 	const char* street_name = "street name not set";
 	std::string debug_tags_text;
-	auto street_objects = scene::object_manager.getAllObjects();
 
 	MouseCallbackData callback_data = {
 			.action_manager_ptr = &action_manager,
 			.camera_ptr = &this->camera,
 			.imgui_ptr = glfwSetCursorPosCallback(window, nullptr),
 	};
-
 	glfwSetWindowUserPointer(window, &callback_data);
 	glfwSetCursorPosCallback(window, action_manager.mouseCallback);
+
+	auto objects = scene::object_manager.getAllObjects();
+
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &this->camera); // is currently framebased-> bad
 
@@ -84,12 +85,12 @@ void scene::onScreenRendering(GLFWwindow* window) {
 
 		ImGui::Begin("Demo window");
 		int index = 0;
-		// ImGui::SliderInt("street", &number_streets_to_render, 1, street_objects.size());
+		// ImGui::SliderInt("street", &number_streets_to_render, 1, objects.size());
 		ImGui::Text(street_name);
 		ImGui::End();
 
-		for (auto& value : street_objects) {
-			// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
+		for (auto& value : objects) {
+			glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
 			unsigned int matrix_id = glGetUniformLocation(
 					shader_blue_program, "mvp"); // needs to be redone when an object manager exists
 			unsigned int debug_highlight = glGetUniformLocation(

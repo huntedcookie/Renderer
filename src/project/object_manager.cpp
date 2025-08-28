@@ -17,12 +17,22 @@ void ObjectManager::createObjects(
 }
 
 void ObjectManager::createObjectsFromGeoData(std::vector<std::reference_wrapper<GeoDataContainer>> geo_data) noexcept {
+	unsigned int test = 1;
+	double lat_offset;
+	double lon_offset;
 	for (auto& container_ref : geo_data) {
 		GeoDataContainer& container = container_ref.get();
 		std::vector<Way>& ways = container.getWays();
-		std::vector<Node>& nodes = container.getNodes();
-
-		std::vector<Mesh> meshes = geo_generation::geo_data_to_mesh::streetGeneration(nodes, ways);
+		std::vector<Mesh> meshes = {};
+		if (test == 1) { // enormously bad :D like wow
+			std::vector<Node>& nodes = container.getNodes();
+			lat_offset = nodes.at(0).getNodeData().lat * 500.0;
+			lon_offset = nodes.at(0).getNodeData().lon * 500.0;
+			meshes = geo_generation::geo_data_to_mesh::streetGeneration(container, lat_offset, lon_offset);
+			test++;
+		} else {
+			meshes = geo_generation::geo_data_to_mesh::buildingGeneration(container, lat_offset, lon_offset);
+		}
 		// streetGeneration should later be either that or building
 
 		std::vector<std::string> names;

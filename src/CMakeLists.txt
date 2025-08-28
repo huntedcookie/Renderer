@@ -24,3 +24,6 @@ target_link_libraries(renderer PRIVATE
     glfw
     nlohmann_json::nlohmann_json
 )
+
+set_target_properties(renderer PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")

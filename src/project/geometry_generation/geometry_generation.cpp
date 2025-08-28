@@ -46,23 +46,57 @@ Mesh geo_generation::plane_generation::generatePlane(size_t rows, size_t collumn
 	return mesh;
 }
 
-std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(std::vector<Node>& nodes, std::vector<Way>& ways) {
+const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
+		GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept {
 	std::vector<Mesh> mesh = {};
-	int ind = 0;
-	double lat_offset = nodes.at(0).getNodeData().lat * 500.0;
-	double lon_offset = nodes.at(0).getNodeData().lon * 500.0;
-	for (int way_index = 0; way_index < ways.size(); way_index++) {
+	int index_counter = 0;
+	std::vector<Node>& nodes = geo_data_container.getNodes();
+	std::vector<Way>& ways = geo_data_container.getWays();
+	for (auto& way : ways) {
 		Vertecies vertecies = {};
 		Indices indices = {};
-		std::vector<int> street_nodes = ways.at(way_index).getNodes();
-		for (int node = 0; node < street_nodes.size(); node++) {
+		std::vector<int> street_nodes = way.getNodes();
+		for (auto& node : street_nodes) {
 			for (int i = 0; i < nodes.size(); i++) {
-				if (nodes.at(i).getNodeData().id == street_nodes[node]) {
+				if (nodes.at(i).getNodeData().id == node) {
 					vertecies.push_back(nodes.at(i).getNodeData().lat * 500.0 - lat_offset);
 					vertecies.push_back(0.0f);
 					vertecies.push_back(nodes.at(i).getNodeData().lon * 500.0 - lon_offset);
-					indices.push_back(ind);
-					ind++;
+					indices.push_back(index_counter);
+					index_counter++;
+				}
+			}
+		}
+		mesh.push_back({vertecies, indices});
+	}
+	mesh.shrink_to_fit();
+	return mesh;
+}
+
+const std::vector<Mesh> geo_generation::geo_data_to_mesh::buildingGeneration(
+		GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept {
+	std::vector<Mesh> mesh = {};
+	int index_counter = 0;
+	std::vector<Node>& nodes = geo_data_container.getNodes();
+	std::vector<Way>& ways = geo_data_container.getWays();
+	for (auto& way : ways) {
+		Vertecies vertecies = {};
+		Indices indices = {};
+		std::vector<int> waypoints = way.getNodes();
+		for (auto& waypoint : waypoints) {
+			for (int i = 0; i < nodes.size(); i++) {
+				if (nodes.at(i).getNodeData().id == waypoint) {
+					vertecies.push_back(nodes.at(i).getNodeData().lat * 500.0 - lat_offset);
+					vertecies.push_back(0.0f);
+					vertecies.push_back(nodes.at(i).getNodeData().lon * 500.0 - lon_offset);
+					indices.push_back(index_counter);
+					index_counter++;
+
+					vertecies.push_back(nodes.at(i).getNodeData().lat * 500.0 - lat_offset);
+					vertecies.push_back(0.05f);
+					vertecies.push_back(nodes.at(i).getNodeData().lon * 500.0 - lon_offset);
+					indices.push_back(index_counter);
+					index_counter++;
 				}
 			}
 		}

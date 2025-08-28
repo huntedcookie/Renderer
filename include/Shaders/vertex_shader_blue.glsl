@@ -12,5 +12,5 @@ void main() {
     float height_offset = rand(aPos.xz);
     height = aPos.y;
 
-    gl_Position = mvp * vec4(aPos.x, 0.0, aPos.z, 1.0);
+    gl_Position = mvp * vec4(aPos.x, height, aPos.z, 1.0);
 }

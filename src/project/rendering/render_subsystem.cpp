@@ -81,9 +81,8 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 void RenderManager::rendering(int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh) noexcept {
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
-	glDrawArrays(GL_LINE_STRIP, 0, mesh.getIndicesRef().size());
-	// glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.getEBO());
-	// glDrawElements(GL_POINTS, mesh.getIndicesRef().size(), GL_UNSIGNED_INT, 0);
+	glDrawArrays(GL_TRIANGLE_STRIP, 0, mesh.getIndicesRef().size());
+	// glDrawArrays(GL_LINE_STRIP, 0, mesh.getIndicesRef().size());
 }
 
 unsigned int RenderManager::generateFbo() {
