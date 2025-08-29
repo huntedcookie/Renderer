@@ -17,8 +17,8 @@ void GeoDataManager::requestGeoData(const std::string json_path, GeoDataContaine
 	ptr_ways.insert(ptr_ways.end(), way_objects.begin(), way_objects.end());
 }
 
-GeoDataContainer& GeoDataManager::getStreetData() { return street_data; }
-GeoDataContainer& GeoDataManager::getBuildingData() { return building_data; }
+StreetDataContainer& GeoDataManager::getStreetData() { return street_data; }
+BuildingDataContainer& GeoDataManager::getBuildingData() { return building_data; }
 
 void GeoDataManager::requestBuildingData() {
 	requestGeoData("../examples/geo_data/geo_data_building_example.json", building_data);

@@ -17,23 +17,27 @@ void ObjectManager::createObjects(
 }
 
 void ObjectManager::createObjectsFromGeoData(std::vector<std::reference_wrapper<GeoDataContainer>> geo_data) noexcept {
-	unsigned int test = 1;
 	double lat_offset;
 	double lon_offset;
 	for (auto& container_ref : geo_data) {
+		std::vector<Mesh> meshes = {};
 		GeoDataContainer& container = container_ref.get();
 		std::vector<Way>& ways = container.getWays();
-		std::vector<Mesh> meshes = {};
-		if (test == 1) { // enormously bad :D like wow
-			std::vector<Node>& nodes = container.getNodes();
+		std::vector<Node>& nodes = container.getNodes();
+		switch (container.type()) {
+		case GeoType::Street:
 			lat_offset = nodes.at(0).getNodeData().lat * 500.0;
 			lon_offset = nodes.at(0).getNodeData().lon * 500.0;
+			// BAD the order of generation is needed for propper offset -> centering
 			meshes = geo_generation::geo_data_to_mesh::streetGeneration(container, lat_offset, lon_offset);
-			test++;
-		} else {
+			break;
+		case GeoType::Building:
 			meshes = geo_generation::geo_data_to_mesh::buildingGeneration(container, lat_offset, lon_offset);
+			break;
+		default:
+			std::cout << "Unknown container\n";
+			break;
 		}
-		// streetGeneration should later be either that or building
 
 		std::vector<std::string> names;
 		std::vector<Tags> tags;
