@@ -35,7 +35,7 @@ void ObjectManager::createObjectsFromGeoData(std::vector<std::reference_wrapper<
 			meshes = geo_generation::geo_data_to_mesh::buildingGeneration(container, lat_offset, lon_offset);
 			break;
 		default:
-			std::cout << "Unknown container\n";
+			std::cout << "UNKNOWN CONTAINER\n";
 			break;
 		}
 

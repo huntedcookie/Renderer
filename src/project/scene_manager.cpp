@@ -79,34 +79,34 @@ void scene::onScreenRendering(GLFWwindow* window) {
 		glClear(GL_COLOR_BUFFER_BIT);
 		glm::mat4 mvp = render_manager.mvp_matrix(this->camera);
 
-		ImGui_ImplOpenGL3_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
+		// ImGui_ImplOpenGL3_NewFrame();
+		// ImGui_ImplGlfw_NewFrame();
+		// ImGui::NewFrame();
 
-		ImGui::Begin("Demo window");
-		int index = 0;
-		// ImGui::SliderInt("street", &number_streets_to_render, 1, objects.size());
-		ImGui::Text(street_name);
-		ImGui::End();
+		// ImGui::Begin("Demo window");
+		// int index = 0;
+		// // ImGui::SliderInt("street", &number_streets_to_render, 1, objects.size());
+		// ImGui::Text(street_name);
+		// ImGui::End();
 
-		for (auto& value : objects) {
-			glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
+		for (auto& object : objects) {
+			// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
 			unsigned int matrix_id = glGetUniformLocation(
 					shader_blue_program, "mvp"); // needs to be redone when an object manager exists
 			unsigned int debug_highlight = glGetUniformLocation(
 					shader_blue_program, "debug_highlight");		// needs to be redone when an object manager exists
 			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
 			glUniform1i(debug_highlight, 0);
-			render_manager.rendering(shader_blue_program, mvp, value.second.getMeshRef());
-			index++;
-			Tags object_tags = value.second.getTags();
+			render_manager.rendering(shader_blue_program, mvp, object.second.getMeshRef());
+			// index++;
+			Tags object_tags = object.second.getTags();
 			auto test = object_tags["name"] + "\n" +
 						object_tags["sidewalk"]; // should be done by a generic function in it's own namespace
 			street_name = test.c_str();
 		}
 
-		ImGui::Render();
-		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+		// ImGui::Render();
+		// ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
