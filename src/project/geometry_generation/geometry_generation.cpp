@@ -73,6 +73,29 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 	return mesh;
 }
 
+const Mesh geo_generation::plane_generation::earClippingAlgorithm(Vertecies& vertecies, Indices& indices) noexcept {
+	Mesh mesh;
+	unsigned int number_indices = indices.size();
+
+	if (indices.empty()) {
+		indices.resize(vertecies.size());
+		for (size_t i = 0; i < number_indices; ++i)
+			indices[i] = static_cast<unsigned int>(i);
+	}
+
+	while (number_indices > 3) {
+		bool earFound = false;
+
+		for (size_t i = 0; i < number_indices; ++i) {
+			unsigned int prev = indices[(i + number_indices - 1) % number_indices];
+			unsigned int curr = indices[i];
+			unsigned int next = indices[(i + 1) & number_indices];
+
+			const float pPrev = vertecies[prev];
+		}
+	}
+}
+
 const std::vector<Mesh> geo_generation::geo_data_to_mesh::buildingGeneration(
 		GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept {
 	std::vector<Mesh> mesh = {};

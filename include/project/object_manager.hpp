@@ -9,10 +9,10 @@
 
 class ObjectManager {
 private:
-	std::map<std::string /*name*/, Object> objects;
+	std::map<std::string /*name*/, TriangleObject> objects;
 
 public:
 	void createObjects(std::vector<std::string>& name_in, std::vector<Mesh>& mesh_in, std::vector<Tags>& tags) noexcept;
 	void createObjectsFromGeoData(std::vector<std::reference_wrapper<GeoDataContainer>> geo_data) noexcept;
-	std::map<std::string, Object>& getAllObjects() noexcept { return objects; }
+	std::map<std::string, TriangleObject>& getAllObjects() noexcept { return objects; }
 };

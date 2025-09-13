@@ -86,29 +86,3 @@ void RenderManager::rendering(
 	glBindVertexArray(mesh.getVAO());
 	glDrawArrays(modeToGL(mode), 0, mesh.getIndicesRef().size());
 }
-
-// unsigned int RenderManager::generateFbo() {
-// 	unsigned int framebuffer;
-// 	glGenFramebuffers(1, &framebuffer);
-// 	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
-// 	return framebuffer;
-// }
-
-// unsigned int RenderManager::generateGlTexture(int width, int height) {
-// 	unsigned int gl_texture;
-// 	glGenTextures(1, &gl_texture);
-// 	glBindTexture(GL_TEXTURE_2D, gl_texture);
-// 	glTexImage2D(GL_TEXTURE_2D, gl_texture, 0, GL_RGB, width, height, GL_RGB, GL_UNSIGNED_BYTE, NULL);
-// 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINE);
-// 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINE);
-// 	glBindTexture(GL_TEXTURE_2D, 0);
-// 	return gl_texture;
-// }
-
-// void RenderManager::bindTextureToFbo(unsigned int gl_texture, unsigned int fbo) {
-// 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, gl_texture, 0);
-// 	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-// 		std::cout << "ERROR::FRAMEBUFFER:: Framebuffer is not complete" << std::endl;
-// 	}
-// 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
-// }

@@ -8,6 +8,7 @@ add_executable(renderer
     project/rendering/mesh_object.cpp
     project/rendering/render_subsystem.cpp
     project/rendering/camera.cpp
+    project/rendering/imgui_subsystem.cpp
     project/input_handling/input_handler.cpp
     project/geometry_generation/geometry_generation.cpp
     project/action_handling/camera_actions.cpp

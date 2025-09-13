@@ -11,8 +11,8 @@ void ObjectManager::createObjects(
 		std::string object_name = names[index] + std::to_string(index);
 		Mesh object_mesh = meshes[index];
 		Tags object_tag = tags[index];
-		Object created_object(object_name, object_mesh, object_tag);
-		objects.emplace(object_name, Object(object_name, object_mesh, object_tag));
+		TriangleObject created_object(object_name, object_mesh, object_tag);
+		objects.emplace(object_name, TriangleObject(object_name, object_mesh, object_tag));
 	}
 }
 
