@@ -10,9 +10,9 @@ private:
 public:
 	MeshObject(Mesh mesh_in) : mesh(mesh_in) {}
 	void generatePlane(Vertecies& vertex_ptr, Indices& index_ptr, int rows = 1, int colums = 1) noexcept;
-	Vertecies& getVerteciesRef() noexcept { return std::get<Vertecies>(mesh); }
-	Indices& getIndicesRef() noexcept { return std::get<Indices>(mesh); }
+	const Vertecies& getVerteciesRef() const noexcept { return std::get<Vertecies>(mesh); }
+	const Indices& getIndicesRef() const noexcept { return std::get<Indices>(mesh); }
 	void generateRenderingBuffers() noexcept;
-	unsigned int& getVAO() noexcept { return VAO; };
-	unsigned int& getEBO() noexcept { return EBO; };
+	const int getVAO() const noexcept { return VAO; };
+	const int getEBO() const noexcept { return EBO; };
 };

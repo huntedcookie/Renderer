@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 
-
 #include "project/action_manager.hpp"
 #include "project/object_manager.hpp"
 #include "project/object_manager/object.hpp"
@@ -65,8 +64,6 @@ void scene::onScreenRendering(GLFWwindow* window) {
 	}
 
 	mouseCallbackSetup(window, this->action_manager, this->getCamera(), this->callback_data);
-	std::string debug_tags_text;
-	const char* street_name = "street name not set";
 
 	auto objects = scene::object_manager.getAllObjects();
 
@@ -81,27 +78,11 @@ void scene::onScreenRendering(GLFWwindow* window) {
 
 		glm::mat4 mvp = render_manager.mvp_matrix(this->camera);
 
+		unsigned int matrix_id =
+				glGetUniformLocation(shader_red_program, "mvp"); // needs to be redone when an object manager exists
+		glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]);	 // needs to be redone when an object manager exists
 		for (auto& [object_name, render_object] : objects) {
-			// glPolygonMode(GL_FRONT_AND_BACK, GL_LINE_STRIP);
-			unsigned int matrix_id = glGetUniformLocation(
-					shader_blue_program, "mvp"); // needs to be redone when an object manager exists
-			unsigned int debug_highlight = glGetUniformLocation(
-					shader_blue_program, "debug_highlight");		// needs to be redone when an object manager exists
-			glUniformMatrix4fv(matrix_id, 1, GL_FALSE, &mvp[0][0]); // needs to be redone when an object manager exists
-			glUniform1i(debug_highlight, 0);
-			switch (render_object.type()) {
-			case ObjectType::TriangleObject:
-				render_manager.rendering(shader_blue_program, mvp, render_object.getMeshRef());
-				break;
-			case ObjectType::LineObject:
-				render_manager.rendering(shader_blue_program, mvp, render_object.getMeshRef(), RenderMode::Lines);
-				break;
-			default:
-				std::cout << "OBJECT NOT RENDERED: " << object_name << " : " << static_cast<int>(render_object.type())
-						  << std::endl;
-				break;
-			}
-			Tags object_tags = render_object.getTags();
+			render_manager.renderObject(render_object, mvp, shader_red_program, object_name);
 		}
 
 		if (imgui_manager) {

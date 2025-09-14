@@ -18,8 +18,8 @@ public:
 	}
 	virtual ~Object() = default;
 	virtual ObjectType type() const noexcept { return ObjectType::Unknown; }
-	MeshObject& getMeshRef() noexcept { return mesh; }
-	Tags& getTags() noexcept { return tags; }
+	const MeshObject& getMeshRef() const noexcept { return mesh; }
+	const Tags& getTags() const noexcept { return tags; }
 };
 
 class TriangleObject : public Object {

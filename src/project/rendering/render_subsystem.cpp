@@ -5,6 +5,7 @@
 
 #include "project/geo_data_manager.hpp"
 #include "project/geometry_generation/geometry_generation.hpp"
+#include "project/object_manager/object.hpp"
 #include "project/rendering/mesh_object.hpp"
 #include "project/rendering/render_subsystem.hpp"
 
@@ -79,10 +80,26 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 }
 
 void RenderManager::rendering(
-		int& program, glm::mat4& model_view_projection_matrix, MeshObject& mesh,
+		const int& program, const glm::mat4& model_view_projection_matrix, const MeshObject& mesh,
 		std::optional<RenderMode> render_mode) noexcept {
 	RenderMode mode = render_mode.value_or(RenderMode::TriangleStrip);
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
 	glDrawArrays(modeToGL(mode), 0, mesh.getIndicesRef().size());
+}
+void RenderManager::renderObject(
+		const Object& render_object, const glm::mat4& mvp, const int& program,
+		const std::basic_string<char>& object_name, std::optional<RenderMode> render_mode) noexcept {
+	switch (render_object.type()) {
+	case ObjectType::TriangleObject:
+		rendering(program, mvp, render_object.getMeshRef());
+		break;
+	case ObjectType::LineObject:
+		rendering(program, mvp, render_object.getMeshRef(), RenderMode::Lines);
+		break;
+	default:
+		std::cout << "OBJECT NOT RENDERED: " << object_name << " : " << static_cast<int>(render_object.type())
+				  << std::endl;
+		break;
+	}
 }
