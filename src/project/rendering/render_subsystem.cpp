@@ -51,21 +51,21 @@ int RenderManager::openGLCreateShader(std::string shader_source, int type, char 
 }
 
 int RenderManager::openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader, char infoLog[512]) {
-	unsigned int programm;
-	programm = glCreateProgram();
-	glAttachShader(programm, vertex_shader);
-	glAttachShader(programm, fragment_shader);
-	glLinkProgram(programm);
+	unsigned int program;
+	program = glCreateProgram();
+	glAttachShader(program, vertex_shader);
+	glAttachShader(program, fragment_shader);
+	glLinkProgram(program);
 	glDeleteShader(vertex_shader);
 	glDeleteShader(fragment_shader);
 	int linking_success;
-	glGetProgramiv(programm, GL_LINK_STATUS, &linking_success);
+	glGetProgramiv(program, GL_LINK_STATUS, &linking_success);
 	if (!linking_success) {
-		glGetProgramInfoLog(programm, 512, NULL, infoLog);
-		std::cout << "ERROR::PROGRAMM::LINKING::FAILED: " << infoLog << std::endl;
+		glGetProgramInfoLog(program, 512, NULL, infoLog);
+		std::cout << "ERROR::PROGRAM::LINKING::FAILED: " << infoLog << std::endl;
 		return -1;
 	}
-	return programm;
+	return program;
 }
 
 int RenderManager::useShader(const char* v_path, const char* f_path) {
