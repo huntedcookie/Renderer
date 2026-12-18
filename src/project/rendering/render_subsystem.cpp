@@ -82,7 +82,7 @@ int RenderManager::useShader(const char* v_path, const char* f_path) {
 void RenderManager::rendering(
 		const int& program, const glm::mat4& model_view_projection_matrix, const MeshObject& mesh,
 		std::optional<RenderMode> render_mode) noexcept {
-	RenderMode mode = render_mode.value_or(RenderMode::TriangleStrip);
+	RenderMode mode = render_mode.value_or(RenderMode::Triangles);
 	glUseProgram(program);
 	glBindVertexArray(mesh.getVAO());
 	glDrawArrays(modeToGL(mode), 0, mesh.getIndicesRef().size());

@@ -29,7 +29,7 @@ void ObjectManager::createObjectsFromGeoData(std::vector<std::reference_wrapper<
 			lat_offset = nodes.at(0).getNodeData().lat * 500.0;
 			lon_offset = nodes.at(0).getNodeData().lon * 500.0;
 			// BAD the order of generation is needed for propper offset -> centering
-			meshes = geo_generation::geo_data_to_mesh::streetGeneration(container, lat_offset, lon_offset);
+			// meshes = geo_generation::geo_data_to_mesh::streetGeneration(container, lat_offset, lon_offset);
 			break;
 		case GeoType::Building:
 			meshes = geo_generation::geo_data_to_mesh::buildingGeneration(container, lat_offset, lon_offset);

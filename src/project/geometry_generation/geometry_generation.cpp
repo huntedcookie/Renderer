@@ -8,6 +8,23 @@
 using namespace geo_generation;
 using namespace plane_generation;
 
+void const geo_generation::createVertex(Vertices& vertices, Indices& indices, VertexPosition vertex_position) noexcept {
+	vertices.push_back(vertex_position);
+	indices.push_back(indices.size() + 1);
+}
+
+void const geo_generation::createTriangle(
+		Vertices& vertices, Indices& indices, VertexPosition& pos_A, VertexPosition& pos_B,
+		VertexPosition& pos_C) noexcept {
+
+	vertices.push_back(pos_A);
+	vertices.push_back(pos_B);
+	vertices.push_back(pos_C);
+	indices.push_back(indices.size() + 1);
+	indices.push_back(indices.size() + 2);
+	indices.push_back(indices.size() + 3);
+}
+
 Vertices geo_generation::plane_generation::generatePlaneVertices(size_t rows, size_t columns) noexcept {
 	int vertices_needed = (rows + 1) * (columns + 1);
 	const float scale_value = 0.2;
@@ -60,12 +77,10 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 		for (auto& node : street_nodes) {
 			for (int i = 0; i < nodes.size(); i++) {
 				if (nodes.at(i).getNodeData().id == node) {
-					vertex[0] = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-					vertex[1] = 0.0f;
-					vertex[2] = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
-					vertices.push_back(vertex);
-					indices.push_back(index_counter);
-					index_counter++;
+					float x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+					constexpr float y_pos_bot = 0.0f;
+					float z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+					geo_generation::createVertex(vertices, indices, {x_pos, y_pos_bot, z_pos});
 				}
 			}
 		}
@@ -75,59 +90,113 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 	return mesh;
 }
 
-const Mesh geo_generation::plane_generation::earClippingAlgorithm(Vertices& vertices, Indices& indices) noexcept {
-	Mesh mesh;
-	unsigned int number_indices = indices.size();
+float geo_generation::getTriangleArea(VertexPosition pos_A, VertexPosition pos_B, VertexPosition pos_C) noexcept {
+	float area = pos_A[0] * (pos_B[2] - pos_C[2]);
+	area += pos_B[0] * (pos_C[2] - pos_A[2]);
+	area += pos_C[0] * (pos_A[2] - pos_B[2]);
+	area /= 2.0;
 
-	if (indices.empty()) {
-		indices.resize(vertices.size());
-		for (size_t i = 0; i < number_indices; ++i)
-			indices[i] = static_cast<unsigned int>(i);
+	return area;
+}
+
+bool geo_generation::checkIsInTriangle(
+		VertexPosition pos_A, VertexPosition pos_B, VertexPosition pos_C, VertexPosition pos_test) noexcept {
+	float area_original = abs(geo_generation::getTriangleArea(pos_A, pos_B, pos_C));
+	bool is_inside = false;
+	float area_ABtest = abs(geo_generation::getTriangleArea(pos_A, pos_B, pos_test));
+	float area_BCtest = abs(geo_generation::getTriangleArea(pos_B, pos_C, pos_test));
+	float area_CAtest = abs(geo_generation::getTriangleArea(pos_C, pos_A, pos_test));
+	float area_comb = area_ABtest + area_BCtest + area_CAtest;
+	if (area_original >= area_comb) {
+		is_inside = true;
 	}
 
-	while (number_indices > 3) {
-		bool earFound = false;
+	return is_inside;
+}
 
-		for (size_t i = 0; i < number_indices; ++i) {
-			unsigned int prev = indices[(i + number_indices - 1) % number_indices];
-			unsigned int curr = indices[i];
-			unsigned int next = indices[(i + 1) & number_indices];
+const void geo_generation::plane_generation::earClippingAlgorithm(Vertices& vertices, Indices& indices) noexcept {
+	std::vector<std::tuple<Index, VertexPosition>> available_corners;
 
-			// const float pPrev = vertices[prev];
+	for (size_t i = 0; i < indices.size(); ++i) {
+		available_corners.emplace_back(indices[i], vertices[i]);
+	}
+
+	indices.clear();
+	vertices.clear();
+
+	unsigned int index = 1;
+	while (available_corners.size() > 3) {
+		bool has_intersection = false;
+		auto& [index_A, pos_A] = available_corners[index - 1];
+		auto& [index_B, pos_B] = available_corners[index];
+		auto& [indexLC, pos_C] = available_corners[index + 1];
+
+		for (size_t i = 0; i < available_corners.size(); ++i) {
+			if (i == index - 1 || i == index || i == index + 1) {
+				continue;
+			}
+
+			VertexPosition pos_to_test = std::get<1>(available_corners[i]);
+			has_intersection = geo_generation::checkIsInTriangle(pos_A, pos_B, pos_C, pos_to_test);
+			if (!has_intersection) {
+				break;
+			}
+		}
+		if (!has_intersection) {
+			geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
+			available_corners.erase(available_corners.begin() + index);
+		} else {
+			index++;
 		}
 	}
+	auto& [index_A, pos_A] = available_corners[0];
+	auto& [index_B, pos_B] = available_corners[1];
+	auto& [indexLC, pos_C] = available_corners[2];
+	geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
 }
 
 const std::vector<Mesh> geo_generation::geo_data_to_mesh::buildingGeneration(
 		GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept {
 	std::vector<Mesh> mesh = {};
-	int index_counter = 0;
-	std::vector<Node>& nodes = geo_data_container.getNodes();
 	std::vector<Way>& ways = geo_data_container.getWays();
-	VertexPosition vertex = {};
+	std::vector<Node>& nodes = geo_data_container.getNodes();
 	for (auto& way : ways) {
 		Vertices vertices = {};
 		Indices indices = {};
+		Vertices vertices_roof = {};
+		Indices indices_roof = {};
 		std::vector<int> waypoints = way.getNodes();
-		for (auto& waypoint : waypoints) {
+		float x_pos = 0.0;
+		float z_pos = 0.0;
+		float x_pos_prev = 0.0;
+		float z_pos_prev = 0.0;
+		constexpr float y_pos_bot = 0.0f;
+		constexpr float y_pos_top = 0.5f;
+		for (unsigned int index = 0; index < waypoints.size() - 1; index++) {
+			auto waypoint = waypoints[index];
+			auto next_waypoint = waypoints[index + 1];
 			for (int i = 0; i < nodes.size(); i++) {
 				if (nodes.at(i).getNodeData().id == waypoint) {
-					vertex[0] = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-					vertex[1] = 0.0f;
-					vertex[2] = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
-					vertices.push_back(vertex);
-					indices.push_back(index_counter);
-					index_counter++;
-
-					vertex[0] = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-					vertex[1] = 0.5f;
-					vertex[2] = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
-					vertices.push_back(vertex);
-					indices.push_back(index_counter);
-					index_counter++;
+					x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+					z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+				}
+				if (nodes.at(i).getNodeData().id == next_waypoint) {
+					x_pos_prev = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+					z_pos_prev = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
 				}
 			}
+			VertexPosition pos_A = {x_pos_prev, y_pos_bot, z_pos_prev};
+			VertexPosition pos_B = {x_pos, y_pos_bot, z_pos};
+			VertexPosition pos_C = {x_pos_prev, y_pos_top, z_pos_prev};
+			VertexPosition pos_D = {x_pos, y_pos_top, z_pos};
+			geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
+			geo_generation::createTriangle(vertices, indices, pos_B, pos_D, pos_C);
+			geo_generation::createVertex(vertices_roof, indices_roof, {x_pos, y_pos_top, z_pos});
+			// }
 		}
+		geo_generation::plane_generation::earClippingAlgorithm(vertices_roof, indices_roof);
+		vertices.insert(std::end(vertices), std::begin(vertices_roof), std::end(vertices_roof));
+		indices.insert(std::end(indices), std::begin(indices_roof), std::end(indices_roof));
 		mesh.push_back({vertices, indices});
 	}
 	mesh.shrink_to_fit();
