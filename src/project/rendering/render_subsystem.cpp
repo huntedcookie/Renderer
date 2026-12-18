@@ -50,10 +50,12 @@ int RenderManager::openGLCreateShader(std::string shader_source, int type, char 
 	return shader;
 }
 
-int RenderManager::openGLCreateProgram(unsigned int vertex_shader, unsigned int fragment_shader, char infoLog[512]) {
+int RenderManager::openGLCreateProgram(
+		unsigned int vertex_shader, unsigned int geo_shader, unsigned int fragment_shader, char infoLog[512]) {
 	unsigned int program;
 	program = glCreateProgram();
 	glAttachShader(program, vertex_shader);
+	glAttachShader(program, geo_shader);
 	glAttachShader(program, fragment_shader);
 	glLinkProgram(program);
 	glDeleteShader(vertex_shader);
@@ -68,13 +70,15 @@ int RenderManager::openGLCreateProgram(unsigned int vertex_shader, unsigned int 
 	return program;
 }
 
-int RenderManager::useShader(const char* v_path, const char* f_path) {
+int RenderManager::useShader(const char* v_path, const char* g_path, const char* f_path) {
 	char infoLog[512];
 	std::string v_shader_code = RenderManager::loadShaderFromFile(v_path);
+	std::string G_shader_code = RenderManager::loadShaderFromFile(g_path);
 	std::string f_shader_code = RenderManager::loadShaderFromFile(f_path);
 	unsigned int vertex_shader = RenderManager::openGLCreateShader(v_shader_code, GL_VERTEX_SHADER, infoLog);
+	unsigned int geo_shader = RenderManager::openGLCreateShader(G_shader_code, GL_GEOMETRY_SHADER, infoLog);
 	unsigned int fragment_shader = RenderManager::openGLCreateShader(f_shader_code, GL_FRAGMENT_SHADER, infoLog);
-	int program = RenderManager::openGLCreateProgram(vertex_shader, fragment_shader, infoLog);
+	int program = RenderManager::openGLCreateProgram(vertex_shader, geo_shader, fragment_shader, infoLog);
 
 	return program;
 }

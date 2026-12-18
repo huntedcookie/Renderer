@@ -52,9 +52,10 @@ void scene::mouseCallbackSetup(
 
 void scene::onScreenRendering(GLFWwindow* window) {
 	int shader_red_program = scene::render_manager.useShader(
-			"../include/Shaders/vertex_shader_red.glsl", "../include/Shaders/fragment_shader.glsl");
-	int shader_blue_program = render_manager.useShader(
-			"../include/Shaders/vertex_shader_blue.glsl", "../include/Shaders/fragment_shader_blue.glsl");
+			"../include/Shaders/vertex_shader_red.glsl", "../include/Shaders/geo_shader_red.glsl",
+			"../include/Shaders/fragment_shader.glsl");
+	// int shader_blue_program = render_manager.useShader(
+	// 		"../include/Shaders/vertex_shader_blue.glsl", "../include/Shaders/fragment_shader_blue.glsl");
 	{
 		scene::geo_manager.requestStreetData();
 		scene::geo_manager.requestBuildingData();
@@ -70,7 +71,10 @@ void scene::onScreenRendering(GLFWwindow* window) {
 	while (!glfwWindowShouldClose(window)) {
 		scene::action_manager.solveActions(window, &this->camera); // is currently framebased-> bad
 
-		glClear(GL_COLOR_BUFFER_BIT);
+		// glClear(GL_COLOR_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glEnable(GL_DEPTH_TEST);
+		glDepthFunc(GL_LESS);
 
 		if (imgui_manager) {
 			imgui_manager->createFrame();

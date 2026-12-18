@@ -192,7 +192,6 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::buildingGeneration(
 			geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
 			geo_generation::createTriangle(vertices, indices, pos_B, pos_D, pos_C);
 			geo_generation::createVertex(vertices_roof, indices_roof, {x_pos, y_pos_top, z_pos});
-			// }
 		}
 		geo_generation::plane_generation::earClippingAlgorithm(vertices_roof, indices_roof);
 		vertices.insert(std::end(vertices), std::begin(vertices_roof), std::end(vertices_roof));
