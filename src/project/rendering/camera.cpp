@@ -13,15 +13,14 @@ void Camera::updateCameraVectors() noexcept {
 
 void Camera::moveCamera(glm::vec3 pos_offset) noexcept { position += pos_offset; }
 
-glm::vec3& Camera::getPosition() noexcept { return position; }
 const glm::vec3& Camera::getPosition() const noexcept { return position; }
 const float& Camera::getYaw() const noexcept { return yaw; }
 const float& Camera::getPitch() const noexcept { return pitch; }
 const glm::vec3& Camera::getFront() const { return front; }
 const glm::vec3& Camera::getUp() const { return up; }
 const glm::vec3& Camera::getRight() const { return right; }
-float& Camera::getMovementSpeed() noexcept { return movement_speed; }
-float& Camera::getSensitivity() noexcept { return sensitivity; }
+const float Camera::getMovementSpeed() const noexcept { return movement_speed; }
+const float Camera::getSensitivity() const noexcept { return sensitivity; }
 
 void Camera::setYaw(float new_yaw) noexcept { yaw = new_yaw; }
 void Camera::setPitch(float new_pitch) noexcept { pitch = new_pitch; }

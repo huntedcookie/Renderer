@@ -32,7 +32,11 @@ GLFWwindow* scene::createWindow(unsigned int scr_width, unsigned int scr_height,
 	return window;
 }
 
-GLFWwindow* scene::init() noexcept {
+GLFWwindow* scene::init() {
+	if (glfwInit() != GLFW_TRUE) {
+		throw std::runtime_error("Failed to create GLFW window");
+	}
+
 	glfwInit();
 	GLFWwindow* window = createWindow(1000, 1000, "Hello World");
 	glfwMaximizeWindow(window);

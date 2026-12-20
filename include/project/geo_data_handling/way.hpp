@@ -14,10 +14,7 @@ private:
 	void tagsToVariables(Tags tags) { name = tags["name"]; }; // ugly solution andate for now
 
 public:
-	Way(Tags tags, std::vector<int> geo_data_nodes) : tags(tags), nodes(geo_data_nodes) {
-		tagsToVariables(tags);
-		nodes.shrink_to_fit();
-	}
+	Way(Tags tags, std::vector<int> geo_data_nodes) : tags(tags), nodes(geo_data_nodes) { tagsToVariables(tags); }
 	const std::vector<int>& getNodes() const noexcept { return nodes; }
 	const std::string& getName() const noexcept { return name; }
 	const Tags& getTags() const noexcept { return tags; }

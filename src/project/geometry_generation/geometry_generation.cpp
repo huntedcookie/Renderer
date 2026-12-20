@@ -10,19 +10,17 @@ using namespace plane_generation;
 
 void const geo_generation::createVertex(Vertices& vertices, Indices& indices, VertexPosition vertex_position) noexcept {
 	vertices.push_back(vertex_position);
-	indices.push_back(indices.size() + 1);
+	indices.push_back(vertices.size());
 }
 
 void const geo_generation::createTriangle(
 		Vertices& vertices, Indices& indices, VertexPosition& pos_A, VertexPosition& pos_B,
 		VertexPosition& pos_C) noexcept {
 
-	vertices.push_back(pos_A);
-	vertices.push_back(pos_B);
-	vertices.push_back(pos_C);
-	indices.push_back(indices.size() + 1);
-	indices.push_back(indices.size() + 2);
-	indices.push_back(indices.size() + 3);
+	const auto base_index = static_cast<Index>(vertices.size());
+
+	vertices.insert(vertices.end(), {pos_A, pos_B, pos_C});
+	indices.insert(indices.end(), {base_index, base_index + 1, base_index + 2});
 }
 
 Vertices geo_generation::plane_generation::generatePlaneVertices(size_t rows, size_t columns) noexcept {
@@ -53,14 +51,7 @@ Indices geo_generation::plane_generation::generatePlaneIndices(size_t rows, size
 }
 
 Mesh geo_generation::plane_generation::generatePlane(size_t rows, size_t columns) noexcept {
-	Vertices vertices;
-	Indices indices;
-	indices = generatePlaneIndices(rows, columns);
-	vertices = generatePlaneVertices(rows, columns);
-	indices.shrink_to_fit();
-	vertices.shrink_to_fit();
-	Mesh mesh = {vertices, indices};
-	return mesh;
+	return {generatePlaneVertices(rows, columns), generatePlaneIndices(rows, columns)};
 }
 
 const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
@@ -69,8 +60,8 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 	int index_counter = 0;
 	std::vector<Node>& nodes = geo_data_container.getNodes();
 	std::vector<Way>& ways = geo_data_container.getWays();
-	Vertices vertices = {};
 	for (auto& way : ways) {
+		Vertices vertices = {};
 		VertexPosition vertex = {};
 		Indices indices = {};
 		std::vector<int> street_nodes = way.getNodes();
@@ -86,7 +77,6 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 		}
 		mesh.push_back({vertices, indices});
 	}
-	mesh.shrink_to_fit();
 	return mesh;
 }
 
@@ -155,49 +145,55 @@ const void geo_generation::plane_generation::earClippingAlgorithm(Vertices& vert
 	geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
 }
 
+void geo_generation::generateWalls(
+		std::vector<int>& waypoints, Vertices& vertices, Indices& indices, Vertices& vertices_roof,
+		Indices& indices_roof, std::vector<Node>& nodes, double lat_offset, double lon_offset) noexcept {
+	float x_pos = 0.0;
+	float z_pos = 0.0;
+	float x_pos_prev = 0.0;
+	float z_pos_prev = 0.0;
+	constexpr float y_pos_bot = 0.0f;
+	constexpr float y_pos_top = 0.5f;
+	for (unsigned int index = 0; index < waypoints.size() - 1; index++) {
+		auto waypoint = waypoints[index];
+		auto next_waypoint = waypoints[index + 1];
+		for (int i = 0; i < nodes.size(); i++) {
+			if (nodes.at(i).getNodeData().id == waypoint) {
+				x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+				z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+			}
+			if (nodes.at(i).getNodeData().id == next_waypoint) {
+				x_pos_prev = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+				z_pos_prev = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+			}
+		}
+		VertexPosition pos_A = {x_pos_prev, y_pos_bot, z_pos_prev};
+		VertexPosition pos_B = {x_pos, y_pos_bot, z_pos};
+		VertexPosition pos_C = {x_pos_prev, y_pos_top, z_pos_prev};
+		VertexPosition pos_D = {x_pos, y_pos_top, z_pos};
+		geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
+		geo_generation::createTriangle(vertices, indices, pos_B, pos_D, pos_C);
+		geo_generation::createVertex(vertices_roof, indices_roof, {x_pos, y_pos_top, z_pos});
+	}
+}
+
 const std::vector<Mesh> geo_generation::geo_data_to_mesh::buildingGeneration(
 		GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept {
 	std::vector<Mesh> mesh = {};
-	std::vector<Way>& ways = geo_data_container.getWays();
+	std::vector<Way>& buildings = geo_data_container.getWays();
 	std::vector<Node>& nodes = geo_data_container.getNodes();
-	for (auto& way : ways) {
+	for (auto& single_building : buildings) {
 		Vertices vertices = {};
 		Indices indices = {};
 		Vertices vertices_roof = {};
 		Indices indices_roof = {};
-		std::vector<int> waypoints = way.getNodes();
-		float x_pos = 0.0;
-		float z_pos = 0.0;
-		float x_pos_prev = 0.0;
-		float z_pos_prev = 0.0;
-		constexpr float y_pos_bot = 0.0f;
-		constexpr float y_pos_top = 0.5f;
-		for (unsigned int index = 0; index < waypoints.size() - 1; index++) {
-			auto waypoint = waypoints[index];
-			auto next_waypoint = waypoints[index + 1];
-			for (int i = 0; i < nodes.size(); i++) {
-				if (nodes.at(i).getNodeData().id == waypoint) {
-					x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-					z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
-				}
-				if (nodes.at(i).getNodeData().id == next_waypoint) {
-					x_pos_prev = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-					z_pos_prev = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
-				}
-			}
-			VertexPosition pos_A = {x_pos_prev, y_pos_bot, z_pos_prev};
-			VertexPosition pos_B = {x_pos, y_pos_bot, z_pos};
-			VertexPosition pos_C = {x_pos_prev, y_pos_top, z_pos_prev};
-			VertexPosition pos_D = {x_pos, y_pos_top, z_pos};
-			geo_generation::createTriangle(vertices, indices, pos_A, pos_B, pos_C);
-			geo_generation::createTriangle(vertices, indices, pos_B, pos_D, pos_C);
-			geo_generation::createVertex(vertices_roof, indices_roof, {x_pos, y_pos_top, z_pos});
-		}
+		std::vector<int> waypoints = single_building.getNodes();
+		geo_generation::generateWalls(
+				waypoints, vertices, indices, vertices_roof, indices_roof, nodes, lat_offset, lon_offset);
 		geo_generation::plane_generation::earClippingAlgorithm(vertices_roof, indices_roof);
 		vertices.insert(std::end(vertices), std::begin(vertices_roof), std::end(vertices_roof));
 		indices.insert(std::end(indices), std::begin(indices_roof), std::end(indices_roof));
 		mesh.push_back({vertices, indices});
 	}
-	mesh.shrink_to_fit();
 	return mesh;
 }

@@ -17,7 +17,7 @@ void MeshObject::generateRenderingBuffers() noexcept {
 	glBufferData(
 			GL_ELEMENT_ARRAY_BUFFER, getIndicesRef().size() * sizeof(size_t), getIndicesRef().data(), GL_STATIC_DRAW);
 
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(VertexPosition), (void*)0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(VertexPosition), nullptr);
 	glEnableVertexAttribArray(0);
 }
 
@@ -27,6 +27,4 @@ void MeshObject::generatePlane(Vertices& vertex_ptr, Indices& index_ptr, int row
 	Indices indices = std::get<1>(mesh);
 	vertex_ptr.insert(vertex_ptr.end(), vertices.begin(), vertices.end());
 	index_ptr.insert(index_ptr.end(), indices.begin(), indices.end());
-	vertex_ptr.shrink_to_fit();
-	index_ptr.shrink_to_fit();
 }

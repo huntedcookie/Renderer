@@ -5,8 +5,11 @@
 #include <string>
 
 json geo_data_import::import_json(const std::string& path) {
-	// TODO requires validations
 	std::ifstream file(path);
+	if (!file) {
+		throw std::runtime_error("could not open geo data json at : " + path);
+	}
+	// TODO requires json content validations
 	json json_content = json::parse(file);
 	return json_content;
 }
@@ -16,11 +19,10 @@ void geo_data_import::createWays(std::vector<Way>& ways, const auto& in_tags, co
 	for (auto& elements : in_tags.items()) {
 		tags.insert({elements.key(), elements.value()});
 	}
-	Way current_way(tags, nodes);
-	ways.push_back(current_way);
+	ways.emplace_back(tags, nodes);
 }
 
-std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoData(json json_content) {
+std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoData(const json& json_content) {
 	std::vector<Node> nodes;
 	std::vector<Way> ways;
 	for (const auto& item : json_content.items()) {
@@ -36,8 +38,6 @@ std::tuple<std::vector<Node>, std::vector<Way>> geo_data_import::convertToGeoDat
 				createWays(ways, value["tags"], value["nodes"]);
 			}
 		}
-		nodes.shrink_to_fit();
-		ways.shrink_to_fit();
 		return {nodes, ways};
 	}
 	return {nodes, ways}; // TODO how is the return if this is invalid? currently doubles prev.

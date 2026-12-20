@@ -27,6 +27,9 @@ namespace geo_generation {
 		const void earClippingAlgorithm(Vertices& vertices, Indices& indices) noexcept;
 	} // namespace plane_generation
 
+	void generateWalls(
+			std::vector<int>& waypoints, Vertices& vertices, Indices& indices, Vertices& vertices_roof,
+			Indices& indices_roof, std::vector<Node>& nodes, double lat_offset, double lon_offset) noexcept;
 	namespace geo_data_to_mesh {
 		const std::vector<Mesh>
 		streetGeneration(GeoDataContainer& geo_data_container, double lat_offset, double lon_offset) noexcept;

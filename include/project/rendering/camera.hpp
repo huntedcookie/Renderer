@@ -23,15 +23,14 @@ public:
 	void updateCameraVectors() noexcept;
 	void moveCamera(glm::vec3 pos_offset) noexcept;
 
-	glm::vec3& getPosition() noexcept;
 	const glm::vec3& getPosition() const noexcept;
 	const float& getYaw() const noexcept;
 	const float& getPitch() const noexcept;
 	const glm::vec3& getFront() const;
 	const glm::vec3& getUp() const;
 	const glm::vec3& getRight() const;
-	float& getMovementSpeed() noexcept;
-	float& getSensitivity() noexcept;
+	const float getMovementSpeed() const noexcept;
+	const float getSensitivity() const noexcept;
 
 	void setYaw(float new_yaw) noexcept;
 	void setPitch(float new_pitch) noexcept;
