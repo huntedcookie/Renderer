@@ -2,768 +2,2428 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-18T18:28:03Z",
+    "timestamp_osm_base": "2026-12-20T17:18:06Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
     {
       "type": "way",
-      "id": 218168269,
+      "id": 25505402,
       "nodes": [
-        2274424080,
-        2274424077,
-        2274424055,
-        2274424058,
-        2274424080
+        277921581,
+        277921585,
+        277921637,
+        277921640,
+        3178064002,
+        13114310320,
+        3178064008,
+        277921581
       ],
       "tags": {
-        "building": "yes"
+        "BLfD:criteria": "Baudenkmal",
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Odeonsplatz",
+        "architect": "Friedrich von Gärtner",
+        "architect:wikidata": "Q66149",
+        "building": "yes",
+        "height": "20 m",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "historic": "yes",
+        "name": "Feldherrnhalle",
+        "name:de": "Feldherrnhalle",
+        "name:es": "Logia de los Generales",
+        "name:ru": "Аркада полководцев",
+        "name:zh": "統帥廳",
+        "ref:BLfD": "D-1-62-000-4933",
+        "start_date": "1844",
+        "tourism": "attraction",
+        "website": "https://www.schloesser.bayern.de/deutsch/schloss/objekte/mu_feldh.htm",
+        "wheelchair": "no",
+        "wikidata": "Q251712",
+        "wikimedia_commons": "Category:Feldherrnhalle",
+        "wikipedia": "de:Feldherrnhalle"
       }
     },
     {
       "type": "way",
-      "id": 218168334,
+      "id": 25514390,
       "nodes": [
-        2274424074,
-        2274424068,
-        2274424025,
-        2274424028,
-        2274424043,
-        2274424046,
-        2274424074
+        3178064037,
+        278023794,
+        278029608,
+        3178064047,
+        3178064048,
+        8815736636,
+        278023799,
+        278023800,
+        1080583010,
+        278023803,
+        278029590,
+        278023813,
+        278023814,
+        278023816,
+        278023817,
+        8815736634,
+        8815736635,
+        278023819,
+        278023821,
+        278029640,
+        3178064081,
+        278023823,
+        278023825,
+        1056892615,
+        278023826,
+        3178064077,
+        3178064073,
+        3178064033,
+        3178064030,
+        649784789,
+        278023827,
+        3178064021,
+        278023791,
+        3178064037
       ],
       "tags": {
-        "building": "yes"
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:housenumber": "22",
+        "addr:postcode": "80333",
+        "addr:street": "Theatinerstraße",
+        "amenity": "place_of_worship",
+        "architect": "Agostino Barelli, Enrico Zuccalli, François de Cuvilliés der Ältere",
+        "architect:wikidata": "Q395578;Q124421;Q60739",
+        "automatic_door": "yes",
+        "building": "church",
+        "building:architecture": "baroque",
+        "building:colour": "yellow",
+        "building:part": "no",
+        "contact:email": "info@theatinerkirche.de",
+        "contact:phone": "+49 89 210 69 60",
+        "contact:website": "https://www.theatinerkirche.de/",
+        "deanery": "Dekanat München-Innenstadt",
+        "denomination": "catholic",
+        "diocese": "Erzbistum München und Freising",
+        "height": "71 m",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "historic": "yes",
+        "name": "Theatinerkirche St. Kajetan",
+        "name:de": "Theatinerkirche St. Kajetan",
+        "name:es": "Iglesia de los Teatinos",
+        "name:ja": "テアティナー教会",
+        "name:pl": "Kościół Teatynów w Monachium",
+        "name:ru": "Театинеркирхе",
+        "name:zh": "鐵阿提納教堂",
+        "official_name": "Katholische Stiftskirche Sankt Kajetan",
+        "opening_hours": "Mo-Su 06:30-20:00",
+        "ref:BLfD": "D-1-62-000-6847",
+        "religion": "christian",
+        "roof:colour": "brown",
+        "roof:material": "copper",
+        "start_date": "1675",
+        "tourism": "attraction",
+        "wheelchair": "limited",
+        "wikidata": "Q259799",
+        "wikimedia_commons": "Category:Theatinerkirche (Munich)",
+        "wikipedia": "de:Theatinerkirche (München)"
       }
     },
     {
       "type": "way",
-      "id": 218168357,
+      "id": 91010421,
       "nodes": [
-        2274424083,
-        2274424067,
-        2274424071,
-        2274424061,
-        2274424063,
-        2274424092,
-        2274424089,
-        2274424086,
-        2274424083
+        1056892564,
+        4471945000,
+        1056892936,
+        4471944996,
+        2830215557,
+        1056892615,
+        278023825,
+        8815736637,
+        1056892687,
+        1056892860,
+        4471944997,
+        1056892966,
+        4471944999,
+        1056892716,
+        1056892878,
+        1056892564
       ],
       "tags": {
-        "building": "yes"
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Brienner Straße",
+        "architect": "Leo von Klenze",
+        "architect:wikidata": "Q60163",
+        "building": "apartments",
+        "building:architecture": "classicism",
+        "building:levels": "3",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "layer": "1",
+        "name": "Palais Moy",
+        "ref:BLfD": "D-1-62-000-979",
+        "roof:levels": "1",
+        "roof:shape": "gabled",
+        "start_date": "1825",
+        "wikidata": "Q1379350",
+        "wikipedia": "de:Palais Moy"
       }
     },
     {
       "type": "way",
-      "id": 218168359,
+      "id": 91010427,
       "nodes": [
-        2274424034,
-        2274424037,
-        2274424052,
-        2274424049,
-        2274424022,
-        2274424031,
-        2274424016,
-        2274424019,
-        2274424034
+        1056892930,
+        1056892703,
+        1056892804,
+        1056892637,
+        2830215523,
+        1056892749,
+        1056892696,
+        1056892930
       ],
       "tags": {
-        "building": "yes"
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Brienner Straße",
+        "building": "apartments",
+        "building:architecture": "neo-renaissance",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:BriennerStr5_Muenchen-01.jpg",
+        "layer": "1",
+        "ref:BLfD": "D-1-62-000-980"
       }
     },
     {
       "type": "way",
-      "id": 406497943,
+      "id": 91010428,
       "nodes": [
-        4085590158,
-        4085590160,
-        4085590159,
-        4085590157,
-        4085590158
+        1056892696,
+        1056892930,
+        1056892608,
+        1056892941,
+        1056892579,
+        3496563464,
+        1056892970,
+        1056892954,
+        1056892908,
+        1056892672,
+        1056892886,
+        1056892696
       ],
       "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 769091570,
-      "nodes": [
-        7179356650,
-        7179356647,
-        10984705289,
-        7179356648,
-        7179356649,
-        7179356650
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 769091571,
-      "nodes": [
-        7179356656,
-        7179356651,
-        7179356652,
-        7179356653,
-        7179356656
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 769091572,
-      "nodes": [
-        7179356657,
-        7179356654,
-        10984741199,
-        10984741198,
-        7179356655,
-        7179356656,
-        7179356653,
-        7179356657
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969197,
-      "nodes": [
-        10984705282,
-        2274424114,
-        2274424161,
-        2274424159,
-        2274424111,
-        10984705282
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969198,
-      "nodes": [
-        10984705282,
-        2274424111,
-        2274424108,
-        2274424099,
-        2274424101,
-        10984705285,
-        10984705286,
-        2274424124,
-        2274424114,
-        10984705282
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969199,
-      "nodes": [
-        10984705286,
-        10984705285,
-        10984705284,
-        10984705283,
-        10984705286
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969200,
-      "nodes": [
-        7179356648,
-        10984705289,
-        10984705288,
-        10984705287,
-        7179356648
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969201,
-      "nodes": [
-        10984705293,
-        10984705290,
-        10984705291,
-        10984705292,
-        10984705293
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969202,
-      "nodes": [
-        10984705297,
-        10984705294,
-        10984705295,
-        10984705296,
-        10984705297
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969203,
-      "nodes": [
-        10984705301,
-        10984705300,
-        10984705299,
-        10984705298,
-        10984705301
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969204,
-      "nodes": [
-        10984751505,
-        10984705302,
-        10984705303,
-        10984705304,
-        10984751505
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182969205,
-      "nodes": [
-        10984751509,
-        10984751508,
-        10984751507,
-        10984751506,
-        10984751509
-      ],
-      "tags": {
-        "building": "yes"
-      }
-    },
-    {
-      "type": "way",
-      "id": 1182970061,
-      "nodes": [
-        10984741199,
-        10984741196,
-        10984741197,
-        10984741198,
-        10984741199
-      ],
-      "tags": {
-        "building": "roof",
+        "building": "yes",
         "layer": "1"
       }
     },
     {
+      "type": "way",
+      "id": 91010438,
+      "nodes": [
+        1056892878,
+        1056892960,
+        1056892687,
+        1056892860,
+        1056892611,
+        1056892716,
+        1056892878
+      ],
+      "tags": {
+        "building": "yes",
+        "layer": "1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91010439,
+      "nodes": [
+        1056892637,
+        1056892564,
+        1056892878,
+        1056892804,
+        1056892637
+      ],
+      "tags": {
+        "building": "apartments"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91010442,
+      "nodes": [
+        1056892668,
+        2830215519,
+        1056892749,
+        1056892696,
+        1056892886,
+        1056892811,
+        1056892970,
+        3496563464,
+        1056892587,
+        1056892668
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Brienner Straße",
+        "building": "apartments",
+        "building:architecture": "neoclassicism",
+        "building:levels": "4",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:BriennerStr7_Muenchen-01.jpg",
+        "ref:BLfD": "D-1-62-000-981"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91268648,
+      "nodes": [
+        1059560321,
+        1059560792,
+        2810072039,
+        1059560556,
+        1059560478,
+        1059560780,
+        11030763822,
+        1059560866,
+        1059560944,
+        1059560321
+      ],
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91268654,
+      "nodes": [
+        1059560677,
+        2283345124,
+        1059560185,
+        1059560115,
+        1059560376,
+        1059560466,
+        1059560442,
+        1059560677
+      ],
+      "tags": {
+        "building": "apartments"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91268683,
+      "nodes": [
+        1059560321,
+        1059560944,
+        1059560650,
+        2810072034,
+        1059560411,
+        1059560321
+      ],
+      "tags": {
+        "building": "retail",
+        "building:levels": "5",
+        "roof:levels": "1",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91268699,
+      "nodes": [
+        1059560185,
+        1059560658,
+        3720343417,
+        1059560411,
+        1059560321,
+        3720343416,
+        1059560949,
+        1059560272,
+        1059560115,
+        1059560185
+      ],
+      "tags": {
+        "building": "retail"
+      }
+    },
+    {
+      "type": "way",
+      "id": 91268712,
+      "nodes": [
+        1059560405,
+        1059560603,
+        1059560327,
+        1059560478,
+        1059560780,
+        1059560160,
+        11030763823,
+        1059560944,
+        1059560650,
+        3689034593,
+        1059560233,
+        1059560412,
+        1059560725,
+        1059560495,
+        1059560551,
+        3936361490,
+        1059560431,
+        1059560518,
+        1059560253,
+        1059560182,
+        1059560113,
+        1059560604,
+        1059560405
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:housenumber": "11",
+        "addr:postcode": "80333",
+        "addr:street": "Theatinerstraße",
+        "building": "commercial",
+        "building:levels": "5",
+        "roof:shape": "gabled",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216412,
+      "nodes": [
+        1080582567,
+        2810072026,
+        1080583043,
+        1080582614,
+        1080582884,
+        1080582567
+      ],
+      "tags": {
+        "building": "office",
+        "building:levels": "6",
+        "roof:levels": "0",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216416,
+      "nodes": [
+        2810072067,
+        1080583030,
+        3652562500,
+        1080582955,
+        1080582500,
+        1080582741,
+        1080582470,
+        1080583108,
+        1080582802,
+        1080583125,
+        1080582873,
+        2810072074,
+        2810072067
+      ],
+      "tags": {
+        "building": "yes",
+        "layer": "1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216422,
+      "nodes": [
+        1080582502,
+        1080583124,
+        1080583044,
+        1080582791,
+        1080583070,
+        1080582502
+      ],
+      "tags": {
+        "building": "office",
+        "building:levels": "6",
+        "height": "18",
+        "roof:levels": "0"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216428,
+      "nodes": [
+        622503331,
+        1080582698,
+        1080582747,
+        1080582884,
+        1080582567,
+        2810072017,
+        622503327,
+        622503331
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Theatinerstraße",
+        "architect": "Max Littmann",
+        "architect:wikidata": "Q67407",
+        "building": "office",
+        "building:architecture": "art_nouveau",
+        "building:levels": "6",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:M%C3%BCnchen_Theatinerstra%C3%9Fe_38_BW_2017-03-13_17-58-47.jpg",
+        "ref:BLfD": "D-1-62-000-6849",
+        "roof:levels": "0",
+        "roof:shape": "flat",
+        "start_date": "1903"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216436,
+      "nodes": [
+        1080582915,
+        1080582663,
+        3652562503,
+        1080582461,
+        1080582956,
+        1080582554,
+        1080582873,
+        2810072074,
+        1080582915
+      ],
+      "tags": {
+        "building": "apartments",
+        "building:levels": "6",
+        "layer": "1",
+        "roof:levels": "1",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216444,
+      "nodes": [
+        1080582584,
+        1080583124,
+        1080582502,
+        1080582620,
+        1080582584
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:housenumber": "30",
+        "addr:postcode": "80333",
+        "addr:street": "Theatinerstraße",
+        "building": "office",
+        "building:colour": "lightyellow",
+        "building:levels": "6",
+        "building:material": "plaster",
+        "height": "18",
+        "name": "Physiotherapie Kinder und Erwachsene",
+        "operator": "Edit Schoger",
+        "roof:levels": "0",
+        "roof:shape": "flat",
+        "was:healthcare": "physiotherapist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216452,
+      "nodes": [
+        1080582614,
+        1080583043,
+        1080582663,
+        1080582915,
+        11762030045,
+        11762030046,
+        1080582614
+      ],
+      "tags": {
+        "building": "apartments",
+        "building:levels": "6",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216457,
+      "nodes": [
+        1080582903,
+        1080583138,
+        1080583070,
+        3178083216,
+        1080583156,
+        1080582876,
+        1080582742,
+        1080583111,
+        1080582903
+      ],
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216458,
+      "nodes": [
+        1080582674,
+        2830215524,
+        1080582962,
+        1080582999,
+        1080582510,
+        1080583114,
+        1080583081,
+        1080583006,
+        1080582674
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Residenzstraße",
+        "building": "yes",
+        "building:levels": "4",
+        "description": "mehrfach (u. a. 1869) umgebaut, abermals 1890 von Max Steinmetz, Neurokoko-Fassade mit reichem Stuckdekor und Balkongittern nach Entwurf von Franz Strulberger.",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:Residenzstr17_Muenchen-01.jpg",
+        "ref:BLfD": "D-1-62-000-5766",
+        "roof:levels": "1",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216468,
+      "nodes": [
+        1080582564,
+        1080583106,
+        2830215533,
+        1080582969,
+        1080582604,
+        1080582522,
+        1080582564
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "5",
+        "roof:levels": "1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216473,
+      "nodes": [
+        1080583070,
+        1080582791,
+        1080582988,
+        3689034601,
+        1080582903,
+        1080582685,
+        1080583048,
+        1080583138,
+        1080583070
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Residenzstraße",
+        "architect": "Michael Reifenstuel",
+        "building": "apartments",
+        "building:architecture": "neo-renaissance",
+        "building:levels": "4",
+        "height": "18",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:Residenzstr26_Muenchen-01.jpg",
+        "ref:BLfD": "D-1-62-000-5769",
+        "roof:levels": "1",
+        "roof:shape": "hipped",
+        "start_date": "1872"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216474,
+      "nodes": [
+        1080582604,
+        1080582969,
+        2830215516,
+        1080582545,
+        1080583108,
+        1080582802,
+        1080583125,
+        1080583045,
+        1080582604
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "5"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216480,
+      "nodes": [
+        1080582749,
+        1080582874,
+        1080582584,
+        1080582620,
+        1080583033,
+        3178083215,
+        1080582749
+      ],
+      "tags": {
+        "building": "office",
+        "building:levels": "6",
+        "roof:levels": "1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216482,
+      "nodes": [
+        1080582986,
+        1080582674,
+        1080583006,
+        1080582931,
+        1080582460,
+        1080583081,
+        1080583114,
+        1080582830,
+        1080582955,
+        1080582500,
+        1080583017,
+        1080582941,
+        1080582477,
+        1080582986
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "4",
+        "roof:levels": "1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216485,
+      "nodes": [
+        1080583000,
+        1080583145,
+        1080582860,
+        1080582907,
+        1080582749,
+        3178083215,
+        1080582547,
+        1080582729,
+        1080582543,
+        1080583000
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Residenzstraße",
+        "architect": "Heilmann & Littmann",
+        "architect:wikidata": "Q1595419",
+        "building": "apartments",
+        "building:levels": "4",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:M%C3%BCnchen_Residenzstra%C3%9Fe_24_BW_2017-03-13_18-44-52.jpg",
+        "ref:BLfD": "D-1-62-000-5767",
+        "roof:levels": "1",
+        "start_date": "1907"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216487,
+      "nodes": [
+        1080582956,
+        1080582651,
+        1080582564,
+        1080582522,
+        1080582554,
+        1080582956
+      ],
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216494,
+      "nodes": [
+        1080582956,
+        1080582461,
+        3652562507,
+        1080582874,
+        1080582749,
+        3720343415,
+        1080582956
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Theatinerstraße",
+        "architect": "Jean Ehrhard",
+        "building": "yes",
+        "building:architecture": "modern",
+        "building:levels": "6",
+        "description": "mit (zur Residenzstraße verbindender) sogenannter Theatiner-Passage, 1954/55 von Jean Ehrhard, und mit Theatiner-Filmkunst-Lichtspieltheater, 1956 von Hanns Atzenbeck",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "layer": "1",
+        "ref:BLfD": "D-1-62-000-7898",
+        "roof:shape": "gabled",
+        "start_date": "1955",
+        "wikimedia_commons": "File:Theatinerstr32 Muenchen-01.jpg"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216500,
+      "nodes": [
+        1080582749,
+        1080582907,
+        3720343414,
+        1080582651,
+        1080582956,
+        3720343415,
+        1080582749
+      ],
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216503,
+      "nodes": [
+        1080583000,
+        1080582543,
+        1080583111,
+        1080582903,
+        3689034601,
+        1080583000
+      ],
+      "tags": {
+        "addr:city": "München",
+        "addr:country": "DE",
+        "addr:postcode": "80333",
+        "addr:street": "Residenzstraße",
+        "architect": "Eugen Drollinger",
+        "architect:wikidata": "Q126305",
+        "building": "apartments",
+        "building:levels": "4",
+        "height": "18",
+        "heritage": "4",
+        "heritage:operator": "BLfD",
+        "image": "https://de.wikipedia.org/wiki/Datei:M%C3%BCnchen_Residenzstra%C3%9Fe_25_BW_2017-03-13_18-43-53.jpg",
+        "ref:BLfD": "D-1-62-000-5768",
+        "roof:levels": "1",
+        "start_date": "1900"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216509,
+      "nodes": [
+        1080582860,
+        1080583145,
+        3652562504,
+        1080583106,
+        1080582564,
+        3652562505,
+        1080582860
+      ],
+      "tags": {
+        "building": "retail",
+        "building:levels": "5",
+        "roof:levels": "1",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 93216518,
+      "nodes": [
+        1080583108,
+        1080582545,
+        3652562499,
+        1080582986,
+        1080582477,
+        1080582500,
+        1080582741,
+        1080583012,
+        1080582588,
+        1080582470,
+        1080583108
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "4",
+        "layer": "1",
+        "roof:levels": "1",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 312008138,
+      "nodes": [
+        3178064017,
+        13114310318,
+        3178064011,
+        3178064002,
+        13114310320,
+        3178064008,
+        3178064017
+      ],
+      "tags": {
+        "building": "yes",
+        "historic": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 312008139,
+      "nodes": [
+        3178064087,
+        3178064112,
+        3178064107,
+        278023817,
+        278023816,
+        278023814,
+        278023813,
+        278029590,
+        3178064087
+      ],
+      "tags": {
+        "building": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 390600046,
+      "nodes": [
+        3448431257,
+        277909287,
+        8995847141,
+        13049550657,
+        3488789529,
+        13898816485,
+        3488789532,
+        8995847166,
+        3448431257
+      ],
+      "tags": {
+        "building": "civic",
+        "building:levels": "1",
+        "height": "4",
+        "nohousenumber": "yes",
+        "roof:levels": "0",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1420120920,
+      "nodes": [
+        3488789529,
+        13049550657,
+        13049550658,
+        13049550659,
+        3488789529
+      ],
+      "tags": {
+        "building": "yes",
+        "height": "6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1420120921,
+      "nodes": [
+        13049550661,
+        13049550662,
+        13049550663,
+        13898816486,
+        3744012269,
+        13049550661
+      ],
+      "tags": {
+        "building": "yes",
+        "height": "6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1420120922,
+      "nodes": [
+        13049550663,
+        13049550662,
+        1636728580,
+        13898816487,
+        3937645190,
+        3448431243,
+        13049550663
+      ],
+      "tags": {
+        "building": "civic",
+        "building:levels": "1",
+        "height": "4",
+        "nohousenumber": "yes",
+        "roof:levels": "0",
+        "roof:shape": "gabled"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1420120923,
+      "nodes": [
+        13049550659,
+        13049550658,
+        3937645194,
+        13049550661,
+        3744012269,
+        13898816486,
+        2645779865,
+        13049550659
+      ],
+      "tags": {
+        "building": "yes",
+        "height": "6",
+        "min_height": "4"
+      }
+    },
+    {
+      "type": "node",
+      "id": 277909287,
+      "lat": 48.1428207,
+      "lon": 11.5782713
+    },
+    {
+      "type": "node",
+      "id": 277921581,
+      "lat": 48.1417769,
+      "lon": 11.5771210
+    },
+    {
+      "type": "node",
+      "id": 277921585,
+      "lat": 48.1416705,
+      "lon": 11.5770709
+    },
+    {
+      "type": "node",
+      "id": 277921637,
+      "lat": 48.1415783,
+      "lon": 11.5775110
+    },
+    {
+      "type": "node",
+      "id": 277921640,
+      "lat": 48.1416847,
+      "lon": 11.5775611
+    },
+    {
+      "type": "node",
+      "id": 278023791,
+      "lat": 48.1418319,
+      "lon": 11.5768496
+    },
+    {
+      "type": "node",
+      "id": 278023794,
+      "lat": 48.1419270,
+      "lon": 11.5765947
+    },
+    {
+      "type": "node",
+      "id": 278023799,
+      "lat": 48.1420571,
+      "lon": 11.5761644
+    },
+    {
+      "type": "node",
+      "id": 278023800,
+      "lat": 48.1420651,
+      "lon": 11.5761324
+    },
+    {
+      "type": "node",
+      "id": 278023803,
+      "lat": 48.1421294,
+      "lon": 11.5760580
+    },
+    {
+      "type": "node",
+      "id": 278023813,
+      "lat": 48.1422108,
+      "lon": 11.5760914
+    },
+    {
+      "type": "node",
+      "id": 278023814,
+      "lat": 48.1422353,
+      "lon": 11.5761384
+    },
+    {
+      "type": "node",
+      "id": 278023816,
+      "lat": 48.1422414,
+      "lon": 11.5761954
+    },
+    {
+      "type": "node",
+      "id": 278023817,
+      "lat": 48.1422351,
+      "lon": 11.5762513
+    },
+    {
+      "type": "node",
+      "id": 278023819,
+      "lat": 48.1423045,
+      "lon": 11.5763953
+    },
+    {
+      "type": "node",
+      "id": 278023821,
+      "lat": 48.1422515,
+      "lon": 11.5767072
+    },
+    {
+      "type": "node",
+      "id": 278023823,
+      "lat": 48.1421738,
+      "lon": 11.5769722
+    },
+    {
+      "type": "node",
+      "id": 278023825,
+      "lat": 48.1422590,
+      "lon": 11.5770084
+    },
+    {
+      "type": "node",
+      "id": 278023826,
+      "lat": 48.1422349,
+      "lon": 11.5771395
+    },
+    {
+      "type": "node",
+      "id": 278023827,
+      "lat": 48.1417816,
+      "lon": 11.5769562
+    },
+    {
+      "type": "node",
+      "id": 278029590,
+      "lat": 48.1421775,
+      "lon": 11.5760651
+    },
+    {
+      "type": "node",
+      "id": 278029608,
+      "lat": 48.1419017,
+      "lon": 11.5765841
+    },
+    {
+      "type": "node",
+      "id": 278029640,
+      "lat": 48.1422098,
+      "lon": 11.5766934
+    },
+    {
+      "type": "node",
+      "id": 622503327,
+      "lat": 48.1402549,
+      "lon": 11.5763549
+    },
+    {
+      "type": "node",
+      "id": 622503331,
+      "lat": 48.1401932,
+      "lon": 11.5767072
+    },
+    {
+      "type": "node",
+      "id": 649784789,
+      "lat": 48.1418119,
+      "lon": 11.5769684
+    },
+    {
+      "type": "node",
+      "id": 1056892564,
+      "lat": 48.1427216,
+      "lon": 11.5766943
+    },
+    {
+      "type": "node",
+      "id": 1056892579,
+      "lat": 48.1426844,
+      "lon": 11.5758840
+    },
+    {
+      "type": "node",
+      "id": 1056892587,
+      "lat": 48.1427520,
+      "lon": 11.5758678
+    },
+    {
+      "type": "node",
+      "id": 1056892608,
+      "lat": 48.1424127,
+      "lon": 11.5759438
+    },
+    {
+      "type": "node",
+      "id": 1056892611,
+      "lat": 48.1424054,
+      "lon": 11.5767233
+    },
+    {
+      "type": "node",
+      "id": 1056892615,
+      "lat": 48.1422393,
+      "lon": 11.5771160
+    },
+    {
+      "type": "node",
+      "id": 1056892637,
+      "lat": 48.1427542,
+      "lon": 11.5765417
+    },
+    {
+      "type": "node",
+      "id": 1056892668,
+      "lat": 48.1428888,
+      "lon": 11.5759295
+    },
+    {
+      "type": "node",
+      "id": 1056892672,
+      "lat": 48.1425297,
+      "lon": 11.5760740
+    },
+    {
+      "type": "node",
+      "id": 1056892687,
+      "lat": 48.1422641,
+      "lon": 11.5768967
+    },
+    {
+      "type": "node",
+      "id": 1056892696,
+      "lat": 48.1425426,
+      "lon": 11.5763214
+    },
+    {
+      "type": "node",
+      "id": 1056892703,
+      "lat": 48.1424586,
+      "lon": 11.5764163
+    },
+    {
+      "type": "node",
+      "id": 1056892716,
+      "lat": 48.1425771,
+      "lon": 11.5768045
+    },
+    {
+      "type": "node",
+      "id": 1056892749,
+      "lat": 48.1427872,
+      "lon": 11.5763890
+    },
+    {
+      "type": "node",
+      "id": 1056892804,
+      "lat": 48.1426255,
+      "lon": 11.5764854
+    },
+    {
+      "type": "node",
+      "id": 1056892811,
+      "lat": 48.1426412,
+      "lon": 11.5762980
+    },
+    {
+      "type": "node",
+      "id": 1056892860,
+      "lat": 48.1423569,
+      "lon": 11.5769368
+    },
+    {
+      "type": "node",
+      "id": 1056892878,
+      "lat": 48.1425922,
+      "lon": 11.5766442
+    },
+    {
+      "type": "node",
+      "id": 1056892886,
+      "lat": 48.1425381,
+      "lon": 11.5762548
+    },
+    {
+      "type": "node",
+      "id": 1056892908,
+      "lat": 48.1426507,
+      "lon": 11.5760585
+    },
+    {
+      "type": "node",
+      "id": 1056892930,
+      "lat": 48.1424301,
+      "lon": 11.5762976
+    },
+    {
+      "type": "node",
+      "id": 1056892936,
+      "lat": 48.1425980,
+      "lon": 11.5772853
+    },
+    {
+      "type": "node",
+      "id": 1056892941,
+      "lat": 48.1425572,
+      "lon": 11.5759134
+    },
+    {
+      "type": "node",
+      "id": 1056892954,
+      "lat": 48.1426496,
+      "lon": 11.5760059
+    },
+    {
+      "type": "node",
+      "id": 1056892960,
+      "lat": 48.1423413,
+      "lon": 11.5765143
+    },
+    {
+      "type": "node",
+      "id": 1056892966,
+      "lat": 48.1425316,
+      "lon": 11.5770214
+    },
+    {
+      "type": "node",
+      "id": 1056892970,
+      "lat": 48.1427014,
+      "lon": 11.5759926
+    },
+    {
+      "type": "node",
+      "id": 1059560113,
+      "lat": 48.1403684,
+      "lon": 11.5748830
+    },
+    {
+      "type": "node",
+      "id": 1059560115,
+      "lat": 48.1410236,
+      "lon": 11.5761032
+    },
+    {
+      "type": "node",
+      "id": 1059560160,
+      "lat": 48.1404212,
+      "lon": 11.5759612
+    },
+    {
+      "type": "node",
+      "id": 1059560182,
+      "lat": 48.1404157,
+      "lon": 11.5749148
+    },
+    {
+      "type": "node",
+      "id": 1059560185,
+      "lat": 48.1411523,
+      "lon": 11.5761810
+    },
+    {
+      "type": "node",
+      "id": 1059560233,
+      "lat": 48.1400791,
+      "lon": 11.5760221
+    },
+    {
+      "type": "node",
+      "id": 1059560253,
+      "lat": 48.1403609,
+      "lon": 11.5750962
+    },
+    {
+      "type": "node",
+      "id": 1059560272,
+      "lat": 48.1409977,
+      "lon": 11.5761036
+    },
+    {
+      "type": "node",
+      "id": 1059560321,
+      "lat": 48.1408467,
+      "lon": 11.5761966
+    },
+    {
+      "type": "node",
+      "id": 1059560327,
+      "lat": 48.1406214,
+      "lon": 11.5753156
+    },
+    {
+      "type": "node",
+      "id": 1059560376,
+      "lat": 48.1410508,
+      "lon": 11.5759865
+    },
+    {
+      "type": "node",
+      "id": 1059560405,
+      "lat": 48.1407675,
+      "lon": 11.5748450
+    },
+    {
+      "type": "node",
+      "id": 1059560411,
+      "lat": 48.1407968,
+      "lon": 11.5764168
+    },
+    {
+      "type": "node",
+      "id": 1059560412,
+      "lat": 48.1400284,
+      "lon": 11.5759925
+    },
+    {
+      "type": "node",
+      "id": 1059560431,
+      "lat": 48.1401358,
+      "lon": 11.5758420
+    },
+    {
+      "type": "node",
+      "id": 1059560442,
+      "lat": 48.1411304,
+      "lon": 11.5757309
+    },
+    {
+      "type": "node",
+      "id": 1059560466,
+      "lat": 48.1411019,
+      "lon": 11.5758567
+    },
+    {
+      "type": "node",
+      "id": 1059560478,
+      "lat": 48.1405547,
+      "lon": 11.5755307
+    },
+    {
+      "type": "node",
+      "id": 1059560495,
+      "lat": 48.1399671,
+      "lon": 11.5757412
+    },
+    {
+      "type": "node",
+      "id": 1059560518,
+      "lat": 48.1402606,
+      "lon": 11.5754284
+    },
+    {
+      "type": "node",
+      "id": 1059560551,
+      "lat": 48.1400315,
+      "lon": 11.5757792
+    },
+    {
+      "type": "node",
+      "id": 1059560556,
+      "lat": 48.1408464,
+      "lon": 11.5757433
+    },
+    {
+      "type": "node",
+      "id": 1059560603,
+      "lat": 48.1406553,
+      "lon": 11.5752065
+    },
+    {
+      "type": "node",
+      "id": 1059560604,
+      "lat": 48.1404417,
+      "lon": 11.5746248
+    },
+    {
+      "type": "node",
+      "id": 1059560650,
+      "lat": 48.1405813,
+      "lon": 11.5763079
+    },
+    {
+      "type": "node",
+      "id": 1059560658,
+      "lat": 48.1410618,
+      "lon": 11.5765482
+    },
+    {
+      "type": "node",
+      "id": 1059560677,
+      "lat": 48.1412457,
+      "lon": 11.5757762
+    },
+    {
+      "type": "node",
+      "id": 1059560725,
+      "lat": 48.1399120,
+      "lon": 11.5759282
+    },
+    {
+      "type": "node",
+      "id": 1059560780,
+      "lat": 48.1405089,
+      "lon": 11.5756784
+    },
+    {
+      "type": "node",
+      "id": 1059560792,
+      "lat": 48.1408478,
+      "lon": 11.5760345
+    },
+    {
+      "type": "node",
+      "id": 1059560866,
+      "lat": 48.1407120,
+      "lon": 11.5758276
+    },
+    {
+      "type": "node",
+      "id": 1059560944,
+      "lat": 48.1406378,
+      "lon": 11.5760986
+    },
+    {
+      "type": "node",
+      "id": 1059560949,
+      "lat": 48.1409594,
+      "lon": 11.5762508
+    },
+    {
+      "type": "node",
+      "id": 1080582460,
+      "lat": 48.1403838,
+      "lon": 11.5771153
+    },
+    {
+      "type": "node",
+      "id": 1080582461,
+      "lat": 48.1408623,
+      "lon": 11.5766579
+    },
+    {
+      "type": "node",
+      "id": 1080582470,
+      "lat": 48.1405834,
+      "lon": 11.5771628
+    },
+    {
+      "type": "node",
+      "id": 1080582477,
+      "lat": 48.1404713,
+      "lon": 11.5771758
+    },
+    {
+      "type": "node",
+      "id": 1080582500,
+      "lat": 48.1404757,
+      "lon": 11.5771208
+    },
+    {
+      "type": "node",
+      "id": 1080582502,
+      "lat": 48.1412283,
+      "lon": 11.5770204
+    },
+    {
+      "type": "node",
+      "id": 1080582510,
+      "lat": 48.1403114,
+      "lon": 11.5769456
+    },
+    {
+      "type": "node",
+      "id": 1080582522,
+      "lat": 48.1407421,
+      "lon": 11.5771122
+    },
+    {
+      "type": "node",
+      "id": 1080582543,
+      "lat": 48.1410483,
+      "lon": 11.5772691
+    },
+    {
+      "type": "node",
+      "id": 1080582545,
+      "lat": 48.1406002,
+      "lon": 11.5773282
+    },
+    {
+      "type": "node",
+      "id": 1080582547,
+      "lat": 48.1410132,
+      "lon": 11.5771447
+    },
+    {
+      "type": "node",
+      "id": 1080582554,
+      "lat": 48.1407723,
+      "lon": 11.5768594
+    },
+    {
+      "type": "node",
+      "id": 1080582564,
+      "lat": 48.1407950,
+      "lon": 11.5771155
+    },
+    {
+      "type": "node",
+      "id": 1080582567,
+      "lat": 48.1403590,
+      "lon": 11.5764191
+    },
+    {
+      "type": "node",
+      "id": 1080582584,
+      "lat": 48.1411966,
+      "lon": 11.5768092
+    },
+    {
+      "type": "node",
+      "id": 1080582588,
+      "lat": 48.1405769,
+      "lon": 11.5772177
+    },
+    {
+      "type": "node",
+      "id": 1080582604,
+      "lat": 48.1406975,
+      "lon": 11.5771033
+    },
+    {
+      "type": "node",
+      "id": 1080582614,
+      "lat": 48.1404577,
+      "lon": 11.5766981
+    },
+    {
+      "type": "node",
+      "id": 1080582620,
+      "lat": 48.1411528,
+      "lon": 11.5769847
+    },
+    {
+      "type": "node",
+      "id": 1080582651,
+      "lat": 48.1408148,
+      "lon": 11.5769898
+    },
+    {
+      "type": "node",
+      "id": 1080582663,
+      "lat": 48.1406795,
+      "lon": 11.5765749
+    },
+    {
+      "type": "node",
+      "id": 1080582674,
+      "lat": 48.1403169,
+      "lon": 11.5773773
+    },
+    {
+      "type": "node",
+      "id": 1080582685,
+      "lat": 48.1412137,
+      "lon": 11.5773095
+    },
+    {
+      "type": "node",
+      "id": 1080582698,
+      "lat": 48.1402359,
+      "lon": 11.5767221
+    },
+    {
+      "type": "node",
+      "id": 1080582729,
+      "lat": 48.1410804,
+      "lon": 11.5771761
+    },
+    {
+      "type": "node",
+      "id": 1080582741,
+      "lat": 48.1405556,
+      "lon": 11.5771519
+    },
+    {
+      "type": "node",
+      "id": 1080582742,
+      "lat": 48.1410986,
+      "lon": 11.5771689
+    },
+    {
+      "type": "node",
+      "id": 1080582747,
+      "lat": 48.1402943,
+      "lon": 11.5767451
+    },
+    {
+      "type": "node",
+      "id": 1080582749,
+      "lat": 48.1410101,
+      "lon": 11.5769680
+    },
+    {
+      "type": "node",
+      "id": 1080582791,
+      "lat": 48.1413131,
+      "lon": 11.5771449
+    },
+    {
+      "type": "node",
+      "id": 1080582802,
+      "lat": 48.1406352,
+      "lon": 11.5770712
+    },
+    {
+      "type": "node",
+      "id": 1080582830,
+      "lat": 48.1403669,
+      "lon": 11.5769234
+    },
+    {
+      "type": "node",
+      "id": 1080582860,
+      "lat": 48.1409488,
+      "lon": 11.5771927
+    },
+    {
+      "type": "node",
+      "id": 1080582873,
+      "lat": 48.1407210,
+      "lon": 11.5768369
+    },
+    {
+      "type": "node",
+      "id": 1080582874,
+      "lat": 48.1410568,
+      "lon": 11.5767452
+    },
+    {
+      "type": "node",
+      "id": 1080582876,
+      "lat": 48.1411419,
+      "lon": 11.5771712
+    },
+    {
+      "type": "node",
+      "id": 1080582884,
+      "lat": 48.1403147,
+      "lon": 11.5766310
+    },
+    {
+      "type": "node",
+      "id": 1080582903,
+      "lat": 48.1411811,
+      "lon": 11.5772966
+    },
+    {
+      "type": "node",
+      "id": 1080582907,
+      "lat": 48.1409746,
+      "lon": 11.5770706
+    },
+    {
+      "type": "node",
+      "id": 1080582915,
+      "lat": 48.1406294,
+      "lon": 11.5767963
+    },
+    {
+      "type": "node",
+      "id": 1080582931,
+      "lat": 48.1403752,
+      "lon": 11.5772004
+    },
+    {
+      "type": "node",
+      "id": 1080582941,
+      "lat": 48.1404233,
+      "lon": 11.5771823
+    },
+    {
+      "type": "node",
+      "id": 1080582955,
+      "lat": 48.1405008,
+      "lon": 11.5769961
+    },
+    {
+      "type": "node",
+      "id": 1080582956,
+      "lat": 48.1408224,
+      "lon": 11.5768812
+    },
+    {
+      "type": "node",
+      "id": 1080582962,
+      "lat": 48.1402600,
+      "lon": 11.5773803
+    },
+    {
+      "type": "node",
+      "id": 1080582969,
+      "lat": 48.1406735,
+      "lon": 11.5773305
+    },
+    {
+      "type": "node",
+      "id": 1080582986,
+      "lat": 48.1404692,
+      "lon": 11.5773329
+    },
+    {
+      "type": "node",
+      "id": 1080582988,
+      "lat": 48.1412581,
+      "lon": 11.5774588
+    },
+    {
+      "type": "node",
+      "id": 1080582999,
+      "lat": 48.1402957,
+      "lon": 11.5770837
+    },
+    {
+      "type": "node",
+      "id": 1080583000,
+      "lat": 48.1410339,
+      "lon": 11.5773960
+    },
+    {
+      "type": "node",
+      "id": 1080583006,
+      "lat": 48.1403255,
+      "lon": 11.5772057
+    },
+    {
+      "type": "node",
+      "id": 1080583010,
+      "lat": 48.1420918,
+      "lon": 11.5760829
+    },
+    {
+      "type": "node",
+      "id": 1080583012,
+      "lat": 48.1405463,
+      "lon": 11.5772158
+    },
+    {
+      "type": "node",
+      "id": 1080583017,
+      "lat": 48.1404283,
+      "lon": 11.5771026
+    },
+    {
+      "type": "node",
+      "id": 1080583030,
+      "lat": 48.1405899,
+      "lon": 11.5770416
+    },
+    {
+      "type": "node",
+      "id": 1080583033,
+      "lat": 48.1411320,
+      "lon": 11.5770207
+    },
+    {
+      "type": "node",
+      "id": 1080583043,
+      "lat": 48.1405020,
+      "lon": 11.5764862
+    },
+    {
+      "type": "node",
+      "id": 1080583044,
+      "lat": 48.1413610,
+      "lon": 11.5768855
+    },
+    {
+      "type": "node",
+      "id": 1080583045,
+      "lat": 48.1406762,
+      "lon": 11.5770998
+    },
+    {
+      "type": "node",
+      "id": 1080583048,
+      "lat": 48.1412265,
+      "lon": 11.5772369
+    },
+    {
+      "type": "node",
+      "id": 1080583070,
+      "lat": 48.1412122,
+      "lon": 11.5771051
+    },
+    {
+      "type": "node",
+      "id": 1080583081,
+      "lat": 48.1403397,
+      "lon": 11.5770911
+    },
+    {
+      "type": "node",
+      "id": 1080583106,
+      "lat": 48.1407661,
+      "lon": 11.5773369
+    },
+    {
+      "type": "node",
+      "id": 1080583108,
+      "lat": 48.1406149,
+      "lon": 11.5771750
+    },
+    {
+      "type": "node",
+      "id": 1080583111,
+      "lat": 48.1410886,
+      "lon": 11.5772810
+    },
+    {
+      "type": "node",
+      "id": 1080583114,
+      "lat": 48.1403604,
+      "lon": 11.5769624
+    },
+    {
+      "type": "node",
+      "id": 1080583124,
+      "lat": 48.1412683,
+      "lon": 11.5768421
+    },
+    {
+      "type": "node",
+      "id": 1080583125,
+      "lat": 48.1406769,
+      "lon": 11.5770806
+    },
+    {
+      "type": "node",
+      "id": 1080583138,
+      "lat": 48.1411914,
+      "lon": 11.5772230
+    },
+    {
       "type": "node",
-      "id": 2274424019,
-      "lat": 49.5126631,
-      "lon": 11.0165273
+      "id": 1080583145,
+      "lat": 48.1409178,
+      "lon": 11.5773715
     },
     {
       "type": "node",
-      "id": 2274424025,
-      "lat": 49.5127298,
-      "lon": 11.0161344
+      "id": 1080583156,
+      "lat": 48.1411444,
+      "lon": 11.5771186
     },
     {
       "type": "node",
-      "id": 2274424028,
-      "lat": 49.5127368,
-      "lon": 11.0158437
+      "id": 1636728580,
+      "lat": 48.1421656,
+      "lon": 11.5779641
     },
     {
       "type": "node",
-      "id": 2274424034,
-      "lat": 49.5127462,
-      "lon": 11.0165315
+      "id": 2283345124,
+      "lat": 48.1411782,
+      "lon": 11.5760685
     },
     {
       "type": "node",
-      "id": 2274424037,
-      "lat": 49.5127473,
-      "lon": 11.0164777
+      "id": 2645779865,
+      "lat": 48.1424936,
+      "lon": 11.5780331
     },
     {
       "type": "node",
-      "id": 2274424043,
-      "lat": 49.5128335,
-      "lon": 11.0158492
+      "id": 2810072017,
+      "lat": 48.1403312,
+      "lon": 11.5764003
     },
     {
       "type": "node",
-      "id": 2274424046,
-      "lat": 49.5128357,
-      "lon": 11.0157566
+      "id": 2810072026,
+      "lat": 48.1404145,
+      "lon": 11.5764451
     },
     {
       "type": "node",
-      "id": 2274424052,
-      "lat": 49.5129366,
-      "lon": 11.0164874
+      "id": 2810072034,
+      "lat": 48.1406141,
+      "lon": 11.5763244
     },
     {
       "type": "node",
-      "id": 2274424055,
-      "lat": 49.5130012,
-      "lon": 11.0153879
+      "id": 2810072039,
+      "lat": 48.1408472,
+      "lon": 11.5759118
     },
     {
       "type": "node",
-      "id": 2274424058,
-      "lat": 49.5130037,
-      "lon": 11.0151806
+      "id": 2810072067,
+      "lat": 48.1406345,
+      "lon": 11.5768684
     },
     {
       "type": "node",
-      "id": 2274424061,
-      "lat": 49.5130384,
-      "lon": 11.0146093
+      "id": 2810072074,
+      "lat": 48.1406445,
+      "lon": 11.5768033
     },
     {
       "type": "node",
-      "id": 2274424063,
-      "lat": 49.5130467,
-      "lon": 11.0144793
+      "id": 2830215516,
+      "lat": 48.1406597,
+      "lon": 11.5773301
     },
     {
       "type": "node",
-      "id": 2274424067,
-      "lat": 49.5131372,
-      "lon": 11.0147099
+      "id": 2830215519,
+      "lat": 48.1427978,
+      "lon": 11.5763474
     },
     {
       "type": "node",
-      "id": 2274424068,
-      "lat": 49.5131413,
-      "lon": 11.0161578
+      "id": 2830215523,
+      "lat": 48.1427794,
+      "lon": 11.5764291
     },
     {
       "type": "node",
-      "id": 2274424071,
-      "lat": 49.5131426,
-      "lon": 11.0146249
+      "id": 2830215524,
+      "lat": 48.1402832,
+      "lon": 11.5773792
     },
     {
       "type": "node",
-      "id": 2274424074,
-      "lat": 49.5131505,
-      "lon": 11.0157745
+      "id": 2830215533,
+      "lat": 48.1407512,
+      "lon": 11.5773359
     },
     {
       "type": "node",
-      "id": 2274424077,
-      "lat": 49.5131657,
-      "lon": 11.0153926
+      "id": 2830215557,
+      "lat": 48.1423082,
+      "lon": 11.5771477
     },
     {
       "type": "node",
-      "id": 2274424080,
-      "lat": 49.5131682,
-      "lon": 11.0151852
+      "id": 3178064002,
+      "lat": 48.1417142,
+      "lon": 11.5774202
     },
     {
       "type": "node",
-      "id": 2274424083,
-      "lat": 49.5132077,
-      "lon": 11.0147205
+      "id": 3178064008,
+      "lat": 48.1417464,
+      "lon": 11.5772664
     },
     {
       "type": "node",
-      "id": 2274424086,
-      "lat": 49.5132172,
-      "lon": 11.0145696
+      "id": 3178064011,
+      "lat": 48.1417639,
+      "lon": 11.5774436
     },
     {
       "type": "node",
-      "id": 2274424089,
-      "lat": 49.5132230,
-      "lon": 11.0145705
+      "id": 3178064017,
+      "lat": 48.1417961,
+      "lon": 11.5772898
     },
     {
       "type": "node",
-      "id": 2274424092,
-      "lat": 49.5132271,
-      "lon": 11.0145063
+      "id": 3178064021,
+      "lat": 48.1418023,
+      "lon": 11.5768380
     },
     {
       "type": "node",
-      "id": 2274424101,
-      "lat": 49.5132766,
-      "lon": 11.0165847
+      "id": 3178064030,
+      "lat": 48.1418604,
+      "lon": 11.5769873
     },
     {
       "type": "node",
-      "id": 2274424124,
-      "lat": 49.5135697,
-      "lon": 11.0165956
+      "id": 3178064033,
+      "lat": 48.1418599,
+      "lon": 11.5770110
     },
     {
       "type": "node",
-      "id": 4085590157,
-      "lat": 49.5124635,
-      "lon": 11.0143878
+      "id": 3178064037,
+      "lat": 48.1418812,
+      "lon": 11.5768691
     },
     {
       "type": "node",
-      "id": 4085590158,
-      "lat": 49.5124663,
-      "lon": 11.0143442
+      "id": 3178064047,
+      "lat": 48.1419545,
+      "lon": 11.5762613
     },
     {
       "type": "node",
-      "id": 4085590159,
-      "lat": 49.5124931,
-      "lon": 11.0143923
+      "id": 3178064048,
+      "lat": 48.1419810,
+      "lon": 11.5762713
     },
     {
       "type": "node",
-      "id": 4085590160,
-      "lat": 49.5124959,
-      "lon": 11.0143487
+      "id": 3178064073,
+      "lat": 48.1421356,
+      "lon": 11.5771189
     },
     {
       "type": "node",
-      "id": 7179356647,
-      "lat": 49.5126356,
-      "lon": 11.0161662
+      "id": 3178064077,
+      "lat": 48.1421497,
+      "lon": 11.5771034
     },
     {
       "type": "node",
-      "id": 7179356648,
-      "lat": 49.5125675,
-      "lon": 11.0161623
+      "id": 3178064081,
+      "lat": 48.1421638,
+      "lon": 11.5769668
     },
     {
       "type": "node",
-      "id": 7179356649,
-      "lat": 49.5125752,
-      "lon": 11.0158406
+      "id": 3178064087,
+      "lat": 48.1421809,
+      "lon": 11.5760456
     },
     {
       "type": "node",
-      "id": 7179356650,
-      "lat": 49.5126433,
-      "lon": 11.0158445
+      "id": 3178064107,
+      "lat": 48.1422956,
+      "lon": 11.5762745
     },
     {
       "type": "node",
-      "id": 7179356654,
-      "lat": 49.5129877,
-      "lon": 11.0165245
+      "id": 3178064112,
+      "lat": 48.1423232,
+      "lon": 11.5761029
     },
     {
       "type": "node",
-      "id": 7179356655,
-      "lat": 49.5132345,
-      "lon": 11.0165325
+      "id": 3178083215,
+      "lat": 48.1410451,
+      "lon": 11.5769831
     },
     {
       "type": "node",
-      "id": 10984705283,
-      "lat": 49.5135265,
-      "lon": 11.0164620
+      "id": 3178083216,
+      "lat": 48.1411980,
+      "lon": 11.5771257
     },
     {
       "type": "node",
-      "id": 10984705284,
-      "lat": 49.5133651,
-      "lon": 11.0164560
+      "id": 3448431243,
+      "lat": 48.1424272,
+      "lon": 11.5780020
     },
     {
       "type": "node",
-      "id": 10984705285,
-      "lat": 49.5133630,
-      "lon": 11.0165879
+      "id": 3448431257,
+      "lat": 48.1428369,
+      "lon": 11.5781942
     },
     {
       "type": "node",
-      "id": 10984705286,
-      "lat": 49.5135245,
-      "lon": 11.0165939
+      "id": 3488789529,
+      "lat": 48.1425656,
+      "lon": 11.5780669
     },
     {
       "type": "node",
-      "id": 10984705287,
-      "lat": 49.5125648,
-      "lon": 11.0162754
+      "id": 3488789532,
+      "lat": 48.1426548,
+      "lon": 11.5781088
     },
     {
       "type": "node",
-      "id": 10984705288,
-      "lat": 49.5126041,
-      "lon": 11.0162777
+      "id": 3496563464,
+      "lat": 48.1427271,
+      "lon": 11.5758742
     },
     {
       "type": "node",
-      "id": 10984705289,
-      "lat": 49.5126068,
-      "lon": 11.0161645
+      "id": 3652562499,
+      "lat": 48.1404835,
+      "lon": 11.5773324
     },
     {
       "type": "node",
-      "id": 10984705290,
-      "lat": 49.5126369,
-      "lon": 11.0157585
+      "id": 3652562500,
+      "lat": 48.1405404,
+      "lon": 11.5770161
     },
     {
       "type": "node",
-      "id": 10984705291,
-      "lat": 49.5125919,
-      "lon": 11.0157560
+      "id": 3652562503,
+      "lat": 48.1407195,
+      "lon": 11.5765928
     },
     {
       "type": "node",
-      "id": 10984705292,
-      "lat": 49.5125938,
-      "lon": 11.0156743
+      "id": 3652562504,
+      "lat": 48.1408398,
+      "lon": 11.5773551
     },
     {
       "type": "node",
-      "id": 10984705293,
-      "lat": 49.5126389,
-      "lon": 11.0156769
+      "id": 3652562505,
+      "lat": 48.1408791,
+      "lon": 11.5771549
     },
     {
       "type": "node",
-      "id": 10984705294,
-      "lat": 49.5132522,
-      "lon": 11.0157276
+      "id": 3652562507,
+      "lat": 48.1409673,
+      "lon": 11.5767050
     },
     {
       "type": "node",
-      "id": 10984705295,
-      "lat": 49.5133262,
-      "lon": 11.0158195
+      "id": 3689034593,
+      "lat": 48.1403708,
+      "lon": 11.5761884
     },
     {
       "type": "node",
-      "id": 10984705296,
-      "lat": 49.5132863,
-      "lon": 11.0158619
+      "id": 3689034601,
+      "lat": 48.1411584,
+      "lon": 11.5774222
     },
     {
       "type": "node",
-      "id": 10984705297,
-      "lat": 49.5132349,
-      "lon": 11.0157473
+      "id": 3720343414,
+      "lat": 48.1409034,
+      "lon": 11.5770308
     },
     {
       "type": "node",
-      "id": 10984705298,
-      "lat": 49.5130458,
-      "lon": 11.0155568
+      "id": 3720343415,
+      "lat": 48.1409231,
+      "lon": 11.5769302
     },
     {
       "type": "node",
-      "id": 10984705299,
-      "lat": 49.5130436,
-      "lon": 11.0156842
+      "id": 3720343416,
+      "lat": 48.1409509,
+      "lon": 11.5762467
     },
     {
       "type": "node",
-      "id": 10984705300,
-      "lat": 49.5131108,
-      "lon": 11.0156869
+      "id": 3720343417,
+      "lat": 48.1409774,
+      "lon": 11.5765060
     },
     {
       "type": "node",
-      "id": 10984705301,
-      "lat": 49.5131130,
-      "lon": 11.0155595
+      "id": 3744012269,
+      "lat": 48.1424825,
+      "lon": 11.5780649
     },
     {
       "type": "node",
-      "id": 10984705302,
-      "lat": 49.5132239,
-      "lon": 11.0155652
+      "id": 3936361490,
+      "lat": 48.1400865,
+      "lon": 11.5758106
     },
     {
       "type": "node",
-      "id": 10984705303,
-      "lat": 49.5132204,
-      "lon": 11.0156953
+      "id": 3937645190,
+      "lat": 48.1423597,
+      "lon": 11.5779704
     },
     {
       "type": "node",
-      "id": 10984705304,
-      "lat": 49.5131618,
-      "lon": 11.0156916
+      "id": 3937645194,
+      "lat": 48.1424772,
+      "lon": 11.5781101
     },
     {
       "type": "node",
-      "id": 10984741196,
-      "lat": 49.5130051,
-      "lon": 11.0164851
+      "id": 4471944996,
+      "lat": 48.1423472,
+      "lon": 11.5771662
     },
     {
       "type": "node",
-      "id": 10984741197,
-      "lat": 49.5130616,
-      "lon": 11.0164869
+      "id": 4471944997,
+      "lat": 48.1423949,
+      "lon": 11.5769552
     },
     {
       "type": "node",
-      "id": 10984741198,
-      "lat": 49.5130611,
-      "lon": 11.0165269
+      "id": 4471944999,
+      "lat": 48.1425628,
+      "lon": 11.5768728
     },
     {
       "type": "node",
-      "id": 10984741199,
-      "lat": 49.5130046,
-      "lon": 11.0165250
+      "id": 4471945000,
+      "lat": 48.1426730,
+      "lon": 11.5769265
     },
     {
       "type": "node",
-      "id": 10984751505,
-      "lat": 49.5131653,
-      "lon": 11.0155615
+      "id": 8815736634,
+      "lat": 48.1422687,
+      "lon": 11.5762645
     },
     {
       "type": "node",
-      "id": 10984751506,
-      "lat": 49.5129300,
-      "lon": 11.0144864
+      "id": 8815736635,
+      "lat": 48.1422527,
+      "lon": 11.5763759
     },
     {
       "type": "node",
-      "id": 10984751507,
-      "lat": 49.5129187,
-      "lon": 11.0146883
+      "id": 8815736636,
+      "lat": 48.1420026,
+      "lon": 11.5761389
     },
     {
       "type": "node",
-      "id": 10984751508,
-      "lat": 49.5129807,
-      "lon": 11.0146965
+      "id": 8815736637,
+      "lat": 48.1422434,
+      "lon": 11.5770017
     },
     {
       "type": "node",
-      "id": 10984751509,
-      "lat": 49.5129920,
-      "lon": 11.0144947
+      "id": 8995847141,
+      "lat": 48.1428052,
+      "lon": 11.5782640
     },
     {
       "type": "node",
-      "id": 2274424016,
-      "lat": 49.5126551,
-      "lon": 11.0168962
+      "id": 8995847166,
+      "lat": 48.1428213,
+      "lon": 11.5781869
     },
     {
       "type": "node",
-      "id": 2274424022,
-      "lat": 49.5127282,
-      "lon": 11.0174052
+      "id": 11030763822,
+      "lat": 48.1405928,
+      "lon": 11.5757400
     },
     {
       "type": "node",
-      "id": 2274424031,
-      "lat": 49.5127391,
-      "lon": 11.0169005
+      "id": 11030763823,
+      "lat": 48.1405141,
+      "lon": 11.5760201
     },
     {
       "type": "node",
-      "id": 2274424049,
-      "lat": 49.5129166,
-      "lon": 11.0174148
+      "id": 11762030045,
+      "lat": 48.1406083,
+      "lon": 11.5767873
     },
     {
       "type": "node",
-      "id": 2274424099,
-      "lat": 49.5132659,
-      "lon": 11.0172679
+      "id": 11762030046,
+      "lat": 48.1406125,
+      "lon": 11.5767692
     },
     {
       "type": "node",
-      "id": 2274424108,
-      "lat": 49.5135243,
-      "lon": 11.0172775
+      "id": 13049550657,
+      "lat": 48.1425494,
+      "lon": 11.5781440
     },
     {
       "type": "node",
-      "id": 2274424111,
-      "lat": 49.5135255,
-      "lon": 11.0172042
+      "id": 13049550658,
+      "lat": 48.1425242,
+      "lon": 11.5781321
     },
     {
       "type": "node",
-      "id": 2274424114,
-      "lat": 49.5135628,
-      "lon": 11.0170367
+      "id": 13049550659,
+      "lat": 48.1425403,
+      "lon": 11.5780550
     },
     {
       "type": "node",
-      "id": 2274424159,
-      "lat": 49.5137101,
-      "lon": 11.0172110
+      "id": 13049550661,
+      "lat": 48.1424733,
+      "lon": 11.5781082
     },
     {
       "type": "node",
-      "id": 2274424161,
-      "lat": 49.5137128,
-      "lon": 11.0170423
+      "id": 13049550662,
+      "lat": 48.1424449,
+      "lon": 11.5780949
     },
     {
       "type": "node",
-      "id": 7179356651,
-      "lat": 49.5132220,
-      "lon": 11.0174508
+      "id": 13049550663,
+      "lat": 48.1424610,
+      "lon": 11.5780178
     },
     {
       "type": "node",
-      "id": 7179356652,
-      "lat": 49.5131082,
-      "lon": 11.0174471
+      "id": 13114310318,
+      "lat": 48.1417800,
+      "lon": 11.5773668
     },
     {
       "type": "node",
-      "id": 7179356653,
-      "lat": 49.5131150,
-      "lon": 11.0169498
+      "id": 13114310320,
+      "lat": 48.1417302,
+      "lon": 11.5773437
     },
     {
       "type": "node",
-      "id": 7179356656,
-      "lat": 49.5132287,
-      "lon": 11.0169535
+      "id": 13898816485,
+      "lat": 48.1425874,
+      "lon": 11.5780772
     },
     {
       "type": "node",
-      "id": 7179356657,
-      "lat": 49.5129820,
-      "lon": 11.0169455
+      "id": 13898816486,
+      "lat": 48.1424897,
+      "lon": 11.5780313
     },
     {
       "type": "node",
-      "id": 10984705282,
-      "lat": 49.5135281,
-      "lon": 11.0170354
+      "id": 13898816487,
+      "lat": 48.1421817,
+      "lon": 11.5778871
     }
   ]
 }

@@ -68,9 +68,9 @@ const std::vector<Mesh> geo_generation::geo_data_to_mesh::streetGeneration(
 		for (auto& node : street_nodes) {
 			for (int i = 0; i < nodes.size(); i++) {
 				if (nodes.at(i).getNodeData().id == node) {
-					float x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
+					float x_pos = nodes.at(i).getNodeData().lat - lat_offset;
 					constexpr float y_pos_bot = 0.0f;
-					float z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+					float z_pos = nodes.at(i).getNodeData().lon - lon_offset;
 					geo_generation::createVertex(vertices, indices, {x_pos, y_pos_bot, z_pos});
 				}
 			}
@@ -159,12 +159,18 @@ void geo_generation::generateWalls(
 		auto next_waypoint = waypoints[index + 1];
 		for (int i = 0; i < nodes.size(); i++) {
 			if (nodes.at(i).getNodeData().id == waypoint) {
-				x_pos = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-				z_pos = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+				x_pos = nodes.at(i).getNodeData().lat - lat_offset;
+				x_pos *= 0.1;
+				std::cout << "position x: " << nodes.at(i).getNodeData().lat << "  :  " << x_pos << "\n";
+				z_pos = nodes.at(i).getNodeData().lon - lon_offset;
+				z_pos *= 0.1;
+				std::cout << "position y: " << nodes.at(i).getNodeData().lon << "  :  " << z_pos << "\n";
 			}
 			if (nodes.at(i).getNodeData().id == next_waypoint) {
-				x_pos_prev = nodes.at(i).getNodeData().lat * 500.0 - lat_offset;
-				z_pos_prev = nodes.at(i).getNodeData().lon * 500.0 - lon_offset;
+				x_pos_prev = nodes.at(i).getNodeData().lat - lat_offset;
+				x_pos_prev *= 0.1;
+				z_pos_prev = nodes.at(i).getNodeData().lon - lon_offset;
+				z_pos_prev *= 0.1;
 			}
 		}
 		VertexPosition pos_A = {x_pos_prev, y_pos_bot, z_pos_prev};

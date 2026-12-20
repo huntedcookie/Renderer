@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <map>
 #include <vector>
 
@@ -15,4 +16,5 @@ public:
 	void createObjects(std::vector<std::string>& name_in, std::vector<Mesh>& mesh_in, std::vector<Tags>& tags);
 	void createObjectsFromGeoData(std::vector<std::reference_wrapper<GeoDataContainer>> geo_data);
 	std::map<std::string, TriangleObject>& getAllObjects() noexcept { return objects; }
+	std::array<double, 2> centerCoordinates(const std::vector<std::reference_wrapper<GeoDataContainer>>& geo_data);
 };
